@@ -37,6 +37,7 @@
                             <th class="text-center">发布版本</th>
                             <th class="text-center">回滚版本</th>
                             <th class="text-center">提交时间</th>
+                            <th class="text-center">发布级别</th>
                             <th class="text-center">是否发布</th>
                             <td class="text-center">操作</td>
                         </tr>
@@ -45,23 +46,29 @@
                         {% for publish in publishs %}
                         <tr>
                             <td class="text-center">{{ forloop.counter }}</td>
-                            <td>{{ publish.m_project }}</td>
-                            <td>{{ publish.m_idc }}</td>
+                            <td class="text-center">{{ publish.m_project }}</td>
+                            <td class="text-center">{{ publish.m_idc }}</td>
                             <td>{{ publish.m_version }}</td>
                             {% if publish.p_version %}
                             <td>{{ publish.p_version }}</td>
                             {% else %}
                             <td></td>
                             {% endif %}
-                            <td>{{ publish.m_time|date:"Y年m月d日 H:i:s" }}</td>
+                            <td class="text-center">{{ publish.m_time|date:"Y年m月d日 H:i:s" }}</td>
+                            {% if publish.level == 0 %}
+                            <td class="text-center"><label class="label label-success">{{ publish.get_level_display }}</label></td>
+                            {% elif publish.level == 1 %}
+                            <td class="text-center"><label class="label label-default">{{ publish.get_level_display }}</label></td>
+                            {% endif %}
+
                             {% if publish.status %}
                             <td class="text-gray text-bold text-center" onload="set_gpublic()">是</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn btn-success disabled">发布</div>
                             </td>
                             {% else %}
                             <td class="text-green text-bold text-center">否</td>
-                            <td>
+                            <td class="text-center">
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
                                     <button class="btn btn-success">发布</button>
                                 </a>

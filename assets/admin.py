@@ -49,12 +49,7 @@ class ProjectAdmin(admin.ModelAdmin):
     search_fields = ('name', 'domain_name', )
 
 
-class ReleaseAdmin(admin.ModelAdmin):
-    list_display = ('r_project', 'r_idc', 'r_version', 'r_notes', 'r_datetime')
-    search_fields = ('r_version', )
-
 admin.site.register(models.Asset, AssetAdmin)
 admin.site.register(models.IDC, IDCAdmin)
 admin.site.register(models.Service, ServiceAdmin)
 admin.site.register(models.Project, ProjectAdmin)
-admin.site.register(models.Release, ReleaseAdmin)

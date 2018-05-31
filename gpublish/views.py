@@ -6,7 +6,6 @@ from django.contrib.auth.decorators import login_required
 from assets.models import Asset
 from assets.models import Project
 from assets.models import IDC
-from assets.models import Release
 from gpublish import models
 from giant_autoops.settings import BASE_DIR
 from giant_autoops.settings import LOGGING
@@ -51,6 +50,7 @@ def update(request):
         d_version = request.POST.get("DeployVersion", None)[0:25]
         p_version = request.POST.get("PreVersion", None)
         d_notes = request.POST.get("DeployNotes", None)
+        level = request.POST.get("publish_level", None)
 
         # 获取 git_url、 web_path
         git_url = Project.objects.values_list("git_url").filter(name=d_project)[0][0]
@@ -65,7 +65,8 @@ def update(request):
             p_version=p_version,
             status=False,
             git_url=git_url,
-            web_path=web_path
+            web_path=web_path,
+            level=level
         )
         insert_r.save()
         return HttpResponseRedirect("/gpublish/list_publish/")
@@ -104,22 +105,33 @@ def do_update(request, update_id):
         do_project = request.POST.get("do_project")
         do_idc = request.POST.get("do_idc")
         do_version = request.POST.get("do_version")
-        do_pversion = request.POST.get("p_version")
+        do_pversion = request.POST.get("do_pversion")
         m_time = request.POST.get("m_time")
+        level = request.POST.get("publish_level")
         git_url = Project.objects.values_list("git_url").filter(name=do_project)[0][0]
         web_path = Project.objects.values_list("web_path").filter(name=do_project)[0][0]
         # 获取线上机器列表
         pro = Project.objects.get(name=do_project)
         assets = pro.asset_set.all()
-        servers = []
+        servers_online = []
         for server in assets:
-            servers.append(server.private_ip1)
+            servers_online.append(server.private_ip1)
 
+        # 获取灰度机器
+        servers_test = []
+        server_test = Project.objects.values_list("test_ip").filter(name=do_project)[0][0]
+        servers_test.append(server_test)
+        data = ""
         if do_version:
-            data = release(do_project, do_version, do_idc, servers, web_path, git_url)
+            if int(level) == 0:
+                data += release(do_project, do_version, do_idc, servers_online, web_path, git_url)
+            elif int(level) == 1:
+                data += release(do_project, do_version, do_idc, servers_test, web_path, git_url)
         else:
-            data = release(do_project, do_pversion, do_idc, servers, web_path, git_url)
-
+            if int(level) == 0:
+                data += release(do_project, do_pversion, do_idc, servers_online, web_path, git_url)
+            elif int(level) == 1:
+                data += release(do_project, do_pversion, do_idc, servers_test, web_path, git_url)
         if "失败" not in data or 'error' not in data or 'fail' not in data:
             t = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
             db = Mysql("giant_autoops")
@@ -183,7 +195,8 @@ def release(project, version, m_room, servers, web_path, git_url=None):
             rsync_cmd = "rsync -vzrtopg --progress --exclude-from=%s/exclude-file %s %s:%s >%s" \
                         % (web_base_dir, web_dir, server.strip(), web_path, rsync_log_file)
             res = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-            if res.returncode == 0:
+            returncode = res.wait()
+            if returncode == 0:
                 rsync_data += "\n同步项目[%s]到[%s] %s 成功" % (project, m_room, server)
                 logger.info("同步项目[%s]到[%s] %s 成功" % (project, m_room, server))
             else:

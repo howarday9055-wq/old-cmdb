@@ -68,6 +68,19 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="col-sm-2 control-label">发布级别</label>
+                        <div class="col-sm-4">
+                            <label class="control-label">
+                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="0"> 线上发布
+                            </label>
+                            <br>
+                            <label class="control-label">
+                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="1"> 灰度发布
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
                         <div class="col-sm-offset-2 col-sm-4">
                             <button type="reset" class="btn btn-default" name="deploy_reset">重置</button>
                             <button type="submit" class="btn btn-primary pull-right" name="deploy_upload">提交</button>

@@ -98,20 +98,3 @@ class Project(models.Model):
         db_table = "assets_project"
         verbose_name = "项目名称"
         verbose_name_plural = "项目名称"
-
-
-class Release(models.Model):
-    # 此模型将废弃
-    r_project = models.CharField(max_length=128, verbose_name="已发布项目", blank=True)
-    r_idc = models.ForeignKey('IDC', verbose_name="已发布机房", blank=True, null=True, on_delete=models.SET_NULL)
-    r_version = models.CharField(max_length=64, verbose_name="已发布版本", blank=True)
-    r_notes = models.TextField(verbose_name="更新日志", blank=True, null=True)
-    r_datetime = models.DateTimeField(verbose_name="发布时间", auto_now_add=True)
-
-    def __str__(self):
-        return "%s--%s--%s" % (self.r_project, self.r_idc, self.r_version)
-
-    class Meta:
-        db_table = "assets_release"
-        verbose_name = "发布记录"
-        verbose_name_plural = "发布记录"
