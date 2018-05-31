@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}资产列表{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'common/css/base.css' %}">
+<!-- DataTables 1.10.7 -->
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/select.bootstrap.min.css' %}">
+<!-- bootstrap-validator -->
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<!-- iCheck -->
+<link rel="stylesheet" href="{% static 'plugins/iCheck/all.css' %}">
+<!-- detepicker -->
+<link rel="stylesheet" href="{% static 'plugins/datepicker/datepicker3.css' %}">
+<!-- select2 -->
+<link rel="stylesheet" href="{% static 'plugins/select2/select2.min.css' %}">
+<!-- bootstrap-treeview -->
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-treeview/bootstrap-treeview.min.css' %}">
+<!-- AdminLTE style 2.3.6 -->
+<link rel="stylesheet" href="{% static 'adminlte/css/AdminLTE.min.css' %}">
+<!-- AdminLTE Skins 2.3.6 -->
+<link rel="stylesheet" href="{% static 'adminlte/css/skins/_all-skins.min.css' %}">
+<style type="text/css" id="colTree-style">
+     .treeview .list-group-item{cursor:pointer}.treeview span.indent{margin-left:10px;margin-right:10px}.treeview span.icon{width:12px;margin-right:5px}.treeview .node-disabled{color:silver;cursor:not-allowed}.node-colTree{}.node-colTree:not(.node-disabled):hover{background-color:#F5F5F5;}
+</style>
+
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header">
+    <h1>
+        资产列表
+        <small>assets list</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">资产列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+
+                <div class="dataTables_filter" id="searchDiv">
+                    <h5 class="pull-left">资产列表<small>(平台运维)</small></h5>
+                    <input name="searchField" class="form-control" type="search" likeoption="true" placeholder="请输入搜索字段">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" data-btn-type="search">搜索</button>
+                        <button type="button" class="btn btn-primary" data-btn-type="reset">重置</button>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-default" data-btn-type="add">新增</button>
+                        <button type="button" class="btn btn-default" data-btn-type="edit">编辑</button>
+                        <button type="button" class="btn btn-defatul" data-btn-type="delete">删除</button>
+                    </div>
+                    <button type="button" class="btn btn-info" data-pagename="user_list" data-btn-type="custom">
+                        <i class="fa fa-check-square-o">自定义列</i>
+                    </button>
+                </div>
+                <!--
+                <div class="box-header">
+                    <h3 class="box-title">资产列表<small>(平台运维)</small></h3>
+                </div>
+                -->
+                <div class="box-body">
+                    <table id="user_table" class="table table-bordered table-striped table-hover dataTable no-footer" style="width:100%;" role="grid">
+                        <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>资产类型</th>
+                            <th>主机名</th>
+                            <th>序列号</th>
+                            <th>状态</th>
+                            <th>操作系统</th>
+                            <th>所在机房</th>
+                            <th>公网IP</th>
+                            <th>内网IP_1</th>
+                            <th>内网IP_2</th>
+                            <th>内网IP_3</th>
+                            <th>CPU核数</th>
+                            <th>内存</th>
+                            <th>硬盘</th>
+                            <th>运行服务</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for asset in assets %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            {% if asset.asset_type == "pm" %}
+                                <td class="text-blue text-bold">{{ asset.get_asset_type_display }}</td>
+                            {% elif asset.asset_type == "vm" %}
+                                <td class="text-green text-bold">{{ asset.get_asset_type_display }}</td>
+                            {% endif %}
+                            <td><a href="{% url 'assets:detail' asset.id">{{ asset.hostname }}</a></td>
+                            <td>{{ asset.sn }}</td>
+                            {% if asset.status == 0 %}
+                                <td><label class="label label-success">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 1 %}
+                                <td><label class="label label-warning">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 2 %}
+                                <td><label class="label label-default">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 3 %}
+                                <td><label class="label label-danger">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 4 %}
+                                <td><lable class="label label-info">{{ asset.get_status_display }}</lable></td>
+                            {% endif %}
+                            <td>{{ asset.os_type }}</td>
+                            <td>{{ asset.idc|default:"-" }}</td>
+                            <td>{{ asset.public_ip }}</td>
+                            <td>{{ asset.private_ip1 }}</td>
+                            <td>{{ asset.private_ip2 }}</td>
+                            <td>{{ asset.private_ip3 }}</td>
+                            <td>{{ asset.cpu }}</td>
+                            <td>{{ asset.memory }}</td>
+                            <td>{{ asset.disk }}</td>
+                            <td>
+                                {% for service_tag in asset.service_tags.all %}     <!-- ManyToMany -->
+                                    <label class="label label-primary">{{ service_tag.name }}</label>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                            <tr>没有数据！</tr>
+                        {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>  <!-- box-body -->
+            </div>  <! -- box -->
+        </div>  <! -- col -->
+    </div>  <! -- row -->
+</section>
+<script src="{% static 'plugins/jQuery/jQuery-2.2.0.min.js' %}"></script>
+<script src="{% static 'common/js/base.js' %}" type="text/javascript"></script>
+<script>
+
+		//tableId,queryId,conditionContainer
+		var userTable;
+		var winId="userWin";
+		$(function() {
+			//init table and fill data
+			userTable = new CommonTable("user_table", "user_list", "searchDiv");
+
+			//button event
+			$('button[data-btn-type]').click(function() {
+				var action = $(this).attr('data-btn-type');
+				var rowId=userTable.getSelectedRowId();
+				switch (action) {
+				case 'add':
+                       modals.openWin({
+                       	winId:winId,
+                       	title:'新增资产',
+                       	width:'900px',
+                       	url:basePath+"/user/add"
+                       	/*, hideFunc:function(){
+                       		modals.info("hide me");
+                       	},
+                       	showFunc:function(){
+                       		modals.info("show me");
+                       	} */
+                       });
+					break;
+				case 'edit':
+					if(!rowId){
+						modals.info('请选择要编辑的行');
+						return false;
+					}
+					modals.openWin({
+                       	winId:winId,
+                       	title:'编辑资产【'+userTable.getSelectedRowData().name+'】',
+                       	width:'900px',
+                       	url:basePath+"/user/edit?id="+rowId,
+                       });
+				   break;
+				case 'delete':
+					if(!rowId){
+						modals.info('请选择要删除的行');
+						return false;
+					}
+					modals.confirm("是否要删除该行数据？",function(){
+						ajaxPost(basePath+"/user/delete/"+rowId,null,function(data){
+							if(data.success){
+								//modals.correct("已删除该数据");
+								userTable.reloadRowData();
+							}else{
+								modals.error("用户数据被引用，不可删除！");
+							}
+						});
+					})
+					break;
+				}
+
+			});
+			//form_init();
+		})
+		function fnRenderDept(value) {
+			if (value) {
+				var ret=value;
+				ajaxPost(basePath + "/org/show/"+value, null, function (data) {
+					ret=data.data;
+				})
+				return ret;
+			} else
+				return value;
+		}
+</script>
+<script type="text/javascript">
+    var basePath="";
+</script>
+{% endblock %}
+
+{% block script %}
+<!-- JSON2 -->
+<script src="{% static 'common/js/json2.js' %}"></script>
+<!-- fastclick -->
+<script src="{% static 'plugins/fastclick/fastclick.min.js' %}"></script>
+<!-- DataTables 1.10.7  loading the .js files in the correct order-->
+<script src="{% static 'plugins/datatables/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'plugins/datatables/dataTables.bootstrap.min.js' %}"></script>
+<!-- SlimScroll 1.3.8-->
+<script src="{% static 'plugins/slimScroll/jquery.slimscroll.min.js' %}"></script>
+<!-- AdminLTE js 2.3.6 -->
+<script src="{% static 'adminlte/js/app.min.js' %}"></script>
+<script src="{% static 'common/js/dataTables.js' %}"></script>
+<!-- form bootstrap-validator -->
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<!-- iCheck -->
+<script src="{% static 'plugins/iCheck/icheck.min.js' %}"></script>
+<!-- datepicker -->
+<script src="{% static 'plugins/datepicker/bootstrap-datepicker.js' %}"></script>
+<script src="{% static 'plugins/datepicker/locales/bootstrap-datepicker.zh-CN.js' %}"></script>
+<!-- treeview -->
+<script src="{% static 'plugins/bootstrap-treeview/bootstrap-treeview.min.js' %}"></script>
+<!-- AdminLTE demo 2.3.6 -->
+<script src="{% static 'adminlte/js/demo.js' %}"></script>
+<!-- select2 -->
+<script src="{% static 'plugins/select2/select2.full.min.js' %}"></script>
+
+<script src="{% static 'common/js/base.js' %}" type="text/javascript"></script>
+<script src="{% static 'common/js/base-modal.js' %}" type="text/javascript"></script>
+<script src="{% static 'common/js/base-form.js' %}" type="text/javascript"></script>
+<script src="{% static 'common/js/base-datasource.js' %}" type="text/javascript"></script>
+<script src="{% static 'common/js/base-org.js' %}" type="text/javascript"></script>
+
+<!-- page script -->
+<script>
+      $(function () {
+          $('#user_table').DataTable({
+              "paging": true,       <!-- 允许分页 -->
+              "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+              "searching": false,    <!-- 允许内容搜索 -->
+              "ordering": true,     <!-- 允许排序 -->
+              "info": true,         <!-- 显示信息 -->
+              "autoWidth": false,    <!-- 固定宽度 -->
+              "scrollX": true,      <!-- 滚动条 -->
+          });
+      });
+</script>
+{% endblock %}
+
+

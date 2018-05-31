@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.db import models
+import django.utils.timezone as timezone
+
+# Create your models here.
+
+
+class Asset(models.Model):
+    """所有资产的数据表"""
+
+    asset_type_choice = (
+        ("pm", "物理服务器"),
+        ("vm", "虚拟服务器"),
+    )
+
+    asset_status_choice = (
+        (0, "在线"),
+        (1, "下线"),
+        (2, "未知"),
+        (3, "故障"),
+        (4, "备用"),
+    )
+
+    asset_type = models.CharField(choices=asset_type_choice, max_length=64, default="pm", verbose_name="资产类型")
+    hostname = models.CharField(max_length=64, unique=True, verbose_name="主机名")     # 唯一性
+    sn = models.CharField(max_length=128, unique=True, verbose_name="资产序列号")    # 唯一性
+    status = models.SmallIntegerField(choices=asset_status_choice, default=0, verbose_name="设备状态")
+    os_type = models.CharField(max_length=64, verbose_name="操作系统")
+    idc = models.ForeignKey('IDC', verbose_name="所在机房", null=True, blank=True, on_delete=models.SET_NULL)
+
+    public_ip = models.GenericIPAddressField(verbose_name="公网IP", null=True, blank=True)
+    private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", unique=True)
+    private_ip2 = models.GenericIPAddressField(verbose_name="内网IP_2", null=True, blank=True)
+    private_ip3 = models.GenericIPAddressField(verbose_name="内网IP_3", null=True, blank=True)
+
+    cpu = models.CharField(max_length=64, verbose_name='CPU', null=True, blank=True)
+    memory = models.CharField(max_length=64, verbose_name='内存', null=True, blank=True)
+    disk = models.CharField(max_length=256, verbose_name="硬盘", null=True, blank=True)
+    service_tags = models.ManyToManyField('Service', blank=True, verbose_name="服务标签")
+    project_name = models.ManyToManyField('Project', blank=True, verbose_name="所属项目", default=None)
+    memo = models.TextField(verbose_name="备注", null=True, blank=True)
+
+    def __str__(self):
+        return "%s--%s--%s" % (self.sn, self.hostname, self.private_ip1)
+
+    class Meta:
+        db_table = "assets_asset"
+        verbose_name = "资产统计表"
+        verbose_name_plural = "资产统计表"
+        
+        
+class IDC(models.Model):
+    """机房"""
+    name = models.CharField(max_length=64, unique=True, verbose_name="机房名称")
+    memo = models.CharField(max_length=128, null=True, blank=True, verbose_name="备注")
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        db_table = "assets_idc"
+        verbose_name = "机房"
+        verbose_name_plural = "机房"
+
+
+class Service(models.Model):
+    """服务标签"""
+
+    name = models.CharField(max_length=128, unique=True, verbose_name="服务标签名")
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        db_table = "assets_service"
+        verbose_name = "服务标签名"
+        verbose_name_plural = "服务标签名"
+
+
+class Project(models.Model):
+    """项目名称"""
+
+    name = models.CharField(max_length=128, verbose_name="项目代码名称", unique=True)
+    git_url = models.URLField(max_length=256, verbose_name="代码仓库地址", blank=True)
+    web_path = models.CharField(max_length=256, verbose_name="代码本地地址", blank=True)
+    domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True)
+    cn_name = models.CharField(max_length=256, verbose_name="项目简介", blank=True, null=True)
+    domain_type = models.CharField(max_length=64, verbose_name="运营商", blank=True, null=True)
+    port = models.IntegerField(verbose_name="端口", blank=True, null=True)
+    test_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        db_table = "assets_project"
+        verbose_name = "项目名称"
+        verbose_name_plural = "项目名称"
+
+
+class Release(models.Model):
+    # 此模型将废弃
+    r_project = models.CharField(max_length=128, verbose_name="已发布项目", blank=True)
+    r_idc = models.ForeignKey('IDC', verbose_name="已发布机房", blank=True, null=True, on_delete=models.SET_NULL)
+    r_version = models.CharField(max_length=64, verbose_name="已发布版本", blank=True)
+    r_notes = models.TextField(verbose_name="更新日志", blank=True, null=True)
+    r_datetime = models.DateTimeField(verbose_name="发布时间", auto_now_add=True)
+
+    def __str__(self):
+        return "%s--%s--%s" % (self.r_project, self.r_idc, self.r_version)
+
+    class Meta:
+        db_table = "assets_release"
+        verbose_name = "发布记录"
+        verbose_name_plural = "发布记录"

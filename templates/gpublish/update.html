@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布提交{% endblock %}
+
+{% block css %}{% endblock %}
+
+{% block content %}
+
+<section class="content-header">
+    <a href="#"><i class="fa fa-arrow-circle-left"></i> 返回</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">发布提交</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+            <div class="well">
+
+                <form class="form-horizontal" role="form" action="{% url 'gpublish:update' %}" method="POST" id="form-deployproject">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布项目</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="DeployProject" id="DeployProject">
+                                <option>=请选择发布项目=</option>
+                                {% for DeployProject in project_list %}
+                                <option value="{{ DeployProject }}">{{ DeployProject }}</option>
+                                {% endfor %}
+                            </select>
+                        </div> <!-- col-sm-4 -->
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布机房</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="DeployRoom" id="DeployRoom">
+                                <option>=请选择发布机房=</option>
+                                {% for DeployIDC in idc_list %}
+                                <option value="{{ DeployIDC }}">{{ DeployIDC }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布版本号</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" name="DeployVersion" id="DeployVersion" placeholder="请输入版本号">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">回滚版本号</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="PreVersion" id="PreVersion">
+                                <option>=请选择回滚版本号=</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布信息</label>
+                        <div class="col-sm-4">
+                            <textarea class="autosize-transition form-control" rows="10" cols="50" name="DeployNotes" id="DeployNotes">
+                            </textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-4">
+                            <button type="reset" class="btn btn-default" name="deploy_reset">重置</button>
+                            <button type="submit" class="btn btn-primary pull-right" name="deploy_upload">提交</button>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- well -->
+
+    </div> <!-- container -->
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'gpublish/update.js' %}"></script>
+{% endblock %}

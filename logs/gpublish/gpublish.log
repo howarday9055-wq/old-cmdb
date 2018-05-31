@@ -1,0 +1,336 @@
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:149] [INFO] 开始执行 cd /home/frank/webdir/service-api;/usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:160] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:161] [INFO] git操作结束 !!!
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:164] [INFO] 开始执行同步 ...
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:173] [INFO] 
+同步项目: service-api 到北京机房机房 172.28.6.128 成功
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:173] [INFO] 
+同步项目: service-api 到北京机房机房 172.28.6.128 成功
+同步项目: service-api 到北京机房机房 172.28.6.129 成功
+2018-05-29 16:02:15 [Thread-9:140272181909248] [gpublish:178] [INFO] 同步结束 !!!
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:149] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:160] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:161] [INFO] git操作结束 !!!
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:164] [INFO] 开始执行同步 ...
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:174] [INFO] 
+同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:174] [INFO] 
+同步项目[service-api]到[北京机房] 172.28.6.128 成功
+同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:09:12 [Thread-9:139754393605888] [gpublish:179] [INFO] 同步结束 !!!
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:149] [INFO] 开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:160] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:161] [INFO] git操作结束 !!!
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:164] [INFO] 开始执行同步 ...
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:176] [INFO] 
+同步项目[service-api]到[北京机房] 172.28.6.128 成功
+同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:11:46 [Thread-9:140086618916608] [gpublish:177] [INFO] 同步结束 !!!
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:149] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:160] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:161] [INFO] git操作结束 !!!
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:164] [INFO] 开始执行同步 ...
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:176] [INFO] 
+同步项目[service-api]到[北京机房] 172.28.6.128 成功
+同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:12:36 [Thread-26:140086618916608] [gpublish:177] [INFO] 同步结束 !!!
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:149] [INFO] 开始执行 /usr/bin/git reset --hard fdf21d647bec904239ffdac14
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:160] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:161] [INFO] git操作结束 !!!
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:164] [INFO] 开始执行同步 ...
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:173] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:173] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:15:25 [Thread-9:140399890450176] [gpublish:178] [INFO] 同步结束 !!!
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:148] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:157] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:158] [INFO] git操作结束 !!!
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:161] [INFO] 开始执行同步 ...
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:28:08 [Thread-9:140048078993152] [gpublish:174] [INFO] 同步结束 !!!
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:148] [INFO] 开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:157] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:158] [INFO] git操作结束 !!!
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:161] [INFO] 开始执行同步 ...
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:31:44 [Thread-26:140048078993152] [gpublish:174] [INFO] 同步结束 !!!
+2018-05-29 16:33:35 [Thread-9:139906205509376] [gpublish:137] [INFO] 开始执行 /usr/bin/git clone http://publish:publish@222.73.33.131:8002/monitor/service-api.git /home/frank/webdir/service-api
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:157] [INFO] Cloning into '/home/frank/webdir/service-api'...
+
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:158] [INFO] git操作结束 !!!
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:161] [INFO] 开始执行同步 ...
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:33:36 [Thread-9:139906205509376] [gpublish:174] [INFO] 同步结束 !!!
+2018-05-29 16:41:22 [Thread-9:140695260092160] [gpublish:137] [INFO] 开始执行 /usr/bin/git clone --progress http://publish:publish@222.73.33.131:8002/monitor/service-api.git /home/frank/webdir/service-api
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:157] [INFO] Cloning into '/home/frank/webdir/service-api'...
+
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:158] [INFO] git操作结束 !!!
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:161] [INFO] 开始执行同步 ...
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:169] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:41:23 [Thread-9:140695260092160] [gpublish:174] [INFO] 同步结束 !!!
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:152] [INFO] 开始执行 /usr/bin/git reset --hard fdf21d647bec904239ffdac14
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:161] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:162] [INFO] git操作结束 !!!
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:165] [INFO] 开始执行同步 ...
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:173] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:173] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 16:58:34 [Thread-18:139667055372032] [gpublish:178] [INFO] 同步结束 !!!
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:154] [INFO] 开始执行 /usr/bin/git reset --hard fdf21d647bec904239ffdac14
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:163] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:164] [INFO] git操作结束 !!!
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:167] [INFO] 开始执行同步 ...
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:175] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:175] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 17:14:34 [Thread-58:140601383184128] [gpublish:180] [INFO] 同步结束 !!!
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:154] [INFO] 开始执行 /usr/bin/git reset --hard fdf21d647bec904239ffdac14
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:163] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:164] [INFO] git操作结束 !!!
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:167] [INFO] 开始执行同步 ...
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:175] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:175] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 17:14:52 [Thread-8:140562854303488] [gpublish:180] [INFO] 同步结束 !!!
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:158] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:167] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 22:51:35 [Thread-3:140570009429760] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:158] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:167] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 22:54:55 [Thread-7:140570009429760] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:158] [INFO] 开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-29 22:55:08 [Thread-10:140570009429760] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 10:57:35 [Thread-2:140059115149056] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 10:58:01 [Thread-3:140059115149056] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 10:58:49 [Thread-9:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 10:59:09 [Thread-15:140058875127552] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:01:23 [Thread-21:140059097052928] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:02:29 [Thread-53:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:02:34 [Thread-59:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:04:18 [Thread-60:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:07:35 [Thread-64:140059097052928] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:09:37 [Thread-76:140059097052928] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:09:56 [Thread-80:140059097052928] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:10:11 [Thread-84:140059097052928] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:10:29 [Thread-88:140058866734848] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:19:28 [Thread-153:140058875127552] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:49:26 [Thread-203:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:50:58 [Thread-211:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:51:03 [Thread-213:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:51:08 [Thread-218:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:51:35 [Thread-223:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:54:02 [Thread-240:140058883520256] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:167] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 11:54:20 [Thread-247:140058858342144] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:158] [INFO] 
+开始执行 /usr/bin/git reset --hard 6f120e2e948f1e2cbe5d23a86
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:167] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:168] [INFO] git操作结束 !!!
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:171] [INFO] 开始执行同步 ...
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:179] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 12:08:28 [Thread-277:140059105445632] [gpublish:184] [INFO] 同步结束 !!!
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:142] [INFO] #####################################这是分隔符######################################
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:159] [INFO] 开始执行 /usr/bin/git reset --hard 49625b73d4771ceb0ba40eeeb
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:168] [INFO] HEAD is now at 49625b7 监控获取OPENID接口
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:169] [INFO] git操作结束 !!!
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:172] [INFO] 开始执行同步 ...
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 12:12:02 [Thread-47:140352174147328] [gpublish:185] [INFO] 同步结束 !!!
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:142] [INFO] ######################这是分隔符#######################
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:159] [INFO] 开始执行 /usr/bin/git reset --hard 17cea996ac676dad3061c8d9c
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:168] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:169] [INFO] git操作结束 !!!
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:172] [INFO] 开始执行同步 ...
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 12:15:05 [Thread-27:140609551247104] [gpublish:185] [INFO] 同步结束 !!!
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:142] [INFO] ######################这是分隔符#######################
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:159] [INFO] 开始执行 /usr/bin/git reset --hard ce284674dd5a54ebf919f4171
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:168] [INFO] HEAD is now at ce28467 短信告警
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:169] [INFO] git操作结束 !!!
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:172] [INFO] 开始执行同步 ...
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:180] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 15:04:04 [Thread-22:140259089483520] [gpublish:185] [INFO] 同步结束 !!!
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:142] [INFO] ######################这是分隔符#######################
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:166] [INFO] 开始执行 /usr/bin/git reset --hard fdf21d647bec904239ffdac14
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:175] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:176] [INFO] git操作结束 !!!
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:179] [INFO] 开始执行同步 ...
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:187] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:187] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-05-30 18:26:54 [Thread-62:139753730598656] [gpublish:192] [INFO] 同步结束 !!!

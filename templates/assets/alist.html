@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}资产列表{% endblock %}
+
+{% block css %}
+
+<!-- DataTables 1.10.7 -->
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header">
+    <h1>
+        资产列表
+        <small>assets list</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">资产列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+
+            <div class="box">
+                <div class="box-header">
+                    <h3 class="box-title">资产列表<small>(平台运维)</small></h3>
+                    <!--
+                    <div class="btn-group pull-right">
+                        <button type="button" class="btn btn-default" id="addRow">新增</button>
+                        <button type="button" class="btn btn-default" id="editRow">编辑</button>
+                        <button type="button" class="btn btn-default" id="deleteRow">删除</button>
+                    </div>
+                    -->
+                </div>
+
+                <div class="box-body">
+                    <table id="assets_table" class="display table table-bordered table-hover" style="width:100%;">
+                        <thead>
+                        <tr>
+                            <th class="text-center">序号</th>
+                            <th class="text-center">主机名</th>
+                            <th class="text-center">所属项目</th>
+                            <th class="text-center">操作系统</th>
+                            <th class="text-center">所在机房</th>
+                            <th class="text-center">公网IP</th>
+                            <th class="text-center">内网IP</th>
+                            <th class="text-center">CPU核数</th>
+                            <th class="text-center">内存</th>
+                            <th class="text-center">硬盘</th>
+                            <th class="text-center">操作</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for asset in assets %}
+                        <tr>
+                            <td class="text-center">{{ forloop.counter }}</td>
+                            <td class="text-left">{{ asset.hostname }}</td>
+                            <td>
+                                {% for project in asset.project_name.all %}     <!-- ManyToMany -->
+                                    <label class="label label-default text-left">{{ project.name }}</label>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </td>
+                            <td class="text-center">{{ asset.os_type }}</td>
+                            <td class="text-center">{{ asset.idc|default:"-" }}</td>
+                            <td class="text-left">{{ asset.public_ip }}</td>
+                            <td class="text-left">{{ asset.private_ip1 }}</td>
+                            <td class="text-center">{{ asset.cpu }}核</td>
+                            <td class="text-center">{{ asset.memory }}</td>
+                            <td class="text-center">{{ asset.disk }}</td>
+
+                            <td>
+                                <a href="{% url 'assets:detail' asset.id %}">
+                                    <button class="btn btn-success">详情</button>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                            <tr>没有数据！</tr>
+                        {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>  <!-- box-body -->
+            </div>  <! -- box -->
+        </div>  <! -- col -->
+    </div>  <! -- row -->
+</section>
+
+
+<!-- 增加资产 -->
+<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
+                <h5 class="modal-title" id="addModalLabel">
+                    新增资产
+                </h5>
+            </div> <!-- /.modal-header -->
+
+            <div class="modal-body">
+                <form action="{% url 'assets:add' %}" method="POST" class="form-horizontal" id="add-form" name="add-form">
+                    <div class="box-body">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <lable for="asset_type" class="col-sm-3 control-label">资产类型</lable>
+                                <div class="col-sm-8">
+                                    <label class="control-label"> <input type="radio" name="asset_type" data-flag="icheck" class="square-green" value="pm"> 物理服务器
+                                    </label> &nbsp; <label class="control-label"> <input type="radio" name="asset_type" data-flag="icheck" class="square-green" value="vm"> 虚拟服务器
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="hostname" class="col-sm-3 control-label">主机名</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="hostname" name="hostname" placeholder="主机名">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sn" class="col-sm-3 control-label">序列号</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="sn" name="sn" placeholder="序列号">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="os_type" class="col-sm-3 control-label">操作系统</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="os_type" name="os_type" placeholder="操作系统">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cpu" class="col-sm-3 control-label">CPU</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="cpu" name="cpu" placeholder="CPU">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="disk" class="col-sm-3 control-label">硬盘</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="disk" name="disk" placeholder="硬盘">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="memory" class="col-sm-3 control-label">内存</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="memory" name="memory" placeholder="内存">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="memory" class="col-sm-3 control-label">资产状态</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control" id="status" name="status">
+                                        <option value="0">在线</option>
+                                        <option value="1">下线</option>
+                                        <option value="2">未知</option>
+                                        <option value="3">故障</option>
+                                        <option value="4">备用</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div> <!-- /.col-md-6 -->
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="idc" class="col-sm-3 control-label">所在机房</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control" id="idc" name="idc">
+                                        <option value="北京机房">北京机房</option>
+                                        <option value="嘉定机房">嘉定机房</option>
+                                        <option value="杨浦机房">杨浦机房</option>
+                                        <option value="真如机房">真如机房</option>
+                                        <option value="国安机房">国安机房(南汇机房)</option>
+                                        <option value="松江机房">松江机房</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="public_ip" class="col-sm-3 control-label">公网IP</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="public_ip" name="public_ip" placeholder="公网IP">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="private_ip1" class="col-sm-3 control-label">管理IP</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="private_ip1" name="private_ip1" placeholder="管理IP">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="private_ip2" class="col-sm-3 control-label">内网IP2</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="private_ip2" name="private_ip2" placeholder="内网IP2">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="private_ip3" class="col-sm-3 control-label">内网IP3</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="private_ip3" name="private_ip3" placeholder="内网IP3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="project_name" class="col-sm-3 control-label">所在项目</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="project_name" name="project_name" placeholder="所在项目">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="project_domain_name" class="col-sm-3 control-label">使用域名</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="project_domain_name" name="project_domain_name" placeholder="使用域名">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="project_port" class="col-sm-3 control-label">使用端口</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="project_port" name="project_port" placeholder="使用端口">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="project_cn_name" class="col-sm-3 control-label">项目简介</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="project_cn_name" name="project_cn_name" placeholder="项目简介">
+                                </div>
+                            </div>
+                        </div> <!-- /.col-md-6 -->
+                    </div> <!-- /.box-body -->
+                    <div class="box-footer text-right">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary">提交</button>
+                    </div>
+                </form>
+            </div> <!-- /.modal-body -->
+        </div> <!-- /.modal-content -->
+    </div> <!-- /.modal-dialog -->
+</div> <!-- /.modal -->
+
+{% endblock %}
+
+
+{% block script %}
+<script src="{% static 'plugins/datatables/dataTables.select.min.js' %}"></script>
+<!-- page script -->
+<script>
+      $(document).ready(function () {
+          var table = $('#assets_table').DataTable({
+              "processing": true,
+              "bStateSave": true,
+              "bJQueryUI": true,
+              "paging": true,       <!-- 允许分页 -->
+              "pagingType": "full_numbers",
+              "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+              "searching": true,    <!-- 允许内容搜索 -->
+              "ordering": true,     <!-- 允许排序 -->
+              "info": true,         <!-- 显示信息 -->
+              "scrollX": "100%",
+              "scrollY": 550,
+              "bAutoWidth": false,
+              "language": {
+                  "search": "搜索: ",
+                  "lengthMenu": "显示 _MENU_ 条",
+                  "zeroRecords": "没有您要搜索的内容",
+                  "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                  "infoEmpty": "记录数为0",
+                  "infoFiltered": "(全部记录数 _MAX_ 条)",
+                  "infoPostFix": "",
+                  "paginate": {
+                      "sFirst": "第一页",
+                      "sPrevious": "上一页",
+                      "sNext": "下一页",
+                      "sLast": "最后一页"
+                  }
+              },
+          });
+
+          $("#assets_table tbody").on('click', 'tr', function() {
+              if ($(this).hasClass('selected')) {
+                  $(this).removeClass('selected');
+              }
+              else {
+                  table.$('tr.selected').removeClass('selected');
+                  $(this).addClass('selected');
+              }
+          });
+
+
+          $('#assets_table_filter').append(' <button type="button" class="btn btn-primary add_asset" data-toggle="modal" data-target="#addModal">新增</button>');
+          $('#assets_table_filter').append(' <button type="button" class="btn btn-default edit_asset" data-toggle="modal" data-target="#editModal">编辑</button>');
+          $('#assets_table_filter').append(' <button type="button" class="btn btn-default del_asset" data-toggle="modal" data-target="#deleteModal">删除</button>');
+
+          var add_btn = document.getElementsByClassName("add_asset")[0];
+          var edit_btn = document.getElementsByClassName("edit_asset")[0];
+          var del_btn = document.getElementsByClassName("del_asset")[0];
+
+          edit_btn.disabled = true;
+          del_btn.disabled = true;
+      });
+
+
+</script>
+
+{% endblock %}
