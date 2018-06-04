@@ -80,7 +80,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'giant_autoops',
-        'USER': 'root',
+        'USER': 'giant',
         'PASSWORD': 'changmE$',
         'HOST': '127.0.0.1',
         'PORT': '3306',

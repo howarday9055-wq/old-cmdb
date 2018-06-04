@@ -9,3 +9,14 @@
 2018-06-03 21:14:26 [Thread-49:140392584001280] [gpublish:225] [INFO] 同步项目[service-api]到172.28.6.129开始...
 2018-06-03 21:14:26 [Thread-49:140392584001280] [gpublish:232] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
 2018-06-03 21:14:26 [Thread-49:140392584001280] [gpublish:234] [INFO] 同步项目[service-api]到172.28.6.129结束!
+2018-06-04 11:27:53 [Thread-23:139862811416320] [gpublish:166] [INFO] ######################这是分割线#######################
+2018-06-04 11:27:53 [Thread-23:139862811416320] [gpublish:182] [INFO] 开始执行 /usr/bin/git clone --progress http://publish:publish@222.73.33.131:8002/monitor/service-api.git /home/giant/webdir/service-api > /home/giant/webdir/logs/git_operation.log 2>&1
+2018-06-04 11:27:53 [Thread-23:139862811416320] [gpublish:187] [INFO] 开始执行 /usr/bin/git reset --hard ba7f4485aa7fecacb953393ea
+2018-06-04 11:27:53 [Thread-23:139862811416320] [gpublish:196] [INFO] HEAD is now at ba7f448 超时时间10秒
+2018-06-04 11:27:53 [Thread-23:139862811416320] [gpublish:197] [INFO] git操作结束 !!!
+2018-06-04 11:27:54 [Thread-23:139862811416320] [gpublish:225] [INFO] 同步项目[service-api]到172.28.6.128开始...
+2018-06-04 11:27:54 [Thread-23:139862811416320] [gpublish:232] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.128 成功
+2018-06-04 11:27:54 [Thread-23:139862811416320] [gpublish:234] [INFO] 同步项目[service-api]到172.28.6.128结束!
+2018-06-04 11:27:54 [Thread-23:139862811416320] [gpublish:225] [INFO] 同步项目[service-api]到172.28.6.129开始...
+2018-06-04 11:27:55 [Thread-23:139862811416320] [gpublish:232] [INFO] 同步项目[service-api]到[北京机房] 172.28.6.129 成功
+2018-06-04 11:27:55 [Thread-23:139862811416320] [gpublish:234] [INFO] 同步项目[service-api]到172.28.6.129结束!

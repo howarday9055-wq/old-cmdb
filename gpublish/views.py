@@ -168,7 +168,7 @@ def git_op(project, version, git_url):
     web_base_dir = "/home/giant/webdir"
     logs_dir = os.path.join(web_base_dir, 'logs')
     if not os.path.isdir(logs_dir):
-        os.makedirs(logs_dir)
+        os.makedirs(logs_dir, mode=0o755)
 
     cmd_git = "/usr/bin/git"
     project_list = os.listdir(web_base_dir)
@@ -202,12 +202,12 @@ def release(project, m_room, server, web_path):
     # 分发机代码存放
     web_base_dir = "/home/giant/webdir"
     if not os.path.isdir(web_base_dir):
-        os.makedirs(web_base_dir)
+        os.makedirs(web_base_dir, mode=0o755)
     # 具体项目目录
     web_dir = os.path.join(web_base_dir, project)
     exclude_dir = os.path.join(web_base_dir, 'exclude')
     if not os.path.isdir(exclude_dir):
-        os.mkdir(exclude_dir)
+        os.mkdir(exclude_dir, mode=0o755)
     exclude_file = os.path.join(web_base_dir, 'exclude', project)
     if not os.path.isfile(exclude_file):
         with open(exclude_file, 'a') as f:
