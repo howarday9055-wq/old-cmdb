@@ -28,23 +28,22 @@ log_file = LOGGING['handlers']['gpublish']['filename']
 def index(request):
     return render(request, "release/index.html")
 
-# 列出所有项目
-raw_project_list = Project.objects.values_list("name")
-project_list = []
-for project in raw_project_list:
-    project_list.append(project[0].strip())
-# 列出机房
-raw_idc_list = IDC.objects.values_list("name")
-idc_list = []
-for idc in raw_idc_list:
-    idc_list.append(idc[0].strip())
-
 
 @login_required
 def update(request):
     # 开发提交的发布项目录入数据库
     if request.method == "GET":
-        return render(request, "gpublish/update.html", globals())
+        # 列出所有项目
+        raw_project_list = Project.objects.values_list("name")
+        project_list = []
+        for project in raw_project_list:
+            project_list.append(project[0].strip())
+        # 列出机房
+        raw_idc_list = IDC.objects.values_list("name")
+        idc_list = []
+        for idc in raw_idc_list:
+            idc_list.append(idc[0].strip())
+        return render(request, "gpublish/update.html", locals())
 
     if request.method == "POST":
         d_project = request.POST.get("DeployProject", None)
