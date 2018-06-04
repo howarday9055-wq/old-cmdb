@@ -4,83 +4,27 @@
 
 {% block content %}
 
-<div class="box">
-    <div class="box-body">
-        <table class="table table-bordered text-center">
-            <caption style="text-align:center;"><h1>Giant AutoOps</h1></caption>
-            <tbody>
-            <tr>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>Zabbix监控</span>
-                    </a>
-                </td>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>Grafana展示</span>
-                    </a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>万网DNS</span>
-                    </a>
-                </td>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>DNSPod</span>
-                    </a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>Kibana日志查询</span>
-                    </a>
-                </td>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>北京机房NetScaler</span>
-                    </a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>嘉定机房NetScaler</span>
-                    </a>
-                </td>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>杨浦机房NetScaler</span>
-                    </a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>OpenStack云主机</span>
-                    </a>
-                </td>
-                <td>
-                    <a href="#" class="btn btn-block btn-primary">
-                        <i class="fa fa-circle pull-left"></i> <span>GA管理后台</span>
-                    </a>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
-    </div>
-</div>
+<div class="container">
+    <div class="row">
+        <h1 style="text-align:center;">Giant Autoops</h1>
+        <div class="col-sm-4">
+            <h2>Zabbix</h2>
+            <p><a class="btn btn-primary pull-left" href="#">Go to ZabbixServer</a></p>
+        </div>
+        <div class="col-sm-4">
+            <h2>Grafana</h2>
+            <p><a class="btn btn-primary pull-left" href="#">Go to Grafana</a></p>
+        </div>
+        <div class="col-sm-4">
+            <h2>Kibana</h2>
+            <p><a class="btn btn-primary pull-left" href="#">Go to Kibana</a></p>
+        </div>
+    </div> <!-- ./row -->
+</div> <!-- ./container -->
 
 
 {% endblock %}
 
-{% block script %}
 
-
-{% endblock %}
 
 

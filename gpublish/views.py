@@ -18,6 +18,8 @@ import os
 import sys
 import traceback
 import subprocess
+from multiprocessing import Process
+from multiprocessing import Pool
 # Create your views here.
 logger = logging.getLogger("gpublish")
 log_file = LOGGING['handlers']['gpublish']['filename']
@@ -121,89 +123,124 @@ def do_update(request, update_id):
         servers_test = []
         server_test = Project.objects.values_list("test_ip").filter(name=do_project)[0][0]
         servers_test.append(server_test)
-        data = ""
+
         if do_version:
+            # 获取版本
+            git_data = git_op(do_project, do_version, git_url)
             if int(level) == 0:
-                data += release(do_project, do_version, do_idc, servers_online, web_path, git_url)
+                p = Pool(10)
+                rsync_data = ""
+                for server in servers_online:
+                    res = p.apply_async(release, args=(do_project, do_idc, server, web_path, ))
+                    rsync_data = rsync_data + "\n" + res.get()
+                p.close()
+                p.join()
             elif int(level) == 1:
-                data += release(do_project, do_version, do_idc, servers_test, web_path, git_url)
+                rsync_data = release(do_project, do_idc, server_test, web_path, )
         else:
+            # 获取版本
+            git_data = git_op(do_project, do_pversion, git_url)
             if int(level) == 0:
-                data += release(do_project, do_pversion, do_idc, servers_online, web_path, git_url)
+                p = Pool(10)
+                rsync_data = ""
+                for server in servers_online:
+                    res = p.apply_async(release, args=(do_project, do_idc, server, web_path, ))
+                    rsync_data = rsync_data + "\n" + res.get()
+                p.close()
+                p.join
             elif int(level) == 1:
-                data += release(do_project, do_pversion, do_idc, servers_test, web_path, git_url)
-        if "失败" not in data or 'error' not in data or 'fail' not in data:
+                rsync_data = release(do_project, do_idc, server_test, web_path, )
+
+        if "失败" not in rsync_data or 'error' not in rsync_data or 'fail' not in rsync_data:
             t = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
             db = Mysql("giant_autoops")
             sql = "update release_markrelease set status=1 where m_time regexp '%s*'" % t
             db.exe_cursor(sql)
             db.db.commit()
 
-        #return HttpResponseRedirect("/gpublish/list_publish/")
+        data = git_data + "\n" + rsync_data
         return render(request, "gpublish/result.html", locals())
 
 
-def release(project, version, m_room, servers, web_path, git_url=None):
+def git_op(project, version, git_url):
+    logger.info("这是分割线".center(50, "#"))
     # 分发机代码存放
-    web_base_dir = "/home/frank/webdir"
+    web_base_dir = "/home/giant/webdir"
+    logs_dir = os.path.join(web_base_dir, 'logs')
+    if not os.path.isdir(logs_dir):
+        os.makedirs(logs_dir)
 
     cmd_git = "/usr/bin/git"
     project_list = os.listdir(web_base_dir)
     # 具体项目目录
     web_dir = os.path.join(web_base_dir, project)
-    os.path.join(BASE_DIR, 'logs', )
-    logger.info("这是分隔符".center(50, "#"))
-    try:
-        if project not in project_list:
-            if version:
-                git_clone_cmd = "%s clone --progress %s %s > %s 2>&1" % (cmd_git, git_url, web_dir, log_file)
-                #
-                logger.info("开始执行 %s" % git_clone_cmd)
-                git_clone_res = subprocess.Popen(git_clone_cmd, stdout=subprocess.PIPE, shell=True)
-                git_data = git_clone_res.stdout.read().decode().strip()
-                git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
-                #
-                logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
-                git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
-                git_data += git_reset_res.stdout.read().decode().strip()
-            else:
-                git_clone_cmd = "%s clone --progress %s %s > %s 2>&1" % (cmd_git, git_url, web_dir, log_file)
-                #
-                logger.info("开始执行 %s" % git_clone_cmd)
-                git_clone_res = subprocess.Popen(git_clone_cmd, stdout=subprocess.PIPE, shell=True)
-                git_data = git_clone_res.stdout.read().decode().strip()
-        else:
-            if version:
-                git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
-                #
-                logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
-                git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
-                git_data = git_reset_res.stdout.read().decode().strip()
-            else:
-                git_pull_cmd = "cd %s;%s pull" % (web_dir, cmd_git)
-                #
-                logger.info("开始执行 %s" % git_pull_cmd.split(';')[1])
-                git_pull_res = subprocess.Popen(git_pull_cmd, stdout=subprocess.PIPE, shell=True)
-                git_data = git_pull_res.stdout.read().decode().strip()
-        logger.info(git_data)
-        logger.info("git操作结束 !!!")
+    log_file = os.path.join(logs_dir, 'git_operation.log')
 
+    if project not in project_list:
+        git_clone_cmd = "%s clone --progress %s %s > %s 2>&1" % (cmd_git, git_url, web_dir, log_file)
+        #
+        logger.info("开始执行 %s" % git_clone_cmd)
+        git_clone_res = subprocess.Popen(git_clone_cmd, stdout=subprocess.PIPE, shell=True)
+        git_data = git_clone_res.stdout.read().decode().strip()
+        git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
+        #
+        logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
+        git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
+        git_data += git_reset_res.stdout.read().decode().strip()
+    else:
+        git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
+        #
+        logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
+        git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
+        git_data = git_reset_res.stdout.read().decode().strip()
+    logger.info(git_data)
+    logger.info("git操作结束 !!!")
+    return git_data
+
+
+def release(project, m_room, server, web_path):
+    # 分发机代码存放
+    web_base_dir = "/home/giant/webdir"
+    if not os.path.isdir(web_base_dir):
+        os.makedirs(web_base_dir)
+    # 具体项目目录
+    web_dir = os.path.join(web_base_dir, project)
+    exclude_dir = os.path.join(web_base_dir, 'exclude')
+    if not os.path.isdir(exclude_dir):
+        os.mkdir(exclude_dir)
+    exclude_file = os.path.join(web_base_dir, 'exclude', project)
+    if not os.path.isfile(exclude_file):
+        with open(exclude_file, 'a') as f:
+            f.write(".git\n")
+            f.write(".svn\n")
+            f.write(".svn2\n")
+    ##### 要配置哪些文件不需要发版
+
+    try:
         rsync_log_file = os.path.join(web_base_dir, 'logs', 'rsync.log')
-        logger.info("开始执行同步 ...")
-        rsync_data = ""
-        for server in servers:
-            rsync_cmd = "rsync -vzrtopg --progress --exclude-from=%s/exclude-file %s %s:%s >%s" \
-                        % (web_base_dir, web_dir, server.strip(), web_path, rsync_log_file)
-            res = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-            returncode = res.wait()
-            if returncode == 0:
-                rsync_data += "\n同步项目[%s]到[%s] %s 成功" % (project, m_room, server)
-                logger.info("同步项目[%s]到[%s] %s 成功" % (project, m_room, server))
-            else:
-                rsync_data += "\n同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read())
-                logger.error("同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read()))
-        logger.info("同步结束 !!!")
-        return_data = git_data + rsync_data
+        f = open(rsync_log_file, 'a')
+        f.write("同步项目[%s]到%s开始..." % (project, server))
+        f.write("\n")
+        f.close()
+        logger.info("同步项目[%s]到%s开始..." % (project, server))
+        rsync_cmd = "rsync -vzrtopg --progress --exclude-from=%s %s %s:%s >> %s" \
+                    % (exclude_file, web_dir, server.strip(), web_path, rsync_log_file)
+        res = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
+        returncode = res.wait()
+        if returncode == 0:
+            rsync_data = "同步项目[%s]到[%s] %s 成功" % (project, m_room, server)
+            logger.info("同步项目[%s]到[%s] %s 成功" % (project, m_room, server))
+
+            logger.info("同步项目[%s]到%s结束!" % (project, server))
+            f = open(rsync_log_file, 'a')
+            f.write("同步项目[%s]到%s结束!" % (project, server))
+            f.write("\n")
+            f.write("\n")
+            f.close()
+        else:
+            rsync_data = "同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read())
+            logger.error("同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read()))
+        return_data = rsync_data
     except:
         return_data = traceback.format_exc()
     return return_data

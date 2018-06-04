@@ -25,7 +25,7 @@ def alist(request):
 
 @login_required
 def dashboard(request):
-    pass
+    return HttpResponse("还没开发")
 
 @login_required
 def detail(request, asset_id):
