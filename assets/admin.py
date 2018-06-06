@@ -45,7 +45,7 @@ class ServiceAdmin(admin.ModelAdmin):
 
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('name', 'git_url', 'web_path', 'domain_name', 'cn_name', 'domain_type', 'port', 'test_ip')
+    list_display = ('name', 'git_url', 'web_path', 'domain_name', 'cn_name', 'domain_type', 'port', 'test_ip', 'comment')
     search_fields = ('name', 'domain_name', )
 
 
