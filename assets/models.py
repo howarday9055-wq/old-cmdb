@@ -90,6 +90,7 @@ class Project(models.Model):
     domain_type = models.CharField(max_length=64, verbose_name="运营商", blank=True, null=True)
     port = models.IntegerField(verbose_name="端口", blank=True, null=True)
     test_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
+    comment = models.CharField(max_length=512, verbose_name="备注", blank=True, null=True)
 
     def __str__(self):
         return self.name
