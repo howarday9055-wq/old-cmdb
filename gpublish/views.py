@@ -202,6 +202,11 @@ def release(project, m_room, server, web_path):
     web_base_dir = "/home/giant/webdir"
     if not os.path.isdir(web_base_dir):
         os.makedirs(web_base_dir, mode=0o755)
+    ret = subprocess.Popen("chown -R nobody. %s" % web_base_dir, shell=True)
+    if ret.wait() == 0:
+        logger.info("%s项目的权限修改为nobody成功" % project)
+    else:
+        logger.warnning("%s项目的权限修改为nobody失败" % project)
     # 具体项目目录
     web_dir = os.path.join(web_base_dir, project)
     exclude_dir = os.path.join(web_base_dir, 'exclude')
