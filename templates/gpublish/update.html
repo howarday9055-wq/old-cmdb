@@ -46,7 +46,7 @@
                     <div class="form-group">
                         <label class="col-sm-2 control-label">发布版本号</label>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control" name="DeployVersion" id="DeployVersion" placeholder="请输入版本号">
+                            <input type="text" class="form-control" name="DeployVersion" id="DeployVersion" placeholder="请输入版本号" value="">
                         </div>
                     </div>
 
@@ -103,7 +103,6 @@
         $("#update_form").bootstrapValidator({
             message: "请输入有效值",      // 为这个字段指定通用错误提示语
             excluded: [':disabled', ':hidden'],     // 指定验证的情况
-            
             live: 'enabled',    // 字段值有变化就触发验证
             fields: {
                 DeployProject: {
@@ -122,6 +121,9 @@
                 },
                 DeployVersion: {
                     validators: {
+                        notEmpty: {
+                            message: "发布版本号不能为空"
+                        },
                         stringLength: {
                             min: 25,
                             message: "发布版本号长度不能小于25位"
