@@ -124,7 +124,7 @@ def do_update(request, update_id):
         servers_test.append(server_test)
 
         if do_version:
-            # 获取版本
+            # 拉取代码
             git_data = git_op(do_project, do_version, git_url)
             if int(level) == 0:
                 p = Pool(10)
@@ -137,7 +137,7 @@ def do_update(request, update_id):
             elif int(level) == 1:
                 rsync_data = release(do_project, do_idc, server_test, web_path, )
         else:
-            # 获取版本
+            # 拉取代码
             git_data = git_op(do_project, do_pversion, git_url)
             if int(level) == 0:
                 p = Pool(10)

@@ -2,22 +2,86 @@
 {% load staticfiles %}
 {% block title %}GOP首页{% endblock %}
 
+{% block css %}
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<div class="container">
+<div class="container gop-list">
     <div class="row">
-        <h1 style="text-align:center;">Giant Autoops</h1>
-        <div class="col-sm-4">
-            <h2>Zabbix</h2>
-            <p><a class="btn btn-primary pull-left" href="#">Go to ZabbixServer</a></p>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://172.28.161.129/zabbix">Zabbix</a></h3>
+            <p>Zabbix is a mature and effortless enterprise-class open source monitoring solution for network monitoring and application monitoring of millions of metrics.</p>
+            <span>1</span>
         </div>
-        <div class="col-sm-4">
-            <h2>Grafana</h2>
-            <p><a class="btn btn-primary pull-left" href="#">Go to Grafana</a></p>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://118.194.48.65:3000">Grafana</a></h3>
+            <p>Data visualization & Monitoring with support for Graphite, InfluxDB, Prometheus, Elasticsearch and many more databases.</p>
+            <span>2</span>
         </div>
-        <div class="col-sm-4">
-            <h2>Kibana</h2>
-            <p><a class="btn btn-primary pull-left" href="#">Go to Kibana</a></p>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://115.159.252.197:15601">Kibana</a></h3>
+            <p>visualizing, analyzing, and exploring your data with Elastic in minutes.</p>
+            <span>3</span>
+        </div>
+    </div> <!-- ./row -->
+    <div class="row">
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="https://console.qcloud.com/domain">DNSPod</a></h3>
+            <p>DNSPod是国内提供智能DNS产品的网站，致力于为各类网站提供高质量的电信、网通、教育网双线或者三线智能DNS免费解析。</p>
+            <span>4</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="https://wanwang.aliyun.com/">万网</a></h3>
+            <p>万网是基于云计算领先的互联网应用服务提供商，阿里云旗下品牌,域名注册服务提供商。</p>
+            <span>5</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://222.73.196.13/dashboard/project/">OpenStack</a></h3>
+            <p>OpenStack is a cloud operating system that controls large pools of compute, storage, and networking resources throughout a datacenter.</p>
+            <span>6</span>
+        </div>
+    </div> <!-- ./row -->
+    <div class="row">
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://ga.mztgame.com">GA</a></h3>
+            <p>巨人移动管理系统</p>
+            <span>7</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3 class="dropdown-toggle" data-toggle="dropdown"><a href="###">NetScaler</a></h3>
+            <div class="dropdown-menu drop-list" role="menu">
+                <ul>
+                    <li><a target="_blank" href="http://10.20.49.9">杨浦机房</a></li>
+                    <li><a target="_blank" href="http://172.28.161.249">嘉定机房</a></li>
+                    <li><a target="_blank" href="http://10.20.8.253">北京机房</a></li>
+                </ul>
+            </div>
+            <p>负载均衡</p>
+            <span>8</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://tb.ztgame.com/organization/58eb19e8ef6696ac1aa07376/projects">Teambition</a></h3>
+            <p>管理项目，跟踪任务进度，存储项目文件，团队协作更高效。</p>
+            <span>9</span>
+        </div>
+    </div> <!-- ./row -->
+    <div class="row">
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://172.28.161.150/static/online_public_ip/online_subnet_ip.txt">子网列表</a></h3>
+            <p>各项目各机房的服务机器IP列表</p>
+            <span>10</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://172.28.161.150/static/online_public_ip/game_id.txt">游戏ID</a></h3>
+            <p>各游戏的GAME ID</p>
+            <span>11</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="#">其它链接</a></h3>
+            <p>其它链接</p>
+            <span>12</span>
         </div>
     </div> <!-- ./row -->
 </div> <!-- ./container -->

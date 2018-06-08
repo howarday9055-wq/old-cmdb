@@ -1,0 +1,49 @@
+.gop-list {
+    padding: 50px 0;
+}
+.list-item a {
+    font-weight: 700;
+}
+.list-item {
+    position: relative;
+    padding-left: 95px;
+    margin-bottom: 30px;
+}
+.list-item .dropdown-toggle a:after {
+    content: ' ▾';
+}
+.list-item.open .dropdown-toggle a:after {
+    content: ' ▴';
+}
+.list-item:last-child {
+    margin-bottom: 30px;
+}
+.list-item span {
+    position: absolute;
+    width:60px;
+    height: 60px;
+    background-color: #535e70;
+    color: #fff;
+    font-size: 30px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 60px;
+    left: 15px;
+    top: 16px;
+}
+.drop-list {
+    position: absolute;
+    left:95px;
+    top: 50px;
+    -webkit-box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    -moz-box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+}
+.drop-list ul {
+    margin: 0;
+    padding: 0 10px;
+}
+.drop-list li {
+    list-style: none;
+    padding: 4px 0;
+}

@@ -3,7 +3,7 @@
 {% block title %}发布提交{% endblock %}
 
 {% block css %}{% endblock %}
-
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/bootstrapValidator.min.css' %}">
 {% block content %}
 
 <section class="content-header">
@@ -18,12 +18,12 @@
     <div class="container">
             <div class="well">
 
-                <form class="form-horizontal" role="form" action="{% url 'gpublish:update' %}" method="POST" id="form-deployproject">
+                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:update' %}" method="POST" id="form-deployproject">
                     <div class="form-group">
                         <label class="col-sm-2 control-label">发布项目</label>
                         <div class="col-sm-4">
                             <select class="form-control" name="DeployProject" id="DeployProject">
-                                <option>=请选择发布项目=</option>
+                                <option value="">=请选择发布项目=</option>
                                 {% for DeployProject in project_list %}
                                 <option value="{{ DeployProject }}">{{ DeployProject }}</option>
                                 {% endfor %}
@@ -35,7 +35,7 @@
                         <label class="col-sm-2 control-label">发布机房</label>
                         <div class="col-sm-4">
                             <select class="form-control" name="DeployRoom" id="DeployRoom">
-                                <option>=请选择发布机房=</option>
+                                <option value="">=请选择发布机房=</option>
                                 {% for DeployIDC in idc_list %}
                                 <option value="{{ DeployIDC }}">{{ DeployIDC }}</option>
                                 {% endfor %}
@@ -97,4 +97,61 @@
 
 {% block script %}
 <script src="{% static 'gpublish/update.js' %}"></script>
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#update_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                DeployProject: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布项目不能为空"
+                        }
+                    }
+                },
+                DeployRoom: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布机房不能为空"
+                        }
+                    }
+                },
+                DeployVersion: {
+                    validators: {
+                        stringLength: {
+                            min: 25,
+                            message: "发布版本号长度不能小于25位"
+                        }
+                    }
+                },
+                PreVersion: {
+                    validators: {
+                        different: {
+                            field: 'DeployVersion',
+                            message: "回滚版本号不能与发布版本号相同"
+                        }
+                    }
+                },
+                DeployNotes: {
+                    validators: {
+                        notEmpty: {
+                            message: "发版说明不能为空"
+                        }
+                    }
+                },
+                publish_level: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布级别不能为空"
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
 {% endblock %}
