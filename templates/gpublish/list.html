@@ -6,6 +6,7 @@
 <!-- DataTables 1.10.7 -->
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -35,7 +36,6 @@
                             <th class="text-center">发布项目</th>
                             <th class="text-center">发布机房</th>
                             <th class="text-center">发布版本</th>
-                            <th class="text-center">回滚版本</th>
                             <th class="text-center">提交时间</th>
                             <th class="text-center">发布级别</th>
                             <th class="text-center">是否发布</th>
@@ -44,33 +44,32 @@
                         </thead>
                         <tbody>
                         {% for publish in publishs %}
-                        <tr>
+                        <tr id="release_list{{ forloop.counter }}">
                             <td class="text-center">{{ forloop.counter }}</td>
                             <td class="text-center">{{ publish.m_project }}</td>
                             <td class="text-center">{{ publish.m_idc }}</td>
-                            <td>{{ publish.m_version }}</td>
-                            {% if publish.p_version %}
-                            <td>{{ publish.p_version }}</td>
-                            {% else %}
-                            <td></td>
-                            {% endif %}
+                            <td class="text-center publish-version">{{ publish.m_version }}</td>
                             <td class="text-center">{{ publish.m_time|date:"Y年m月d日 H:i:s" }}</td>
                             {% if publish.level == 0 %}
-                            <td class="text-center"><label class="label label-success">{{ publish.get_level_display }}</label></td>
+                            <td class="text-center publish-level"><label class="label label-success">{{ publish.get_level_display }}</label></td>
                             {% elif publish.level == 1 %}
-                            <td class="text-center"><label class="label label-default">{{ publish.get_level_display }}</label></td>
+                            <td class="text-center publish-level"><label class="label label-default">{{ publish.get_level_display }}</label></td>
                             {% endif %}
 
                             {% if publish.status %}
-                            <td class="text-gray text-bold text-center" onload="set_gpublic()">是</td>
+                            <td class="text-gray text-bold text-center">是</td>
                             <td class="text-center">
-                                <div class="btn btn-success disabled">发布</div>
+                                <a href="{% url 'gpublish:do_update' publish.id %}">
+                                    <button class="btn btn-primary">回滚</button>
+                                </a>
+                                |
+                                <button class="btn btn-primary" data-toggle="modal" data-target="#viewlogs">查看日志</button>
                             </td>
                             {% else %}
                             <td class="text-green text-bold text-center">否</td>
                             <td class="text-center">
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
-                                    <button class="btn btn-success">发布</button>
+                                    <button class="btn btn-warning" style="width: 150px;">发布</button>
                                 </a>
                             </td>
                             {% endif %}
@@ -85,5 +84,66 @@
         </div> <!-- ./col-xs-12 -->
     </div>
 </section>
+
+<!-- 查看日志 -->
+<div class="modal fade" id="viewlogs" tabindex="-1" role="dialog" aria-labelledby="viewlogsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
+                <h3 class="modal-title" id="viewlogsLabel" style="text-align:center;">
+                    查看日志
+                </h3>
+            </div> <!-- /.modal-header -->
+            <textarea class="autosize-transition form-control" id="history-logs-text" rows="15" cols="50" name="notes" readonly>
+            </textarea>
+            <div class="modal-body">
+            </div> <!-- /.modal-body -->
+        </div> <!-- /.modal-content -->
+    </div> <!-- /.modal-dialog -->
+</div> <!-- /.modal -->
 {% endblock %}
 
+{% block script %}
+<script>
+    $(document).ready(function () {
+        $("#publish_table").DataTable({
+            "paging": true,       <!-- 允许分页 -->
+            "pagingType": "full_numbers",
+            "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+            "searching": true,    <!-- 允许内容搜索 -->
+            "ordering": true,     <!-- 允许排序 -->
+            "info": true,
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#publish_table button[data-target]").on('click', function () {
+            var version = $(this).closest("tr").find(".publish-version").text();
+            var level = $(this).closest("tr").find(".publish-level").text();
+            if (level == "线上") {
+                var level_num = 0;
+            }
+            else {
+                var level_num = 1;
+            }
+            var get_url = "/gpublish/show/logs/" + version + "/" + level_num;
+            $.ajax({
+                url: get_url,
+                type: "GET",
+                success: function (data) {
+                    if (data) {
+                        //alert(data);
+                        $("#history-logs-text").text(data);
+                    }
+                },
+                error: function (xhr) {
+                    alert("错误提示：" + xhr.status + " " + xhr.statusText);
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}权限不足{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container forbidden-page">
+    <div class="col-sm-12 content-desc">
+        <p>权限不足，禁止访问</p>
+        <a href="{% url 'assets:index' %}">返回首页</a>
+        <span>403</span>
+    </div>
+</div>
+
+{% endblock %}

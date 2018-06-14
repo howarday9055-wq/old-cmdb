@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}未找到页面{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<style>
+    img.not_found {
+        display: block;
+        width: 50%;
+        height: auto;
+        margin: auto;
+    }
+    div.customs {
+        margin-top: 30px;
+        margin-left: 650px;
+    }
+    .h-page{
+        margin-left: 200px;
+        width: 100px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<img class="not_found" src="{% static 'image/404.jpg' %}">
+<div class="customs">
+    <a href="{{ referer }}"><button class="btn btn-primary pre-page">返回上一页</button></a>
+    <a href="{% url 'assets:index' %}"><button class="btn btn-primary h-page">首页</button></a>
+</div>
+{% endblock %}

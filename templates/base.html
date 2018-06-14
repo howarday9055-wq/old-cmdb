@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="icon" href="http://222.73.155.135:90/static/favicon.ico">
+    <link rel="icon" href="{% static 'image/favicon.ico' %}">
     <title>{% block title %}Giant_autoops 主页{% endblock %}</title>
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <!-- Bootstrap 3.3.6 -->
@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{% static 'adminlte/css/AdminLTE.min.css' %}">
     <!-- AdminLTE Skins 2.3.6 -->
     <link rel="stylesheet" href="{% static 'adminlte/css/skins/_all-skins.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
     {% block css %}{% endblock %}
 
 </head>
@@ -158,22 +159,22 @@
                     </a>
                 </li>
 
-                <li class="treeview">
+                <li class="treeview publish-system">
                     <a href="#">
-                        <i class="fa fa-product-hunt"></i> <span>发布系统</span>
+                        <i class="fa fa-product-hunt"></i> <span class="publish-system-span">发布系统</span>
                         <span class="pull-right-container">
-                            <i class="fa fa-angle-left pull-right"></i>
+                            <i class="fa fa-angle-down pull-right"></i>
                         </span>
                     </a>
-                    <ul class="treeview-menu menu-close" style="display:block;">
+                    <ul class="treeview-menu menu-close" style="display:none;">
                         <li>
                             <a href="{% url 'gpublish:update' %}">
-                                <i class="fa fa-circle"></i> <span>发布提交</span>
+                                <i class="fa fa-angle-double-right"></i> <span>发布提交</span>
                             </a>
                         </li>
                         <li>
                             <a href="{% url 'gpublish:list_publish' %}">
-                                <i class="fa fa-circle"></i> <span>发布列表</span>
+                                <i class="fa fa-angle-double-right"></i> <span>发布列表</span>
                             </a>
                         </li>
                     </ul>
@@ -216,6 +217,22 @@
 <!-- AdminLTE demo 2.3.6 -->
 <script src="{% static 'adminlte/js/demo.js' %}"></script>
 <!-- page script -->
+<script>
+    $(document).ready(function () {
+
+        $(".publish-system-span").mousedown(function () {
+            var obj = $(".publish-system ul.treeview-menu").css("display");
+            if (obj === "none") {
+                $(".publish-system span>i").removeClass("fa fa-angle-down pull-right");
+                $(".publish-system span>i").addClass("fa fa-angle-left pull-right");
+            }
+            else if (obj == "block") {
+                $(".publish-system span>i").removeClass("fa fa-angle-left pull-right");
+                $(".publish-system span>i").addClass("fa fa-angle-down pull-right");
+            }
+        });
+    })
+</script>
 {% block script %}{% endblock %}
 
 </body>

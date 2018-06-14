@@ -13,7 +13,7 @@ function chooseProject(){
             type: "POST",
             data: {"project": select_opt[index].value, "memo": "submit project"},
             dataType: "json",
-            success: function (data, status) {
+            success: function(data, status) {
                 //alert("数据：\n" + data + "\n状态：" + status);
                 var PreVer = document.getElementById("PreVersion");
                 if (data) {

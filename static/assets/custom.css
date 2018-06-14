@@ -47,3 +47,20 @@
     list-style: none;
     padding: 4px 0;
 }
+button.uplish {
+    width: 300px;
+}
+.content-desc {
+    position: relative;
+    padding-top: 240px;
+    padding-left: 600px;
+    font-size: 20px;
+}
+.forbidden-page span {
+    position: absolute;
+    font-size: 150px;
+    color: rgb(237,109,73);
+    top: 180px;
+    left: 300px;
+}
+

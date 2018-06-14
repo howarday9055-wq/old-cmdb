@@ -1,0 +1,8 @@
+开始执行 /usr/bin/git reset --hard ce284674dd5a54ebf919f4171
+HEAD is now at ce28467 短信告警
+
+git操作结束 !!!
+service-api项目的权限修改为nobody成功
+同步项目[service-api]到172.28.6.128开始...
+同步项目[service-api]到[北京机房] 172.28.6.128 成功
+同步项目[service-api]到172.28.6.128结束!

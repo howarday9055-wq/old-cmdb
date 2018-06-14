@@ -4,7 +4,7 @@ from gpublish import models
 
 
 class MarkReleaseAdmin(admin.ModelAdmin):
-    list_display = ('m_project', 'm_idc', 'm_version', 'm_notes', 'm_time', 'p_version', 'level')
+    list_display = ('m_project', 'm_idc', 'm_version', 'm_notes', 'm_time', 'level', 'status')
     search_fields = ('m_project', 'm_version')
 
 
