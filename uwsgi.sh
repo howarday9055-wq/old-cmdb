@@ -4,7 +4,6 @@
 ini_file=uwsgi.ini
 project=giant_autoops
 base_dir=/home/frank/project/$project
-alias uwsgi=/home/frank/project/giant_autoops/bin/uwsgi
 pid_file=$base_dir/uwsgi.pid
 stat_file=$base_dir/uwsgi.status
 

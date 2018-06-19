@@ -23,17 +23,10 @@
                     <td><b>发布机房</b></td>
                     <td>{{ do_idc }}</td>
                 </tr>
-                {% if do_version %}
                 <tr>
                     <td><b>发布版本号</b></td>
                     <td>{{ do_version }}</td>
                 </tr>
-                {% else %}
-                <tr>
-                    <td><b>回滚版本号</b></td>
-                    <td>{{ do_pversion }}</td>
-                </tr>
-                {% endif %}
             </table>
 
             <pre id="loadData"></pre>

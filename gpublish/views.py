@@ -10,6 +10,7 @@ from gpublish import models
 from giant_autoops.settings import BASE_DIR
 from giant_autoops.settings import LOGGING
 from gpublish.tools import Mysql
+from gpublish.tools import run_task
 
 import json
 import datetime
@@ -20,6 +21,7 @@ import traceback
 import subprocess
 from multiprocessing import Process
 from multiprocessing import Pool
+from git import Repo
 # Create your views here.
 logger = logging.getLogger("gpublish")
 log_file = LOGGING['handlers']['gpublish']['filename']
@@ -38,11 +40,11 @@ def update(request):
         project_list = []
         for project in raw_project_list:
             project_list.append(project[0].strip())
-        # 列出机房
-        raw_idc_list = IDC.objects.values_list("name")
-        idc_list = []
-        for idc in raw_idc_list:
-            idc_list.append(idc[0].strip())
+        ## 列出机房
+        # raw_idc_list = IDC.objects.values_list("name")
+        # idc_list = []
+        # for idc in raw_idc_list:
+        #     idc_list.append(idc[0].strip())
         return render(request, "gpublish/update.html", locals())
 
     if request.method == "POST":
@@ -88,8 +90,24 @@ def post_project(request):
 
 
 @login_required
+def show_idc(request, project):
+    # 根据选中的项目列出其所在的所有机房
+    if request.method == "GET":
+        pro = Project.objects.get(name=project)
+        idc_list = []
+        raws_idc = pro.asset_set.values_list("idc__name").distinct()
+        for idc in raws_idc:
+            idc_list.append(idc[0])
+        idc_json_data = json.dumps({'idc_list': idc_list})
+        return HttpResponse(idc_json_data)
+
+
+@login_required
 def list_publish(request):
     # 开发提交后集中展示，待发布
+    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
     publishs = models.MarkRelease.objects.all()
     return render(request, "gpublish/list.html", locals())
 
@@ -123,7 +141,7 @@ def do_update(request, update_id):
         web_path = Project.objects.values_list("web_path").filter(name=do_project)[0][0]
         # 获取线上机器列表
         pro = Project.objects.get(name=do_project)
-        assets = pro.asset_set.all()
+        assets = pro.asset_set.filter(idc__name=do_idc)
         servers_online = []
         for server in assets:
             servers_online.append(server.private_ip1)
@@ -133,161 +151,173 @@ def do_update(request, update_id):
         server_test = Project.objects.values_list("test_ip").filter(name=do_project)[0][0]
         servers_test.append(server_test)
 
-        if do_version:
-            # 拉取代码
-            git_data = git_op(do_project, do_version, git_url)
-            if int(level) == 0:
-                p = Pool(10)
-                release_history = ""
-                release_data = ""
-                for server in servers_online:
-                    res = p.apply_async(release, args=(do_project, do_idc, server, web_path, ))
-                    ret_data = res.get()
-                    release_data += ret_data["rsync_data"]
-                    release_history += ret_data["release_history"]
+        # 通过show_idc.js可以省去下列两个if判断
+        if len(servers_online) == 0:
+            data = "%s没有此项目%s线上机器，请确认机房重新提交！" % (do_idc, do_project)
+            return render(request, 'gpublish/result.html', locals())
 
-                p.close()
-                p.join()
-            elif int(level) == 1:
-                ret_data = release(do_project, do_idc, server_test, web_path, )
-                release_data = ret_data['rsync_data']
-                release_history = ret_data["release_history"]
+        if len(servers_test) == 0:
+            data = "%s没有此项目%s灰度机器，请确认机房重新提交！" % (do_idc, do_project)
+            return render(request, 'gpublish/result.html', locals())
 
-        # 根据版本号、发布级别记录发布日志，用于查看日志
-        history_log = git_data["git_history"] + release_history
-        history_file = os.path.join(BASE_DIR + "/logs/gpublish/history/" + "history_log_%s_%s" % (do_version, level))
-        with open(history_file, "w") as f:
-            f.write(history_log)
+        # 拉取代码
+        git_data = git_operation(do_project, do_version, git_url)
+        if not git_data['status']:
+            data = git_data['git_all_logs']
+            return render(request, "gpublish/result.html", locals())
 
+        # 目录设置
+        web_base_dir = "/data/giant/webdir"
+        exclude_dir = os.path.join(web_base_dir, 'exclude')
+        web_dir = os.path.join(web_base_dir, do_project)
+        exclude_project_file = os.path.join(exclude_dir, do_project)
+        if not os.path.isfile(exclude_project_file):
+            with open(exclude_project_file, 'a') as f:
+                f.write(".git\n")
+        remote_web_dir = web_path
+
+        # 线上发布
+        if int(level) == 0:
+            rsync_result = ""
+            rsync_data = ""
+            hosts_list = []
+            servers = ""
+            for server in servers_online:
+                servers = servers + server + ","
+            hosts_list.append(servers)      # ['172.28.6.128, 172.28.6.129, ']
+            rsync_task = dict(action=dict(module='synchronize',
+                                          args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=3 rsync_opts="--exclude-from=%s"' % (
+                                          web_dir, remote_web_dir, exclude_project_file)))
+            task_list = [rsync_task, ]
+            result = run_task(hosts_list, task_list)
+            for server in servers_online:
+                if result[server]['rc'] == 0:
+                    rsync_result += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, do_idc, server)
+                    rsync_data = rsync_data + "%s" % result[server]['result'] + "\n"
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, do_idc, server)
+                    logger.info(result[server]['result'])
+                    logger.info("同步[%s]项目到[%s]-[%s]机器...成功" % (do_project, do_idc, server))
+                else:
+                    rsync_result += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, do_idc, server)
+                    rsync_result = rsync_result + "%s" % result[server]['result'] + "\n"
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, do_idc, server)
+                    rsync_data = rsync_data + result[server]['result'] + "\n"
+                    logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, do_idc, server))
+                    logger.error(result[server]['result'])
+        # 灰度发布
+        elif int(level) == 1:
+            rsync_result = ""
+            rsync_data = ""
+            hosts_list = []
+            servers = ""
+            for server in servers_test:
+                servers = servers + server + ","
+            hosts_list.append(servers)      # ['172.28.6.128, ']
+            rsync_task = dict(action=dict(module='synchronize',
+                                          args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=3 rsync_opts="--exclude-from=%s"' % (
+                                          web_dir, remote_web_dir, exclude_project_file)))
+            task_list = [rsync_task, ]
+            result = run_task(hosts_list, task_list)
+            for server in servers_test:
+                if result[server]['rc'] == 0:
+                    rsync_result += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, do_idc, server)
+                    rsync_data = rsync_data + "%s" % result[server]['result'] + "\n"
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, do_idc, server)
+                    logger.info(result[server]['result'])
+                    logger.info("同步[%s]项目到[%s]-[%s]机器...成功" % (do_project, do_idc, server))
+                else:
+                    rsync_result += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, do_idc, server)
+                    rsync_result = rsync_result + "%s" % result[server]['result'] + "\n"
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, do_idc, server)
+                    rsync_data = rsync_data + "%s" % result[server]['result'] + "\n"
+                    logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, do_idc, server))
+                    logger.error(result[server]['result'])
+
+        # 整个发布日志入库，用于查看日志
+        history_log = git_data['git_all_logs'] + rsync_data
         rel = models.MarkRelease.objects.get(m_version=do_version)
         rel.logs = history_log
         rel.save()
 
-        if "失败" not in release_data or 'error' not in release_data or 'fail' not in release_data:
+        # 状态改为已发布
+        if "失败" not in rsync_result or 'error' not in rsync_result or 'fail' not in rsync_result:
             t = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
             db = Mysql("giant_autoops")
             sql = "update release_markrelease set status=1 where m_time regexp '%s*'" % t
             db.exe_cursor(sql)
             db.db.commit()
 
-        data = git_data['git_data'] + release_data
+        data = rsync_result
         return render(request, "gpublish/result.html", locals())
 
 
-
-def git_op(project, version, git_url):
+def git_operation(project, version, git_url):
+    status = False
     logger.info("这是分割线".center(50, "#"))
-    # 分发机代码存放
-    web_base_dir = "/home/giant/webdir"
-    logs_dir = os.path.join(web_base_dir, 'logs')
-    if not os.path.isdir(logs_dir):
-        os.makedirs(logs_dir, mode=0o755)
-
-    cmd_git = "/usr/bin/git"
+    git_all_logs = ""   # git操作所有记录
+    web_base_dir = "/data/giant/webdir"
+    if not os.path.isdir(web_base_dir):
+        os.makedirs(web_base_dir, mode0o755)
+        git_all_logs += "建立web[%s]目录\n" % web_base_dir
+    # 已经存在的项目
     project_list = os.listdir(web_base_dir)
-    # 具体项目目录
+    # 项目代码目录
     web_dir = os.path.join(web_base_dir, project)
-    log_file = os.path.join(logs_dir, 'git_operation.log')
-
-    git_history = ""       # 存储本次操作，用于历史查看
 
     if project not in project_list:
-        #
-        git_clone_cmd = "%s clone --progress %s %s > %s 2>&1" % (cmd_git, git_url, web_dir, log_file)
-        logger.info("开始执行 %s" % git_clone_cmd)
-        git_history += "开始执行 %s\n" % git_clone_cmd
-        git_clone_res = subprocess.Popen(git_clone_cmd, stdout=subprocess.PIPE, shell=True)
-        git_clone_stdout = git_clone_res.stdout.read().decode().strip()
-        git_data = git_clone_stdout + "\n"
-        git_history += git_clone_stdout
-        git_history += "\n"
-        #
-        git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
-        logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
-        git_history += ("开始执行 %s\n" % git_reset_cmd.split(';')[1])
-        git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
-        git_reset_stdout = git_reset_res.stdout.read().decode().strip()
-        git_data += git_reset_stdout
-        git_data += "\n"
-        git_history += git_reset_stdout
-        git_history += "\n"
+        # 项目第一次更新
+        try:
+            # git clone
+            git_all_logs += "执行git clone操作\n"
+            logger.info("执行git clone操作")
+            Repo.clone_from(git_url, web_dir)
+            status = True
+        except Exception as e:
+            git_all_logs += "执行git clone操作出现异常\n"
+            logger.error("执行git clone操作出现异常")
+            git_all_logs += e.stderr
+            git_all_logs += "\n"
+            logger.error(e)
+            status = False
+        # git reset --hard <version>
+        repo = Repo(web_dir)
+        try:
+            git_all_logs += "执行git reset操作\n"
+            logger.info("执行git reset操作")
+            return_reset_data = repo.git.reset("--hard", version)
+            git_all_logs += return_reset_data
+            git_all_logs += "\n"
+            logger.info(return_reset_data)
+            status = True
+        except Exception as e:
+            git_all_logs += "执行git reset操作出现异常\n"
+            logger.error("执行git reset操作出现异常")
+            git_all_logs += e.stderr
+            git_all_logs += "\n"
+            logger.error(e)
+            status = False
     else:
-        #
-        git_reset_cmd = "cd %s;%s reset --hard %s" % (web_dir, cmd_git, version)
-        logger.info("开始执行 %s" % git_reset_cmd.split(';')[1])
-        git_history += "开始执行 %s\n" % git_reset_cmd.split(';')[1]
-        git_reset_res = subprocess.Popen(git_reset_cmd, stdout=subprocess.PIPE, shell=True)
-        git_data = git_reset_res.stdout.read().decode().strip() + "\n"
-        git_history += git_data
-        git_history += "\n"
-    logger.info(git_data)
-    logger.info("git操作结束 !!!")
-    git_history += "git操作结束 !!!\n"
-    return {"git_data": git_data, "git_history": git_history}
+        # 项目已存在
+        # git reset --hard <version>
+        repo = Repo(web_dir)
+        if repo.is_dirty():
+            repo.git.reset("--hard", "--quiet")
+            git_all_logs += "HEAD 已恢复到当前版本\n"
+            logger.info("HEAD 已恢复到当前版本")
+        try:
+            git_all_logs += "执行git reset操作\n"
+            logger.info("执行git reset操作")
+            return_reset_data = repo.git.reset("--hard", version)
+            git_all_logs += return_reset_data
+            git_all_logs += "\n"
+            logger.info(return_reset_data)
+            status = True
+        except Exception as e:
+            git_all_logs += "执行git reset操作出现异常\n"
+            logger.error("执行git reset操作出现异常")
+            git_all_logs += e.stderr
+            git_all_logs += "\n"
+            logger.error(e)
+            status = False
+    return {'git_all_logs': git_all_logs, 'status': status}
 
-
-def release(project, m_room, server, web_path):
-    # 分发机代码存放
-    web_base_dir = "/home/giant/webdir"
-    if not os.path.isdir(web_base_dir):
-        os.makedirs(web_base_dir, mode=0o755)
-
-    release_history = ""    # 存储本次操作，用于历史查看
-    ret = subprocess.Popen("chown -R nobody. %s" % web_base_dir, shell=True)
-    if ret.wait() == 0:
-        logger.info("%s项目的权限修改为nobody成功" % project)
-        release_history += "%s项目的权限修改为nobody成功" % project
-        release_history += "\n"
-    else:
-        logger.warnning("%s项目的权限修改为nobody失败" % project)
-        release_history += "%s项目的权限修改为nobody失败" % project
-        release_history += "\n"
-    # 具体项目目录
-    web_dir = os.path.join(web_base_dir, project)
-    exclude_dir = os.path.join(web_base_dir, 'exclude')
-    if not os.path.isdir(exclude_dir):
-        os.mkdir(exclude_dir, mode=0o755)
-    exclude_file = os.path.join(web_base_dir, 'exclude', project)
-    if not os.path.isfile(exclude_file):
-        with open(exclude_file, 'a') as f:
-            f.write(".git\n")
-            f.write(".svn\n")
-            f.write(".svn2\n")
-    ##### 要配置哪些文件不需要发版
-
-    try:
-        rsync_log_file = os.path.join(web_base_dir, 'logs', 'rsync.log')
-        f = open(rsync_log_file, 'a')
-        f.write("同步项目[%s]到%s开始..." % (project, server))
-        f.write("\n")
-        f.close()
-        logger.info("同步项目[%s]到%s开始..." % (project, server))
-        release_history += "同步项目[%s]到%s开始..." % (project, server)
-        release_history += "\n"
-        rsync_cmd = "rsync -vzrtopg --progress --exclude-from=%s %s %s:%s >> %s" \
-                    % (exclude_file, web_dir, server.strip(), web_path, rsync_log_file)
-        res = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-        returncode = res.wait()
-        if returncode == 0:
-            rsync_data = "同步项目[%s]到[%s] %s 成功\n" % (project, m_room, server)
-            logger.info("同步项目[%s]到[%s] %s 成功" % (project, m_room, server))
-            release_history += "同步项目[%s]到[%s] %s 成功" % (project, m_room, server)
-            release_history += "\n"
-
-            logger.info("同步项目[%s]到%s结束!" % (project, server))
-            release_history += "同步项目[%s]到%s结束!" % (project, server)
-            release_history += "\n"
-            f = open(rsync_log_file, 'a')
-            f.write("同步项目[%s]到%s结束!" % (project, server))
-            f.write("\n")
-            f.write("\n")
-            f.close()
-        else:
-            rsync_data = "同步项目[%s]到[%s] %s 失败，原因：%s\n" % (project, m_room, server, res.stderr.read())
-            logger.error("同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read()))
-            release_history += "同步项目[%s]到[%s] %s 失败，原因：%s" % (project, m_room, server, res.stderr.read())
-            release_history += "\n"
-        return_data = rsync_data
-    except:
-        return_data = traceback.format_exc()
-    return {"release_history": release_history, "rsync_data": return_data}
