@@ -6,6 +6,7 @@ project=giant_autoops
 base_dir=/home/frank/project/$project
 pid_file=$base_dir/uwsgi.pid
 stat_file=$base_dir/uwsgi.status
+alias uwsgi='/home/frank/project/giant_autoops/bin/uwsgi'
 
 print_red(){ echo -e "\033[;31m$1 \033[0m";}
 show_red(){ echo -e "\033[5;31m$1 \033[0m";}

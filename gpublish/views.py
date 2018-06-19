@@ -237,26 +237,39 @@ def do_update(request, update_id):
                     logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, do_idc, server))
                     logger.error(result[server]['result'])
 
+        # m_time时间格式转换
+        dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
+        post_time = dt.strftime("%Y-%m-%d %H:%M:%S")
+
         # 整个发布日志入库，用于查看日志
-        history_log = git_data['git_all_logs'] + rsync_data
-        rel = models.MarkRelease.objects.get(m_version=do_version)
-        rel.logs = history_log
-        rel.save()
+        try:
+            history_log = git_data['git_all_logs'] + rsync_data
+            rel = models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).first()
+            rel.logs = history_log
+            rel.save()
+            logger.info("发布日志录入数据库...成功")
+        except Exception as e:
+            logger.error("发布日志录入数据库...失败，原因：%s" % e)
 
         # 状态改为已发布
         if "失败" not in rsync_result or 'error' not in rsync_result or 'fail' not in rsync_result:
-            t = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
-            db = Mysql("giant_autoops")
-            sql = "update release_markrelease set status=1 where m_time regexp '%s*'" % t
-            db.exe_cursor(sql)
-            db.db.commit()
+            # t = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
+            # db = Mysql("giant_autoops")
+            # sql = "update release_markrelease set status=1 where m_time regexp '%s*'" % t
+            # db.exe_cursor(sql)
+            # db.db.commit()
+            try:
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(status=1)
+                logger.info("发布状态更改...成功")
+            except Exception as e:
+                logger.error("发布状态更改...失败，原因：%s" % e)
+
 
         data = rsync_result
         return render(request, "gpublish/result.html", locals())
 
 
 def git_operation(project, version, git_url):
-    status = False
     logger.info("这是分割线".center(50, "#"))
     git_all_logs = ""   # git操作所有记录
     web_base_dir = "/data/giant/webdir"
@@ -274,18 +287,10 @@ def git_operation(project, version, git_url):
             # git clone
             git_all_logs += "执行git clone操作\n"
             logger.info("执行git clone操作")
-            Repo.clone_from(git_url, web_dir)
-            status = True
-        except Exception as e:
-            git_all_logs += "执行git clone操作出现异常\n"
-            logger.error("执行git clone操作出现异常")
-            git_all_logs += e.stderr
-            git_all_logs += "\n"
-            logger.error(e)
-            status = False
-        # git reset --hard <version>
-        repo = Repo(web_dir)
-        try:
+            Repo.clone_from(git_url, web_dir, branch="master")
+
+            # git reset --hard <version>
+            repo = Repo(web_dir)
             git_all_logs += "执行git reset操作\n"
             logger.info("执行git reset操作")
             return_reset_data = repo.git.reset("--hard", version)
@@ -294,12 +299,13 @@ def git_operation(project, version, git_url):
             logger.info(return_reset_data)
             status = True
         except Exception as e:
-            git_all_logs += "执行git reset操作出现异常\n"
-            logger.error("执行git reset操作出现异常")
+            git_all_logs += "执行git操作出现异常\n"
+            logger.error("执行git操作出现异常")
             git_all_logs += e.stderr
             git_all_logs += "\n"
             logger.error(e)
             status = False
+
     else:
         # 项目已存在
         # git reset --hard <version>
@@ -317,8 +323,8 @@ def git_operation(project, version, git_url):
             logger.info(return_reset_data)
             status = True
         except Exception as e:
-            git_all_logs += "执行git reset操作出现异常\n"
-            logger.error("执行git reset操作出现异常")
+            git_all_logs += "执行git操作出现异常\n"
+            logger.error("执行git操作出现异常")
             git_all_logs += e.stderr
             git_all_logs += "\n"
             logger.error(e)
