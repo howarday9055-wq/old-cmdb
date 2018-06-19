@@ -257,7 +257,7 @@ def git_operation(project, version, git_url):
     git_all_logs = ""   # git操作所有记录
     web_base_dir = "/data/giant/webdir"
     if not os.path.isdir(web_base_dir):
-        os.makedirs(web_base_dir, mode0o755)
+        os.makedirs(web_base_dir, mode=0o755)
         git_all_logs += "建立web[%s]目录\n" % web_base_dir
     # 已经存在的项目
     project_list = os.listdir(web_base_dir)
