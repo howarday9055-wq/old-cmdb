@@ -171,13 +171,13 @@ def do_update(request, update_id):
         exclude_dir = os.path.join(web_base_dir, 'exclude')
         if not os.path.isdir(exclude_dir):
             os.makedirs(exclude_dir, mode=0o755)
-            logger.info("创建%s项目%s目录" % (project, exclude_dir))
+            logger.info("创建%s项目%s目录" % (do_project, exclude_dir))
         web_dir = os.path.join(web_base_dir, do_project)
         exclude_project_file = os.path.join(exclude_dir, do_project)
         if not os.path.isfile(exclude_project_file):
             with open(exclude_project_file, 'a') as f:
                 f.write(".git\n")
-            logger.info("创建%s项目exclude文件%s" % (project, exclude_project_file))
+            logger.info("创建%s项目exclude文件%s" % (do_project, exclude_project_file))
         remote_web_dir = web_path
 
         # 线上发布
@@ -323,10 +323,11 @@ def git_operation(project, version, git_url):
             git_all_logs += "\n"
             logger.error(e)
             status = False
-    res = subprocess.Popen("chown -R nobody. %s" % web_dir, shell=True)
-    if res.wait() == 0:
-        logger.info("%s目录的权限修改为nobody...成功" % web_dir)
+    res_chown = subprocess.Popen("chown -R nobody. %s" % web_dir, shell=True)
+    res_chmod = subprocess.Popen("chmod -R 0755 %s" % web_dir, shell=True)
+    if res_chown.wait() == 0 and res_chmod.wait() == 0:
+        logger.info("%s目录的权限修改为nobody(0755)...成功" % web_dir)
     else:
-        logger.info("%s目录的权限修改为nobody...失败" % web_dir)
+        logger.info("%s目录的权限修改为nobody(0755)...失败" % web_dir)
     return {'git_all_logs': git_all_logs, 'status': status}
 
