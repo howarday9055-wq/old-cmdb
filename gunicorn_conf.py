@@ -14,7 +14,7 @@ worker_connections = 1000
 timeout = 120
 keepalive = 30
 
-daemon = False
+daemon = True
 pidfile = "/home/frank/project/giant_autoops/gunicorn.pid"
 user = "root"
 group = "root"
