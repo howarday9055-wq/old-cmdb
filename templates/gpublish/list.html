@@ -49,7 +49,7 @@
                             <td class="text-center">{{ publish.m_project }}</td>
                             <td class="text-center">{{ publish.m_idc }}</td>
                             <td class="text-center publish-version">{{ publish.m_version }}</td>
-                            <td class="text-center">{{ publish.m_time|date:"Y年m月d日 H:i:s" }}</td>
+                            <td class="text-center post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
                             {% if publish.level == 0 %}
                             <td class="text-center publish-level"><label class="label label-success">{{ publish.get_level_display }}</label></td>
                             {% elif publish.level == 1 %}
@@ -123,13 +123,14 @@
         $("#publish_table button[data-target]").on('click', function () {
             var version = $(this).closest("tr").find(".publish-version").text();
             var level = $(this).closest("tr").find(".publish-level").text();
+            var strtime = $(this).closest("tr").find(".post-time").text();
             if (level == "线上") {
                 var level_num = 0;
             }
             else {
                 var level_num = 1;
             }
-            var get_url = "/gpublish/show/logs/" + version + "/" + level_num;
+            var get_url = "/gpublish/show/logs/" + version + "/" + level_num + "/" + strtime;
             $.ajax({
                 url: get_url,
                 type: "GET",

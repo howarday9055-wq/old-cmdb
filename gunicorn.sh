@@ -59,7 +59,7 @@ function status(){
     if [ -e $pid_file ];then
         print_green "gunicorn实例运行状态[`cat ${pid_file}`]"
     else
-        print_green "gunicorn实例停止状态"
+        print_yellow "gunicorn实例停止状态"
     fi
 }
 

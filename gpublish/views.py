@@ -113,8 +113,8 @@ def list_publish(request):
 
 
 @login_required
-def show_history_logs(request, version, level):
-    history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(level=level)[0][0]
+def show_history_logs(request, version, level, strtime):
+    history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(level=level).filter(m_time=strtime)[0][0]
     return HttpResponse(history_logs)
 
 

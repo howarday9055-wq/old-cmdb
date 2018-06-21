@@ -177,6 +177,11 @@
                                 <i class="fa fa-angle-double-right"></i> <span>发布列表</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="#">
+                                <i class="fa fa-angle-double-right"></i> <span>发布记录</span>
+                            </a>
+                        </li>
                     </ul>
                 </li>
             </ul>
@@ -220,7 +225,7 @@
 <script>
     $(document).ready(function () {
 
-        $(".publish-system-span").mousedown(function () {
+        $("li.publish-system").mousedown(function () {
             var obj = $(".publish-system ul.treeview-menu").css("display");
             if (obj === "none") {
                 $(".publish-system span>i").removeClass("fa fa-angle-down pull-right");
