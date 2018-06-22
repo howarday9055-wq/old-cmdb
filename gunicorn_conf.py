@@ -9,7 +9,10 @@ backlog = 2048
 chdir = "/home/frank/project/giant_autoops/giant_autoops"
 
 workers = multiprocessing.cpu_count() * 2 + 1
-worker_class = "sync"
+#worker_class = "sync"
+worker_class = "tornado"
+#worker_class = "eventlet"
+#worker_class = "gevent"
 worker_connections = 1000
 timeout = 120
 keepalive = 30

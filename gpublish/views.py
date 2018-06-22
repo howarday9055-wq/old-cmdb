@@ -218,7 +218,7 @@ def do_update(request, update_id):
                 servers = servers + server + ","
             hosts_list.append(servers)      # ['172.28.6.128, ']
             rsync_task = dict(action=dict(module='synchronize',
-                                          args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=3 rsync_opts="--exclude-from=%s"' % (
+                                          args='src=%s dest=%s recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=3 rsync_opts="--exclude-from=%s"' % (
                                           web_dir, remote_web_dir, exclude_project_file)))
             task_list = [rsync_task, ]
             result = run_task(hosts_list, task_list)
@@ -315,6 +315,11 @@ def git_operation(project, version, git_url):
             git_all_logs += "HEAD 已恢复到当前版本\n"
             logger.info("HEAD 已恢复到当前版本")
         try:
+            git_all_logs += "执行git pull操作\n"
+            logger.info("执行git pull操作")
+            return_pull_data = repo.git.pull()
+            git_all_logs += return_pull_data
+            git_all_logs += "\n"
             git_all_logs += "执行git reset操作\n"
             logger.info("执行git reset操作")
             return_reset_data = repo.git.reset("--hard", version)
