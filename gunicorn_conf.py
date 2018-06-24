@@ -8,7 +8,7 @@ bind = "unix:/var/run/giant_autoops.sock"
 backlog = 2048
 chdir = "/home/frank/project/giant_autoops/giant_autoops"
 
-workers = multiprocessing.cpu_count() * 2 + 1
+workers = 10
 #worker_class = "sync"
 worker_class = "tornado"
 #worker_class = "eventlet"

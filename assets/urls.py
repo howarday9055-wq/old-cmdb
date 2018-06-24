@@ -13,4 +13,5 @@ urlpatterns = [
     url(r'^add/', views.add, name="add"),
     url(r'^edit/(?P<row_id>[0-9]+)/$', views.edit, name="edit"),
     url(r'^delete/', views.delete, name="delete"),
+    url(r'^auto/addAssets/$', views.autoadd, name="autoadd"),
 ]

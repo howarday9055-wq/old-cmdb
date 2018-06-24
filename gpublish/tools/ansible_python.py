@@ -125,11 +125,21 @@ def run_task(host_list, task_list):
 
 
 if __name__ == '__main__':
-    ntp_cron = {"action": {"module": "cron", "args": "name='ntp' minute=*/30 hour=* day=* month=* weekday=* job='/usr/sbin/ntpdate 10.20.49.210 10.20.9.100 && /sbin/hwclock -w'"}}
-    time_zone = {"action": {"module": "timezone", "args": "name='Asia/Shanghai'"}}
-    echo_hostname = dict(action=dict(module='shell', args='hostname'))
-    yum_repo = {"action": {"module": "yum_repository", "args": "name=Giant-OS description=Giant file=giant baseurl=http://10.20.50.90:90/centos/6/os/$basearch/ gpgcheck=no enabled=yes"}}
-    get_version = {"action":{"module":"ansible_distribution_major_version"}}
+    if len(sys.argv) < 3:
+        print("Usage: python ansbile_python.py [hosts_list] [task_list]")
+        exit(1)
+    else:
+        if not isinstance(sys.argv[1], list) or not isinstance(sys.argv[2], list):
+            print("hosts_list or task_list must be list")
+            exit(2)
+        else:
+            hosts_list = sys.argv[1]
+            task_list = sys.argv[2]
+    # ntp_cron = {"action": {"module": "cron", "args": "name='ntp' minute=*/30 hour=* day=* month=* weekday=* job='/usr/sbin/ntpdate 10.20.49.210 10.20.9.100 && /sbin/hwclock -w'"}}
+    # time_zone = {"action": {"module": "timezone", "args": "name='Asia/Shanghai'"}}
+    # echo_hostname = dict(action=dict(module='shell', args='hostname'))
+    # yum_repo = {"action": {"module": "yum_repository", "args": "name=Giant-OS description=Giant file=giant baseurl=http://10.20.50.90:90/centos/6/os/$basearch/ gpgcheck=no enabled=yes"}}
+    # get_version = {"action":{"module":"ansible_distribution_major_version"}}
     # task_list = [{"action": {"module": "shell", "args": "sleep 3 && hostname"}}]
     # task_list = [{"action": {"module": "copy", "args": "src=/root/test.sh dest=/tmp/"}}]   #本地复制到远程 checksum会有问题
     # task_list = [{"action": {"module": "file", "args": "dest=/tmp/test.sh mode=755 owner=root group=root"}}]
@@ -141,16 +151,15 @@ if __name__ == '__main__':
     # task_list = [{"action": {"module": "script", "args": "/root/aa.sh"}}] #远程执行本地脚本
     # task_list = [{"action": {"module": "ping", "args": ""}}] #查看节点是否同返回rc为pong就为通
     # task_list = [{"action": {"module": "get_url", "args": "url=http://10.20.50.90:90/centos/6/os/ dest=/tmp"}}]
-    web_base_dir = "/data/giant/webdir"
-    project = "service-api"
-    exclude_dir = os.path.join(web_base_dir, 'exclude')
-    web_dir = os.path.join(web_base_dir, project)
-    web_exclude_dir = os.path.join(exclude_dir, project)
-    remote_web_dir = "/var/www/html/"
-    rsync_task = dict(action=dict(module='synchronize', args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=5 rsync_opts="--exclude-from=%s"' % (web_dir, remote_web_dir, web_exclude_dir)))
-    task_list = [echo_hostname, ]
-    task_list = [rsync_task, ]
-    hosts_list = ['172.28.6.128, 172.28.6.129']
+    # web_base_dir = "/data/giant/webdir"
+    # project = "service-api"
+    # exclude_dir = os.path.join(web_base_dir, 'exclude')
+    # web_dir = os.path.join(web_base_dir, project)
+    # web_exclude_dir = os.path.join(exclude_dir, project)
+    # remote_web_dir = "/var/www/html/"
+    # rsync_task = dict(action=dict(module='synchronize', args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=5 rsync_opts="--exclude-from=%s"' % (web_dir, remote_web_dir, web_exclude_dir)))
+    # task_list = [echo_hostname, ]
+    # task_list = [rsync_task, ]
+    # hosts_list = ['172.28.6.128, 172.28.6.129']
     result = run_task(hosts_list, task_list)
-    print(result)
 

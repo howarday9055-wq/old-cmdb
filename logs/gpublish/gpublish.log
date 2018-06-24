@@ -1054,3 +1054,52 @@ Use '--' to separate paths from revisions, like this:
 2018-06-21 23:34:14 [MainThread:140307924768576] [gpublish:203] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
 2018-06-21 23:34:14 [MainThread:140307924768576] [gpublish:250] [INFO] 发布日志录入数据库...成功
 2018-06-21 23:34:14 [MainThread:140307924768576] [gpublish:263] [INFO] 发布状态更改...成功
+2018-06-22 17:24:38 [Thread-15:139970878621440] [gpublish:277] [INFO] ######################这是分割线#######################
+2018-06-22 17:24:38 [Thread-15:139970878621440] [gpublish:323] [INFO] 执行git pull操作
+2018-06-22 17:24:38 [Thread-15:139970878621440] [gpublish:328] [INFO] 执行git reset操作
+2018-06-22 17:24:38 [Thread-15:139970878621440] [gpublish:332] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 17:24:38 [Thread-15:139970878621440] [gpublish:344] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:278] [INFO] ######################这是分割线#######################
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:321] [INFO] HEAD 已恢复到当前版本
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:324] [INFO] 执行git pull操作
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:329] [INFO] 执行git reset操作
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:333] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 17:55:44 [Thread-2:140024636835584] [gpublish:345] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:278] [INFO] ######################这是分割线#######################
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:321] [INFO] HEAD 已恢复到当前版本
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:324] [INFO] 执行git pull操作
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:329] [INFO] 执行git reset操作
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:333] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 17:56:22 [Thread-3:140024636835584] [gpublish:345] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:278] [INFO] ######################这是分割线#######################
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:321] [INFO] HEAD 已恢复到当前版本
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:324] [INFO] 执行git pull操作
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:329] [INFO] 执行git reset操作
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:333] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:345] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 18:30:47 [Thread-2:140620907157248] [gpublish:228] [INFO] 
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:279] [INFO] ######################这是分割线#######################
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:322] [INFO] HEAD 已恢复到当前版本
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:325] [INFO] 执行git pull操作
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:330] [INFO] 执行git reset操作
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:334] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:346] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:225] [INFO] /home/frank/project/giant_autoops/giant_autoops/gpublish/tools/ansible_python.py
+2018-06-22 18:31:27 [Thread-2:139682669106944] [gpublish:229] [INFO] 
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:278] [INFO] ######################这是分割线#######################
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:321] [INFO] HEAD 已恢复到当前版本
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:324] [INFO] 执行git pull操作
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:329] [INFO] 执行git reset操作
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:333] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 18:32:40 [Thread-2:140198516426496] [gpublish:345] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 18:32:41 [Thread-2:140198516426496] [gpublish:228] [INFO] 
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:274] [INFO] ######################这是分割线#######################
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:317] [INFO] HEAD 已恢复到当前版本
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:320] [INFO] 执行git pull操作
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:325] [INFO] 执行git reset操作
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:329] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-22 18:49:09 [Thread-2:139939179620096] [gpublish:341] [INFO] /data/giant/webdir/service-api目录的权限修改为nobody(0755)...成功
+2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:231] [INFO] ['cd+++++++++ service-api/', '<f+++++++++ service-api/README', '<f+++++++++ service-api/config.php', '<f+++++++++ service-api/index.html', '<f+++++++++ service-api/index.php', '<f+++++++++ service-api/production_jd.php', '<f+++++++++ service-api/production_yp.php', 'cd+++++++++ service-api/css/', '<f+++++++++ service-api/css/bootstrap-theme.min.css', '<f+++++++++ service-api/css/bootstrap.min.css', 'cd+++++++++ service-api/js/', '<f+++++++++ service-api/js/bootstrap.min.js', '<f+++++++++ service-api/js/jquery.cookie.js', '<f+++++++++ service-api/js/jquery.min.js', '<f+++++++++ service-api/js/tools.js', 'cd+++++++++ service-api/module/', '<f+++++++++ service-api/module/AbstractController.php', '<f+++++++++ service-api/module/Beacon.php', '<f+++++++++ service-api/module/Cdkey.php', '<f+++++++++ service-api/module/Channel.php', '<f+++++++++ service-api/module/Passportapi.php', '<f+++++++++ service-api/module/Payment.php', '<f+++++++++ service-api/module/Stat.php']
+2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:232] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:251] [INFO] 发布日志录入数据库...成功
+2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:264] [INFO] 发布状态更改...成功

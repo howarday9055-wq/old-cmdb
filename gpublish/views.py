@@ -220,6 +220,7 @@ def do_update(request, update_id):
             rsync_task = dict(action=dict(module='synchronize',
                                           args='src=%s dest=%s recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=3 rsync_opts="--exclude-from=%s"' % (
                                           web_dir, remote_web_dir, exclude_project_file)))
+
             task_list = [rsync_task, ]
             result = run_task(hosts_list, task_list)
             for server in servers_test:

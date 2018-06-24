@@ -103,3 +103,33 @@ def delete(request):
             return HttpResponse("资产数据已删除！")
 
 
+def autoadd(request):
+    if request.method == "POST":
+        asset_data = request.POST.get('asset_data')
+        data = json.loads(asset_data)
+        if not data:
+            return HttpResponse("没有数据！")
+        if not issubclass(dict, type(data)):
+            return HttpResponse("数据必须为字典格式！")
+        sn = data.get('sn', None)
+
+        # print(real_private_ip1, real_private_ip2, real_private_ip3)
+        if sn:
+            try:
+                # 增加数据
+                a = models.Asset(
+                    sn=sn,
+                    asset_type=data.get("asset_type", None),
+                    hostname=data.get("hostname", None),
+                    status=0,
+                    os_type=data.get("os_type", None),
+                    cpu=data.get("cpu", None),
+                    memory=str(data.get("memory", None)) + "G",
+                    disk=str(data.get("disk", None)) + "G"
+                )
+                a.save()
+                return HttpResponse("资产数据已添加！")
+            except Exception as e:
+                return HttpResponse(e)
+        else:
+            return HttpResponse("没有资产sn序列号，请检查数据！")
