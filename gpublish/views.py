@@ -92,13 +92,13 @@ def test_update(request):
             rsync_output = rsync_distribute(web_dir, test_project, server, remote_web_dir, exclude_project_file)
             if rsync_output['rc'] == 0:
                 rsync_result = rsync_result + rsync_output['result'] + "\n"
-                rsync_result += "同步[%s]代码到[%s]机器...成功\n" % (test_project, server)
+                rsync_result += "同步[%s]代码到[%s]机器...成功\n" % (test_project, rsync_output['server'])
                 logger.info(rsync_output['result'])
-                logger.info("同步[%s]代码到[%s]机器...成功" % (test_project, server))
+                logger.info("同步[%s]代码到[%s]机器...成功" % (test_project, rsync_output['server']))
             else:
-                rsync_result += "同步[%s]代码到[%s]机器...失败\n" % (test_project, server)
+                rsync_result += "同步[%s]代码到[%s]机器...失败\n" % (test_project, rsync_output['server'])
                 rsync_result = rsync_result + rsync_output['result'] + "\n"
-                logger.error("同步[%s]代码到[%s]机器...失败" % (test_project, server))
+                logger.error("同步[%s]代码到[%s]机器...失败" % (test_project, rsync_output['server']))
                 logger.error(rsync_output['result'])
         data = git_data['git_head'] + rsync_result
 
