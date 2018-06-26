@@ -175,6 +175,7 @@ def do_update(request, update_id):
         data = release_data
         return render(request, "gpublish/result.html", locals())
 
+
 def git_operation(project, version, git_url):
     logger.info("这是分割线".center(50, "#"))
     git_all_logs = ""   # git操作所有记录

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布提交{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<style>
+    ol.header-home li {
+        font-size:16px;
+    }
+    section.header-section {
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+
+<section class="content-header header-section">
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">灰度发布</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+            <div class="well">
+
+                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:test_update' %}" method="POST">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布项目</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="test_project" id="TestProject">
+                                <option value="">=请选择发布项目=</option>
+                                {% for test_project in project_list %}
+                                <option value="{{ test_project }}">{{ test_project }}</option>
+                                {% endfor %}
+                            </select>
+                        </div> <!-- col-sm-4 -->
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布版本号</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" name="test_version" id="TestVersion" placeholder="请输入版本号" value="">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布信息</label>
+                        <div class="col-sm-4">
+                            <textarea class="autosize-transition form-control" rows="10" cols="50" name="test_notes" id="TestNotes">
+                            </textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-4">
+                            <button type="submit" class="btn btn-primary" name="deploy_upload" style="margin-left: 188px;width: 350px;height: 50px;">提交</button>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- well -->
+
+    </div> <!-- container -->
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#update_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                test_project: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布项目不能为空"
+                        }
+                    }
+                },
+                test_version: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布版本号不能为空"
+                        },
+                        stringLength: {
+                            min: 25,
+                            message: "发布版本号长度不能小于25位"
+                        }
+                    }
+                },
+            }
+        });
+    });
+</script>
+{% endblock %}

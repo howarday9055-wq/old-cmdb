@@ -4,7 +4,7 @@
 
 {% block content %}
 <section class="content-header">
-    <a href="{% url 'gpublish:list_publish' %}"><i class="fa fa-arrow-circle-left"></i> 返回列表</a>
+    <a href="{% url 'gpublish:list_publish' do_project %}"><i class="fa fa-arrow-circle-left"></i> 返回列表</a>
     <ol class="breadcrumb">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
         <li class="active">发布结果</li>
@@ -44,10 +44,16 @@
         var data = $(".hidden").html();
         var data_list = data.split("\n");
         $.each(data_list, function(index, element){
-            if(element.search("成功") === 0) {
+            if(element.search("成功") != -1) {
                 element = '<p style="color: green">' + element.trim() + '</p>'
             }
-            else if(element.search("失败") === 0) {
+            else if(element.search("HEAD is now at") != -1) {
+                element = '<p style="color:green;font-weight:bold;">' + element.trim() + '</p>'
+            }
+            else if(element.search("失败") != -1) {
+                element = '<p style="color: red">' + element.trim() + '</p>'
+            }
+            else if(element.search("fail") != -1) {
                 element = '<p style="color: red">' + element.trim() + '</p>'
             }
             else {

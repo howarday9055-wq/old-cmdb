@@ -1103,3 +1103,976 @@ Use '--' to separate paths from revisions, like this:
 2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:232] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
 2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:251] [INFO] 发布日志录入数据库...成功
 2018-06-22 18:49:11 [Thread-2:139939179620096] [gpublish:264] [INFO] 发布状态更改...成功
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:78] [INFO] 创建service-api项目exclude文件/data/giant/webdir/test_project/exclude/service-api
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:371] [INFO] 执行git clone操作
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:377] [INFO] 执行git reset操作
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:381] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 08:30:05 [Thread-2:140700065642240] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 08:30:27 [Thread-2:140469487843072] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:30:27 [Thread-2:140469487843072] [gpublish:398] [INFO] HEAD 已恢复到当前版本
+2018-06-25 08:30:27 [Thread-2:140469487843072] [gpublish:401] [INFO] 执行git pull操作
+2018-06-25 08:30:27 [Thread-2:140469487843072] [gpublish:406] [INFO] 执行git reset操作
+2018-06-25 08:30:28 [Thread-2:140469487843072] [gpublish:410] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 08:30:28 [Thread-2:140469487843072] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:398] [INFO] HEAD 已恢复到当前版本
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:401] [INFO] 执行git pull操作
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:406] [INFO] 执行git reset操作
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:410] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 08:30:46 [Thread-2:140450933503744] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:398] [INFO] HEAD 已恢复到当前版本
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:401] [INFO] 执行git pull操作
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:406] [INFO] 执行git reset操作
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:410] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-06-25 08:39:26 [Thread-3:139840432379648] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:398] [INFO] HEAD 已恢复到当前版本
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:401] [INFO] 执行git pull操作
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:406] [INFO] 执行git reset操作
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:410] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-06-25 08:39:43 [Thread-2:140375835776768] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:359] [INFO] ######################这是分割线#######################
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:398] [INFO] HEAD 已恢复到当前版本
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:401] [INFO] 执行git pull操作
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:406] [INFO] 执行git reset操作
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:410] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+2018-06-25 08:40:55 [Thread-4:140279214667520] [gpublish:422] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:370] [INFO] ######################这是分割线#######################
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:409] [INFO] HEAD 已恢复到当前版本
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:412] [INFO] 执行git pull操作
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:417] [INFO] 执行git reset操作
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:421] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 10:48:53 [Thread-2:139853838964480] [gpublish:433] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 11:26:50 [Thread-3:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 11:51:19 [Thread-7:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:03:59 [Thread-9:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:06:28 [Thread-10:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:06:28 [Thread-10:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:06:28 [Thread-10:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:06:29 [Thread-10:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:06:29 [Thread-10:139974188177152] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:06:29 [Thread-10:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:06:32 [Thread-11:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:07:09 [Thread-13:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:07:18 [Thread-14:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:07:19 [Thread-14:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:07:19 [Thread-14:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:07:19 [Thread-14:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:07:19 [Thread-14:139974188177152] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:07:19 [Thread-14:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:07:24 [Thread-15:139974188177152] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:07:36 [Thread-36:139974170343168] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:09:00 [Thread-4:140654505457408] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:10:40 [Thread-26:140654273361664] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:12:15 [Thread-3:139654686832384] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:429] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 12:13:33 [Thread-5:139654686832384] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:429] [INFO] HEAD is now at a6c1f8a crontab 监控脚本，一分钟一次
+2018-06-25 12:14:01 [Thread-10:139654686832384] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 12:16:50 [Thread-15:139654686832384] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 12:16:50 [Thread-15:139654686832384] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 12:16:50 [Thread-15:139654686832384] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 12:16:51 [Thread-15:139654686832384] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 12:16:51 [Thread-15:139654686832384] [gpublish:429] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-06-25 12:16:51 [Thread-15:139654686832384] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:429] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-06-25 16:50:20 [Thread-3:140514348996352] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:429] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-06-25 16:51:25 [Thread-2:140328650413824] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:417] [INFO] HEAD 已恢复到当前版本
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:420] [INFO] 执行git pull操作
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:425] [INFO] 执行git reset操作
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:429] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 16:55:02 [Thread-11:139978326431488] [gpublish:441] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:419] [INFO] HEAD 已恢复到当前版本
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:422] [INFO] 执行git pull操作
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:427] [INFO] 执行git reset操作
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:432] [INFO] HEAD is now at ba7f448 超时时间10秒
+2018-06-25 17:05:06 [Thread-3:139813653059328] [gpublish:444] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:378] [INFO] ######################这是分割线#######################
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:419] [INFO] HEAD 已恢复到当前版本
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:422] [INFO] 执行git pull操作
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:427] [INFO] 执行git reset操作
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:432] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-06-25 17:32:20 [Thread-5:139813653059328] [gpublish:444] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:332] [INFO] ######################这是分割线#######################
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:373] [INFO] HEAD 已恢复到当前版本
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:376] [INFO] 执行git pull操作
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:381] [INFO] 执行git reset操作
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:386] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-06-25 18:34:05 [Thread-3:139939991574272] [gpublish:398] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:332] [INFO] ######################这是分割线#######################
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:373] [INFO] HEAD 已恢复到当前版本
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:376] [INFO] 执行git pull操作
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:381] [INFO] 执行git reset操作
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:386] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 18:34:52 [Thread-5:139939991574272] [gpublish:398] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:332] [INFO] ######################这是分割线#######################
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:373] [INFO] HEAD 已恢复到当前版本
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:376] [INFO] 执行git pull操作
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:381] [INFO] 执行git reset操作
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:386] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 18:36:24 [Thread-7:139939991574272] [gpublish:398] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:332] [INFO] ######################这是分割线#######################
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:373] [INFO] HEAD 已恢复到当前版本
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:376] [INFO] 执行git pull操作
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:381] [INFO] 执行git reset操作
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:386] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 18:37:09 [Thread-3:140357278598912] [gpublish:398] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:336] [INFO] ######################这是分割线#######################
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:377] [INFO] HEAD 已恢复到当前版本
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:380] [INFO] 执行git pull操作
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:385] [INFO] 执行git reset操作
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:390] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 19:17:24 [Thread-28:140657127118592] [gpublish:402] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 19:17:25 [Thread-28:140657127118592] [gpublish:96] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 19:17:25 [Thread-28:140657127118592] [gpublish:97] [INFO] 同步[service-api]代码到[172.28.6.128]机器...成功
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:336] [INFO] ######################这是分割线#######################
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:377] [INFO] HEAD 已恢复到当前版本
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:380] [INFO] 执行git pull操作
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:385] [INFO] 执行git reset操作
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:390] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-06-25 20:58:45 [Thread-6:140045284235008] [gpublish:402] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 20:58:46 [Thread-6:140045284235008] [gpublish:96] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 20:58:46 [Thread-6:140045284235008] [gpublish:97] [INFO] 同步[service-api]代码到[172.28.6.128]机器...成功
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:336] [INFO] ######################这是分割线#######################
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:377] [INFO] HEAD 已恢复到当前版本
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:380] [INFO] 执行git pull操作
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:385] [INFO] 执行git reset操作
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:390] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:402] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:96] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 20:59:51 [Thread-7:140045284235008] [gpublish:97] [INFO] 同步[service-api]代码到[172.28.6.128]机器...成功
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:336] [INFO] ######################这是分割线#######################
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:377] [INFO] HEAD 已恢复到当前版本
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:380] [INFO] 执行git pull操作
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:385] [INFO] 执行git reset操作
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:390] [INFO] HEAD is now at 17cea99 征程巨人通行证登录监控
+2018-06-25 20:59:56 [Thread-9:140045284235008] [gpublish:402] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 20:59:57 [Thread-9:140045284235008] [gpublish:96] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 20:59:57 [Thread-9:140045284235008] [gpublish:97] [INFO] 同步[service-api]代码到[172.28.6.128]机器...成功
+2018-06-25 21:00:59 [Thread-37:140045284235008] [gpublish:336] [INFO] ######################这是分割线#######################
+2018-06-25 21:00:59 [Thread-37:140045284235008] [gpublish:377] [INFO] HEAD 已恢复到当前版本
+2018-06-25 21:00:59 [Thread-37:140045284235008] [gpublish:380] [INFO] 执行git pull操作
+2018-06-25 21:01:00 [Thread-37:140045284235008] [gpublish:385] [INFO] 执行git reset操作
+2018-06-25 21:01:00 [Thread-37:140045284235008] [gpublish:390] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-06-25 21:01:00 [Thread-37:140045284235008] [gpublish:402] [INFO] /data/giant/webdir/test_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:01:00 [Thread-37:140045284235008] [gpublish:96] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passport.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:01:00 [Thread-37:140045284235008] [gpublish:97] [INFO] 同步[service-api]代码到[172.28.6.128]机器...成功
+2018-06-25 21:12:52 [Thread-4:139670566528768] [gpublish:225] [INFO] 创建service-api项目/data/giant/webdir/online_project/exclude目录
+2018-06-25 21:12:52 [Thread-4:139670566528768] [gpublish:234] [INFO] 创建service-api项目exclude文件/data/giant/webdir/online_project/exclude/service-api
+2018-06-25 21:12:52 [Thread-4:139670566528768] [gpublish:311] [INFO] ######################这是分割线#######################
+2018-06-25 21:12:52 [Thread-4:139670566528768] [gpublish:324] [INFO] 执行git clone操作
+2018-06-25 21:12:53 [Thread-4:139670566528768] [gpublish:330] [INFO] 执行git reset操作
+2018-06-25 21:12:53 [Thread-4:139670566528768] [gpublish:335] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 21:12:53 [Thread-4:139670566528768] [gpublish:377] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:288] [INFO] 发布日志录入数据库...成功
+2018-06-25 21:12:54 [Thread-4:139670566528768] [gpublish:301] [INFO] 发布状态更改...成功
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:305] [INFO] ######################这是分割线#######################
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:346] [INFO] HEAD 已恢复到当前版本
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:349] [INFO] 执行git pull操作
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:354] [INFO] 执行git reset操作
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:359] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-25 21:19:05 [Thread-9:139712354707200] [gpublish:371] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:288] [INFO] 发布日志录入数据库...成功
+2018-06-25 21:19:06 [Thread-9:139712354707200] [gpublish:296] [INFO] 发布状态更改...成功
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:305] [INFO] ######################这是分割线#######################
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:346] [INFO] HEAD 已恢复到当前版本
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:349] [INFO] 执行git pull操作
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:354] [INFO] 执行git reset操作
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:359] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 21:41:24 [Thread-20:140065594406656] [gpublish:371] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:288] [INFO] 发布日志录入数据库...成功
+2018-06-25 21:41:25 [Thread-20:140065594406656] [gpublish:296] [INFO] 发布状态更改...成功
+2018-06-25 21:43:53 [Thread-40:140065568704256] [gpublish:305] [INFO] ######################这是分割线#######################
+2018-06-25 21:43:53 [Thread-40:140065568704256] [gpublish:346] [INFO] HEAD 已恢复到当前版本
+2018-06-25 21:43:53 [Thread-40:140065568704256] [gpublish:349] [INFO] 执行git pull操作
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:354] [INFO] 执行git reset操作
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:359] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:371] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:288] [INFO] 发布日志录入数据库...成功
+2018-06-25 21:43:54 [Thread-40:140065568704256] [gpublish:296] [INFO] 发布状态更改...成功
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:305] [INFO] ######################这是分割线#######################
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:346] [INFO] HEAD 已恢复到当前版本
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:349] [INFO] 执行git pull操作
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:354] [INFO] 执行git reset操作
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:359] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 21:53:38 [Thread-5:140214134318848] [gpublish:371] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:270] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:271] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:288] [INFO] 发布日志录入数据库...成功
+2018-06-25 21:53:39 [Thread-5:140214134318848] [gpublish:296] [INFO] 发布状态更改...成功
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:296] [INFO] ######################这是分割线#######################
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:337] [INFO] HEAD 已恢复到当前版本
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:340] [INFO] 执行git pull操作
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:345] [INFO] 执行git reset操作
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:350] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 22:00:25 [Thread-6:139662062581504] [gpublish:362] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:279] [INFO] 发布日志录入数据库...成功
+2018-06-25 22:00:26 [Thread-6:139662062581504] [gpublish:287] [INFO] 发布状态更改...成功
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:296] [INFO] ######################这是分割线#######################
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:337] [INFO] HEAD 已恢复到当前版本
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:340] [INFO] 执行git pull操作
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:345] [INFO] 执行git reset操作
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:350] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 22:00:47 [Thread-2:140441602463488] [gpublish:362] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:279] [INFO] 发布日志录入数据库...成功
+2018-06-25 22:00:48 [Thread-2:140441602463488] [gpublish:287] [INFO] 发布状态更改...成功
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:296] [INFO] ######################这是分割线#######################
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:337] [INFO] HEAD 已恢复到当前版本
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:340] [INFO] 执行git pull操作
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:345] [INFO] 执行git reset操作
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:350] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 22:01:25 [Thread-9:140441602463488] [gpublish:362] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:279] [INFO] 发布日志录入数据库...成功
+2018-06-25 22:01:26 [Thread-9:140441602463488] [gpublish:287] [INFO] 发布状态更改...成功
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:296] [INFO] ######################这是分割线#######################
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:337] [INFO] HEAD 已恢复到当前版本
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:340] [INFO] 执行git pull操作
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:342] [INFO] Updating 6f120e2..b0ae511
+Fast-forward
+ config.php                    |  5 +++
+ cron.php                      | 84 +++++++++++++++++++++++++++++++++++++++++++
+ index.html                    | 14 +++++++-
+ js/tools.js                   |  4 +++
+ module/AbstractController.php | 42 ++++++++++++++++++----
+ module/Beacon.php             |  3 +-
+ module/Cdkey.php              |  3 +-
+ module/Channel.php            | 34 ++++++++++++++++--
+ module/Mobilesdkservice.php   | 38 ++++++++++++++++++++
+ module/Passport.php           | 70 ++++++++++++++++++++++++++++++++++++
+ module/Passportapi.php        | 63 +++++++++++++++++++++++++++++---
+ module/Payment.php            |  3 +-
+ module/Stat.php               | 15 +++++---
+ production_jd.php             | 10 ++++--
+ production_yp.php             |  4 +++
+ 15 files changed, 366 insertions(+), 26 deletions(-)
+ create mode 100644 cron.php
+ create mode 100644 module/Mobilesdkservice.php
+ create mode 100644 module/Passport.php
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:346] [INFO] 执行git reset操作
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:351] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 22:02:24 [Thread-4:139839638861568] [gpublish:363] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:279] [INFO] 发布日志录入数据库...成功
+2018-06-25 22:02:25 [Thread-4:139839638861568] [gpublish:287] [INFO] 发布状态更改...成功
+2018-06-25 22:04:43 [uWSGIWorker9Core0:140661641885760] [gpublish:296] [INFO] ######################这是分割线#######################
+2018-06-25 22:04:43 [uWSGIWorker9Core0:140661641885760] [gpublish:337] [INFO] HEAD 已恢复到当前版本
+2018-06-25 22:04:43 [uWSGIWorker9Core0:140661641885760] [gpublish:340] [INFO] 执行git pull操作
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:342] [INFO] Updating 6f120e2..b0ae511
+Fast-forward
+ config.php                    |  5 +++
+ cron.php                      | 84 +++++++++++++++++++++++++++++++++++++++++++
+ index.html                    | 14 +++++++-
+ js/tools.js                   |  4 +++
+ module/AbstractController.php | 42 ++++++++++++++++++----
+ module/Beacon.php             |  3 +-
+ module/Cdkey.php              |  3 +-
+ module/Channel.php            | 34 ++++++++++++++++--
+ module/Mobilesdkservice.php   | 38 ++++++++++++++++++++
+ module/Passport.php           | 70 ++++++++++++++++++++++++++++++++++++
+ module/Passportapi.php        | 63 +++++++++++++++++++++++++++++---
+ module/Payment.php            |  3 +-
+ module/Stat.php               | 15 +++++---
+ production_jd.php             | 10 ++++--
+ production_yp.php             |  4 +++
+ 15 files changed, 366 insertions(+), 26 deletions(-)
+ create mode 100644 cron.php
+ create mode 100644 module/Mobilesdkservice.php
+ create mode 100644 module/Passport.php
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:346] [INFO] 执行git reset操作
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:351] [INFO] HEAD is now at 6f120e2 显示接口名称
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:363] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody(0755)...成功
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.129]机器...成功
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:261] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:262] [INFO] 同步[service-api]项目到[北京机房]-[172.28.6.128]机器...成功
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:279] [INFO] 发布日志录入数据库...成功
+2018-06-25 22:04:44 [uWSGIWorker9Core0:140661641885760] [gpublish:287] [INFO] 发布状态更改...成功

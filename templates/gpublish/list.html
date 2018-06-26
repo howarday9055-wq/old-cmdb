@@ -37,24 +37,18 @@
                             <th class="text-center">发布机房</th>
                             <th class="text-center">发布版本</th>
                             <th class="text-center">提交时间</th>
-                            <th class="text-center">发布级别</th>
                             <th class="text-center">是否发布</th>
                             <td class="text-center">操作</td>
                         </tr>
                         </thead>
                         <tbody>
                         {% for publish in publishs %}
-                        <tr id="release_list{{ forloop.counter }}">
+                        <tr id="release_list">
                             <td class="text-center">{{ forloop.counter }}</td>
                             <td class="text-center">{{ publish.m_project }}</td>
                             <td class="text-center">{{ publish.m_idc }}</td>
                             <td class="text-center publish-version">{{ publish.m_version }}</td>
                             <td class="text-center post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
-                            {% if publish.level == 0 %}
-                            <td class="text-center publish-level"><label class="label label-success">{{ publish.get_level_display }}</label></td>
-                            {% elif publish.level == 1 %}
-                            <td class="text-center publish-level"><label class="label label-default">{{ publish.get_level_display }}</label></td>
-                            {% endif %}
 
                             {% if publish.status %}
                             <td class="text-gray text-bold text-center">是</td>
@@ -124,13 +118,8 @@
             var version = $(this).closest("tr").find(".publish-version").text();
             var level = $(this).closest("tr").find(".publish-level").text();
             var strtime = $(this).closest("tr").find(".post-time").text();
-            if (level == "线上") {
-                var level_num = 0;
-            }
-            else {
-                var level_num = 1;
-            }
-            var get_url = "/gpublish/show/logs/" + version + "/" + level_num + "/" + strtime;
+
+            var get_url = "/gpublish/show/logs/" + version + "/" + strtime;
             $.ajax({
                 url: get_url,
                 type: "GET",

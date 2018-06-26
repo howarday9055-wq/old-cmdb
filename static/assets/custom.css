@@ -64,3 +64,12 @@ button.uplish {
     left: 300px;
 }
 
+ol.header-home li {
+    font-size:16px;
+}
+section.header-section {
+    margin-bottom: 20px;
+}
+a.custom-return {
+    font-size: 16px;
+}
