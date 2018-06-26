@@ -108,7 +108,7 @@ def test_update(request):
             test_idc = pro.asset_set.values_list("idc__name").filter(private_ip1=servers_test[0])[0][0]
         except:
             test_idc = ""
-            
+
         # 写入数据库
         insert_test = models.TestRelease(
             test_project=test_project,
