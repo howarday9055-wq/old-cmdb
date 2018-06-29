@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布结果{% endblock %}
+
+{% block content %}
+<section class="content-header header-section">
+    <a href="{% url 'gpublish:list_publish' sec_project %}" class="custom-return"><i class="fa fa-arrow-circle-left"></i> 返回</a>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">灰度发布结果</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div class="well">
+            <table class="display table table-bordered table-hover" style="width:100%;">
+                <tr>
+                    <td><b>发布项目</b></td>
+                    <td>{{ sec_project }}</td>
+                </tr>
+                <tr>
+                    <td><b>发布机房</b></td>
+                    <td>{{ sec_idc }}</td>
+                </tr>
+                <tr>
+                    <td><b>发布版本号</b></td>
+                    <td>{{ sec_version }}</td>
+                </tr>
+            </table>
+
+            <pre id="loadData"></pre>
+            <pre class="hidden">
+                {{ data }}
+            </pre>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        var data = $(".hidden").html();
+        var data_list = data.split("\n");
+        $.each(data_list, function(index, element){
+            if(element.search("成功") != -1) {
+                element = '<p style="color:green;font-weight:bold;">' + element.trim() + '</p>'
+            }
+            else if(element.search("HEAD is now at") != -1) {
+                element = '<p style="color:green;font-weight:bold;">' + element.trim() + '</p>'
+            }
+            else if(element.search("失败") != -1) {
+                element = '<p style="color:red;font-weight:bold;">' + element.trim() + '</p>'
+            }
+            else if(element.search("fail") != -1) {
+                element = '<p style="color:red;font-weight:bold;">' + element.trim() + '</p>'
+            }
+            else {
+                element = '<p>' + element.trim() + '</p>'
+            }
+            $("#loadData").append(element)
+        });
+    });
+</script>
+{% endblock %}

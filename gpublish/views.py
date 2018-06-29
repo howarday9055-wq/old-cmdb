@@ -87,7 +87,8 @@ def test_update(request):
             return render(request, "gpublish/test_result.html", locals())
 
         # 分发到机器
-        rsync_result = ""
+        rsync_result = "开始分发到测试机器...\n"
+        logger.info("开始分发到测试机器...\n")
         for server in servers_test:
             rsync_output = rsync_distribute(web_dir, test_project, server, remote_web_dir, exclude_project_file)
             if rsync_output['rc'] == 0:
@@ -102,22 +103,24 @@ def test_update(request):
                 logger.error(rsync_output['result'])
         data = git_data['git_head'] + rsync_result
 
-        # 获取灰度机器的机房
+        # 获取测试机器的机房
         pro = Project.objects.get(name=test_project)
         try:
             test_idc = pro.asset_set.values_list("idc__name").filter(private_ip1=servers_test[0])[0][0]
         except:
             test_idc = ""
 
-        # 写入数据库
-        insert_test = models.TestRelease(
-            test_project=test_project,
-            test_version=test_version,
-            test_idc=test_idc,
-            test_notes=test_notes,
-            logs=data.encode("utf-8")
-        )
-        insert_test.save()
+        # 测试发布记录写入文件
+        test_update_file = "%s_%s" % (test_project, test_version)
+        test_update_dir = os.path.join(web_base_dir, 'logs')
+        if not os.path.isdir(test_update_dir):
+            os.makedirs(test_update_dir, mode=0o755)
+        path_test_update_file = os.path.join(test_update_dir, test_update_file)
+        with open(path_test_update_file, 'ab') as f:
+            f.write(git_data["git_all_logs"].encode("utf-8"))
+            f.write(rsync_result.encode("utf-8"))
+            f.write(test_idc.encode("utf-8"))
+            f.write("\n".encode("utf-8"))
         return render(request, "gpublish/test_result.html", locals())
 
 
@@ -145,12 +148,11 @@ def update(request):
         # 录入数据库
         insert_r = models.MarkRelease(
             m_project=d_project,
-            m_idc=d_idc,
             m_version=d_version,
             m_notes=d_notes,
-            status=False,
             git_url=git_url,
-            web_path=web_path
+            web_path=web_path,
+            author=request.user.username
         )
         insert_r.save()
         return HttpResponseRedirect("/gpublish/list_publish/%s/" % d_project)
@@ -172,11 +174,11 @@ def show_idc(request, project):
 @login_required
 def list_publish(request, project=None):
     # 待发布以及发布历史
-    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
-    if request.user.username not in allow_user_list:
-        return render(request, "gpublish/403.html", {"username": request.user.username})
-
     if not project:
+        allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
+        if request.user.username not in allow_user_list:
+            return render(request, "gpublish/403.html", {"username": request.user.username})
+
         publishs = models.MarkRelease.objects.all()
         return render(request, 'gpublish/list.html', locals())
 
@@ -188,6 +190,108 @@ def list_publish(request, project=None):
 def show_history_logs(request, version, strtime):
     history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(m_time=strtime)[0][0]
     return HttpResponse(history_logs)
+
+
+@login_required
+def section_update(request, update_id):
+    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+    referer = request.META.get("HTTP_REFERER")
+    if request.method == "GET":
+        if referer and "/gpublish/list_publish" in referer:
+            publish = get_object_or_404(models.MarkRelease, pk=update_id)
+            flag = "g_huidu"
+            return render(request, "gpublish/sec_update.html", locals())
+        else:
+            return render(request, "gpublish/404.html", {'referer': referer})
+
+    if request.method == "POST":
+        sec_project = request.POST.get("sec_project")
+        sec_version = request.POST.get("sec_version")[0:25]
+        m_time = request.POST.get("m_time")
+        git_url = Project.objects.values_list("git_url").filter(name=sec_project)[0][0]
+        remote_web_dir = Project.objects.values_list("web_path").filter(name=sec_project)[0][0]
+
+        # 获取线上灰度机器
+        servers_section = []
+        server_section = Project.objects.values_list("section_ip").filter(name=sec_project)[0][0]
+        servers_section.append(server_section)
+
+        # 目录设置
+        web_base_dir = "/data/giant/webdir/online_project"
+        if not os.path.isdir(web_base_dir):
+            os.makedirs(web_base_dir, mode=0o755)
+        #
+        exclude_dir = os.path.join(web_base_dir, 'exclude')
+        if not os.path.isdir(exclude_dir):
+            os.makedirs(exclude_dir, mode=0o755)
+            logger.info("创建%s项目%s目录" % (sec_project, exclude_dir))
+        #
+        web_dir = os.path.join(web_base_dir, sec_project)
+        #
+        exclude_project_file = os.path.join(exclude_dir, sec_project)
+        if not os.path.isfile(exclude_project_file):
+            with open(exclude_project_file, 'a') as f:
+                f.write(".git\n")
+                f.write(".svn\n")
+            logger.info("创建%s项目exclude文件%s" % (sec_project, exclude_project_file))
+
+        # 拉取代码
+        git_data = git_operation(sec_project, sec_version, git_url, web_base_dir)
+        if not git_data['status']:
+            data = git_data['git_all_logs']
+            return render(request, "gpublish/sec_result.html", locals())
+
+        # 分发到机器
+        rsync_result = "开始分发到灰度机器...\n"
+        logger.info("开始分发到灰度机器...\n")
+        for server in servers_section:
+            rsync_output = rsync_distribute(web_dir, sec_project, server, remote_web_dir, exclude_project_file)
+            if rsync_output['rc'] == 0:
+                rsync_result = rsync_result + rsync_output['result'] + "\n"
+                rsync_result += "同步[%s]代码到[%s]机器...成功\t" % (sec_project, rsync_output['server'])
+                logger.info(rsync_output['result'])
+                logger.info("同步[%s]代码到[%s]机器...成功" % (sec_project, rsync_output['server']))
+            else:
+                rsync_result += "同步[%s]代码到[%s]机器...失败\n" % (sec_project, rsync_output['server'])
+                rsync_result = rsync_result + rsync_output['result'] + "\t"
+                logger.error("同步[%s]代码到[%s]机器...失败" % (sec_project, rsync_output['server']))
+                logger.error(rsync_output['result'])
+        # 获取灰度机器的机房
+        pro = Project.objects.get(name=sec_project)
+        try:
+            sec_idc = pro.asset_set.values_list("idc__name").filter(private_ip1=servers_section[0])[0][0]
+        except:
+            sec_idc = ""
+
+        # m_time时间格式转换
+        dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
+        post_time = dt.strftime("%Y-%m-%d %H:%M:%S")
+
+        # 状态改为已发布
+        if "失败" not in rsync_result:
+            try:
+                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(if_section=1)
+                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(sec_publisher=request.user.username)
+                logger.info("灰度状态更改已灰度...成功")
+            except Exception as e:
+                logger.error("灰度状态更改已灰度...失败，原因：%s" % e)
+
+        # 灰度发布记录写入文件
+        sec_update_file = "%s_%s_%s" % (sec_project, sec_version, dt.strftime("%Y%m%d%H%M%S"))
+        sec_update_dir = os.path.join(web_base_dir, 'logs')
+        if not os.path.isdir(sec_update_dir):
+            os.makedirs(sec_update_dir, mode=0o755)
+        path_sec_update_file = os.path.join(sec_update_dir, sec_update_file)
+        with open(path_sec_update_file, 'ab') as f:                        # encode("str")
+            f.write(git_data["git_all_logs"].encode("utf-8"))              # 将字符串转换成bytes类型
+            f.write(rsync_result.encode("utf-8"))                          # decode("bytes")
+            f.write(sec_idc.encode("utf-8"))                               # 将bytes类型转换成字符串类型
+            f.write("\n".encode("utf-8"))
+
+        data = git_data['git_head'] + rsync_result + sec_idc
+        return render(request, "gpublish/sec_result.html", locals())
 
 
 @login_required
@@ -205,17 +309,24 @@ def do_update(request, update_id):
 
     if request.method == "POST":
         do_project = request.POST.get("do_project")
-        do_idc = request.POST.get("do_idc")
         do_version = request.POST.get("do_version")
         m_time = request.POST.get("m_time")
         git_url = Project.objects.values_list("git_url").filter(name=do_project)[0][0]
         web_path = Project.objects.values_list("web_path").filter(name=do_project)[0][0]
-        # 获取线上机器列表
+
+        # 获取线上机器列表(按机房)
         pro = Project.objects.get(name=do_project)
-        assets = pro.asset_set.filter(idc__name=do_idc)
-        servers_online = []
-        for server in assets:
-            servers_online.append(server.private_ip1)
+        idc_list = []
+        raws_idc = pro.asset_set.values_list("idc__name").distinct()
+        for idc in raws_idc:
+            idc_list.append(idc[0])
+
+        idc_servers = dict()
+        for idc in idc_list:
+            assets = pro.asset_set.filter(idc__name=idc)
+            idc_servers[idc] = []
+            for asset in assets:
+                idc_servers[idc].append(asset.private_ip1)
 
         # 目录设置
         web_base_dir = "/data/giant/webdir/online_project"
@@ -245,29 +356,33 @@ def do_update(request, update_id):
             return render(request, "gpublish/result.html", locals())
 
         # 线上发布
-        rsync_data = ""
-        p = Pool(50)
-        raw_rsync_result_list = []
-        for server in servers_online:
-            rsync_result = p.apply_async(rsync_distribute, args=(web_dir, do_project, server, remote_web_dir, exclude_project_file, ))
-            raw_rsync_result_list.append(rsync_result)
-        p.close()
-        p.join()
-        rsync_result_list = []
-        for res in raw_rsync_result_list:
-            rsync_result = res.get()
+        rsync_data = "开始分发到线上机器...\n"
+        logger.info("开始分发到线上机器...\n")
+        # p = Pool(50)
+        # raw_rsync_result_list = []
+        for idc in idc_servers:
+            p = Pool(50)
+            raw_rsync_result_list = []
+            for server in idc_servers[idc]:
+                rsync_result = p.apply_async(rsync_distribute, args=(web_dir, do_project, server, remote_web_dir, exclude_project_file, ))
+                raw_rsync_result_list.append(rsync_result)
+            p.close()
+            p.join()
+            rsync_result_list = []
+            for res in raw_rsync_result_list:
+                rsync_result = res.get()
 
-            if rsync_result['rc'] == 0:
-                rsync_result_list.append(rsync_result['result'])
-                # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
-                rsync_data += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, do_idc, rsync_result['server'])
-                logger.info(rsync_result['result'])
-                logger.info("同步[%s]项目到[%s]-[%s]机器...成功" % (do_project, do_idc, rsync_result['server']))
-            else:
-                rsync_data += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, do_idc, rsync_result['server'])
-                rsync_data = rsync_data + rsync_result['result'] + "\n"
-                logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, do_idc, rsync_result['server']))
-                logger.error(rsync_result['result'])
+                if rsync_result['rc'] == 0:
+                    rsync_result_list.append(rsync_result['result'])
+                    # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, idc, rsync_result['server'])
+                    logger.info(rsync_result['result'])
+                    logger.info("同步[%s]项目到[%s]-[%s]机器...成功" % (do_project, idc, rsync_result['server']))
+                else:
+                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, idc, rsync_result['server'])
+                    rsync_data = rsync_data + rsync_result['result'] + "\n"
+                    logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, idc, rsync_result['server']))
+                    logger.error(rsync_result['result'])
 
         # m_time时间格式转换
         dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
@@ -284,9 +399,10 @@ def do_update(request, update_id):
             logger.error("发布日志录入数据库...失败，原因：%s" % e)
 
         # 状态改为已发布
-        if "失败" not in rsync_data or 'error' not in rsync_data or 'fail' not in rsync_data:
+        if "失败" not in rsync_data:
             try:
-                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(status=1)
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(if_online=1)
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(full_publisher=request.user.username)
                 logger.info("发布状态更改...成功")
             except Exception as e:
                 logger.error("发布状态更改...失败，原因：%s" % e)
@@ -296,7 +412,7 @@ def do_update(request, update_id):
 
 
 def git_operation(project, version, git_url, web_base_dir):
-    logger.info("这是分割线".center(50, "#"))
+    logger.info("这是分割线".center(30, "#"))
     git_all_logs = ""   # git操作所有记录
     git_head = ""       # 记录更新HEAD
     # 已经存在的项目
@@ -329,6 +445,7 @@ def git_operation(project, version, git_url, web_base_dir):
             git_all_logs += "\n"
             logger.error(e)
             status = False
+            return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
     else:
         # 项目已存在
@@ -360,18 +477,20 @@ def git_operation(project, version, git_url, web_base_dir):
             git_all_logs += "\n"
             logger.error(e)
             status = False
+            return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
+
     res_chown = subprocess.Popen("chown -R nobody. %s" % web_dir, shell=True)
-    res_chmod = subprocess.Popen("chmod -R 0755 %s" % web_dir, shell=True)
-    if res_chown.wait() == 0 and res_chmod.wait() == 0:
-        logger.info("%s目录的权限修改为nobody(0755)...成功" % web_dir)
+    if res_chown.wait() == 0:
+        logger.info("%s目录的权限修改为nobody...成功" % web_dir)
     else:
-        logger.info("%s目录的权限修改为nobody(0755)...失败" % web_dir)
+        logger.error("%s目录的权限修改为nobody...失败" % web_dir)
+        logger.error(res_chown.stdout.read().decode())
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
 
 @login_required
 def project_list(request):
-    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
+    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'lixuesong', 'mabo']
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     pro_infos = Project.objects.all()

@@ -87,9 +87,9 @@ class Project(models.Model):
     web_path = models.CharField(max_length=256, verbose_name="代码本地地址", blank=True)
     domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True)
     cn_name = models.CharField(max_length=256, verbose_name="项目简介", blank=True, null=True)
-    domain_type = models.CharField(max_length=64, verbose_name="运营商", blank=True, null=True)
     port = models.IntegerField(verbose_name="端口", blank=True, null=True)
-    test_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
+    section_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
+    test_ip = models.CharField(max_length=256, verbose_name="测试机器", blank=True, null=True)
     comment = models.CharField(max_length=512, verbose_name="备注", blank=True, null=True)
 
     def __str__(self):

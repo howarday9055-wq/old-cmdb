@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布提交{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="content-header">
+    <a href="#"><i class="fa fa-arrow-circle-left"></i> 返回</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">发布提交</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+            <div class="well">
+
+                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:update' %}" method="POST" id="form-deployproject">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布项目</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="DeployProject" id="DeployProject">
+                                <option value="">=请选择发布项目=</option>
+                                {% for DeployProject in project_list %}
+                                <option value="{{ DeployProject }}">{{ DeployProject }}</option>
+                                {% endfor %}
+                            </select>
+                        </div> <!-- col-sm-4 -->
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布机房</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="DeployRoom" id="DeployRoom">
+                                <option value="">=请选择发布机房=</option>
+                                <!-- {% for DeployIDC in idc_list %}
+                                <option value="{{ DeployIDC }}">{{ DeployIDC }}</option>
+                                {% endfor %} -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布版本号</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" name="DeployVersion" id="DeployVersion" placeholder="请输入版本号" value="">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布信息</label>
+                        <div class="col-sm-4">
+                            <textarea class="autosize-transition form-control" rows="10" cols="50" name="DeployNotes" id="DeployNotes">
+                            </textarea>
+                        </div>
+                    </div>
+                    <!--
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">发布级别</label>
+                        <div class="col-sm-4">
+                            <label class="control-label" style="float:left;">
+                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="0"> 线上发布
+                            </label>
+                            <label class="control-label" style="margin-left: 200px;float: left;">
+                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="1"> 灰度发布
+                            </label>
+                        </div>
+                    </div>
+                    -->
+
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-4">
+                            <button type="reset" class="btn btn-default" name="deploy_reset">重置</button>
+                            <button type="submit" class="btn btn-primary pull-right" name="deploy_upload">提交</button>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- well -->
+
+    </div> <!-- container -->
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'gpublish/show_idc.js' %}"></script>
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#update_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                DeployProject: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布项目不能为空"
+                        }
+                    }
+                },
+                DeployRoom: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布机房不能为空"
+                        }
+                    }
+                },
+                DeployVersion: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布版本号不能为空"
+                        },
+                        stringLength: {
+                            min: 25,
+                            message: "发布版本号长度不能小于25位"
+                        }
+                    }
+                },
+                DeployNotes: {
+                    validators: {
+                        notEmpty: {
+                            message: "发版说明不能为空"
+                        }
+                    }
+                },
+            }
+        });
+    });
+</script>
+{% endblock %}

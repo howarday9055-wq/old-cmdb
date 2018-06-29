@@ -7,11 +7,11 @@
 {% endblock %}
 
 {% block content %}
-<section class="content-header">
-    <a href="{{ referer }}"><i class="fa fa-arrow-circle-left"></i> 返回</a>
-    <ol class="breadcrumb">
+<section class="content-header header-section">
+    <a href="{{ referer }}" class="custom-return"><i class="fa fa-arrow-circle-left"></i> 返回</a>
+    <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
-        <li class="active">执行发布</li>
+        <li class="active">全量发布</li>
     </ol>
 </section>
 
@@ -24,13 +24,6 @@
                     <div class="col-sm-4">
                         <input type="text" class="form-control" name="do_project" value="{{ publish.m_project }}" readonly>
                     </div> <!-- col-sm-4 -->
-                </div>
-
-                <div class="form-group">
-                    <label class="col-sm-2 control-label">发布机房</label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="do_idc" value="{{ publish.m_idc }}" readonly>
-                    </div>
                 </div>
 
                 <div class="form-group">
@@ -74,16 +67,9 @@
     $(document).ready(function () {
         $(".check-form").submit(function(){
             var project = $("[name=do_project]").val();
-            var idc = $("[name=do_idc]").val();
             var version = $("[name=do_version]").val();
-            var pversion = $("[name=do_pversion]").val();
             if(version){
-                if(!confirm("确认将 " + project + " 项目的" + "此版本 " + version + " 发布到 " + idc + " 机房？")){
-                    return false
-                }
-            }
-            else{
-                if(!confirm("确认将 " + project + " 项目的" + "回滚版本 " + pversion + " 发布到 " + idc + " 机房？")){
+                if(!confirm("确认发布 " + project + " 项目 " + version + " 版本？")){
                     return false
                 }
             }

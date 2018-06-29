@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}执行发布{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="content-header header-section">
+    <a href="{{ referer }}" class="custom-return"><i class="fa fa-arrow-circle-left"></i> 返回</a>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">灰度发布</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div class="well">
+            <form class="form-horizontal check-form" role="form" action="{% url 'gpublish:section_update' publish.id %}" method="POST">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">发布项目</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" name="sec_project" value="{{ publish.m_project }}" readonly>
+                    </div> <!-- col-sm-4 -->
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">发布版本号</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" name="sec_version" value="{{ publish.m_version }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">发布信息</label>
+                    <div class="col-sm-4">
+                        <textarea class="autosize-transition form-control" rows="10" cols="50" name="notes" readonly>
+                            {{ publish.m_notes }}
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">提交时间</label>
+                    <div class="col-sm-4">
+                        <input type="datetime" class="form-control" name="m_time" value="{{ publish.m_time|date:'Y年m月d日 H:i:s' }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-offset-2 col-lg-4">
+                        <p><button type="submit" class="btn btn-primary btn-lg btn-block" name="deploy_upload">灰度发布</button></p>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        $(".check-form").submit(function(){
+            var project = $("[name=sec_project]").val();
+            var version = $("[name=sec_version]").val();
+            if(version){
+                var msg = confirm("确认发布 " + project + " 项目" + version + " 版本？")
+                // 当用户点击”确定“按钮时，返回true
+                // 当用户点击”取消”按钮时，返回false
+                if(msg==false) {
+                    return false    // 不提交
+                }
+//                if(!confirm("确认发布 " + project + " 项目" + version + " 版本？")){
+//                    return false
+//                }
+            }
+        });
+    });
+</script>
+{% endblock %}

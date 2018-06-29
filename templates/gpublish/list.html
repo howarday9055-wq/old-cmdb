@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<style>
+    button {
+        width: 85px;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -34,10 +39,13 @@
                         <tr>
                             <th class="text-center">序号</th>
                             <th class="text-center">发布项目</th>
-                            <th class="text-center">发布机房</th>
                             <th class="text-center">发布版本</th>
                             <th class="text-center">提交时间</th>
+                            <th class="text-center">提交者</th>
+                            <th class="text-center">是否灰度</th>
+                            <th class="text-center">灰度发布者</th>
                             <th class="text-center">是否发布</th>
+                            <th class="text-center">全量发布者</th>
                             <td class="text-center">操作</td>
                         </tr>
                         </thead>
@@ -46,24 +54,48 @@
                         <tr id="release_list">
                             <td class="text-center">{{ forloop.counter }}</td>
                             <td class="text-center">{{ publish.m_project }}</td>
-                            <td class="text-center">{{ publish.m_idc }}</td>
                             <td class="text-center publish-version">{{ publish.m_version }}</td>
                             <td class="text-center post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
+                            <td class="text-center">{{ publish.author }}</td>
 
-                            {% if publish.status %}
-                            <td class="text-gray text-bold text-center">是</td>
+                            {% if publish.if_online and publish.if_section %}
+                            <td class="text-gray text-bold text-center if-section">是</td>
+                            <td class="text-center">{{ publish.sec_publisher }}</td>
+                            <td class="text-gray text-bold text-center if-online">是</td>
+                            <td class="text-center">{{ publish.full_publisher}}</td>
                             <td class="text-center">
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
-                                    <button class="btn btn-primary">回滚</button>
+                                    <button class="btn btn-primary">全量回滚</button>
                                 </a>
                                 |
                                 <button class="btn btn-primary" data-toggle="modal" data-target="#viewlogs">查看日志</button>
                             </td>
-                            {% else %}
-                            <td class="text-green text-bold text-center">否</td>
+                            {% elif not publish.if_online and publish.if_section  %}
+                            <td class="text-gray text-bold text-center if-section">是</td>
+                            <td class="text-center">{{ publish.sec_publisher }}</td>
+                            <td class="text-green text-bold text-center if-online">否</td>
+                            <td class="text-center">无</td>
                             <td class="text-center">
+                                <span>
+                                    <button class="btn btn-primary gops_section">已灰度</button>
+                                </span>
+                                |
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
-                                    <button class="btn btn-warning" style="width: 150px;">发布</button>
+                                    <button class="btn btn-warning gops_publish">发布</button>
+                                </a>
+                            </td>
+                            {% elif not publish.if_online and not publish.if_section %}
+                            <td class="text-green text-bold text-center if-section">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-green text-bold text-center if-online">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-center">
+                                <a href="{% url 'gpublish:section_update' publish.id %}">
+                                    <button class="btn btn-warning">灰度</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-warning gops_publish" disabled>发布</button>
                                 </a>
                             </td>
                             {% endif %}
@@ -116,7 +148,6 @@
     $(document).ready(function () {
         $("#publish_table button[data-target]").on('click', function () {
             var version = $(this).closest("tr").find(".publish-version").text();
-            var level = $(this).closest("tr").find(".publish-level").text();
             var strtime = $(this).closest("tr").find(".post-time").text();
 
             var get_url = "/gpublish/show/logs/" + version + "/" + strtime;

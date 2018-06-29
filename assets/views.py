@@ -16,10 +16,18 @@ from django.contrib.auth.decorators import login_required
 
 @login_required
 def index(request):
+    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'lixuesong', 'mabo']
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+
     return render(request, "assets/index.html", locals())
 
 @login_required
 def alist(request):
+    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'lixuesong', 'mabo']
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+
     assets = models.Asset.objects.all()
     return render(request, "assets/alist.html", locals())
 
@@ -123,6 +131,7 @@ def autoadd(request):
                     hostname=data.get("hostname", None),
                     status=0,
                     os_type=data.get("os_type", None),
+                    private_ip1=data.get("private_ip", None)[0],
                     cpu=data.get("cpu", None),
                     memory=str(data.get("memory", None)) + "G",
                     disk=str(data.get("disk", None)) + "G"
