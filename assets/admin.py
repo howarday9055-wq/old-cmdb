@@ -46,7 +46,7 @@ class ServiceAdmin(admin.ModelAdmin):
 
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ('name', 'cn_name', 'git_url', 'web_path', 'domain_name', 'port', 'section_ip', 'test_ip', 'comment')
-    search_fields = ('name', 'domain_name', 'test_ip', 'git_url', 'web_path')
+    search_fields = ('name', 'domain_name', 'cn_name', 'section_ip', 'test_ip', 'git_url', 'web_path', 'comment')
 
 
 admin.site.register(models.Asset, AssetAdmin)
