@@ -51,7 +51,7 @@
                             <td class="text-center">{{ project.domain_name }}:{{ project.port }}</td>
                             <td class="text-center">{{ project.section_ip }}</td>
                             <td class="text-center">{{ project.test_ip }}</td>
-                            <td class="text-center">{{ project.comment }}</td>
+                            <td class="text-center">{{ project.comment|default_if_none:"暂无负责人" }}</td>
                             <td class="text-center">
                                 <a href="{% url 'gpublish:list_publish' project.name %}">
                                     <button class="btn btn-primary publish-history">发布记录</button>

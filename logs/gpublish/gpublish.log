@@ -508,3 +508,180 @@ service-api/module/Stat.php
 2018-06-29 17:50:03 [Thread-27:139650054199040] [gpublish:371] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
 2018-06-29 17:50:03 [Thread-27:139650054199040] [gpublish:389] [INFO] 发布日志录入数据库...成功
 2018-06-29 17:50:03 [Thread-27:139650054199040] [gpublish:398] [INFO] 发布状态更改...成功
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:406] [INFO] ############这是分割线#############
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:419] [INFO] 执行git clone操作
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:425] [INFO] 执行git reset操作
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:430] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:475] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-06-29 18:13:02 [Thread-4:139725804996352] [gpublish:353] [INFO] 开始分发到线上机器...
+
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:388] [INFO] 发布日志录入数据库...成功
+2018-06-29 18:13:03 [Thread-4:139725804996352] [gpublish:397] [INFO] 发布状态更改...成功
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:406] [INFO] ############这是分割线#############
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:419] [INFO] 执行git clone操作
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:425] [INFO] 执行git reset操作
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:430] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:475] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-06-29 18:20:50 [uWSGIWorker4Core0:140023910692928] [gpublish:353] [INFO] 开始分发到线上机器...
+
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:388] [INFO] 发布日志录入数据库...成功
+2018-06-29 18:20:51 [uWSGIWorker4Core0:140023910692928] [gpublish:397] [INFO] 发布状态更改...成功
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:406] [INFO] ############这是分割线#############
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:419] [INFO] 执行git clone操作
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:425] [INFO] 执行git reset操作
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:430] [INFO] HEAD is now at d3b5810 修改嘉定登录充值系统IP
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:475] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-06-29 18:32:13 [uWSGIWorker1Core0:139831956478016] [gpublish:353] [INFO] 开始分发到线上机器...
+
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:369] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:388] [INFO] 发布日志录入数据库...成功
+2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:397] [INFO] 发布状态更改...成功
