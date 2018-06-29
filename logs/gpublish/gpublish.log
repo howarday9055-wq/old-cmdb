@@ -1,0 +1,15 @@
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:415] [INFO] ############这是分割线#############
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:460] [INFO] 执行git pull操作
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:462] [INFO] Updating fbc1eaa..85c5926
+Fast-forward
+ common/config/params.php | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:466] [INFO] 执行git reset操作
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:471] [INFO] HEAD is now at 1dd4bbd Update params.php,modify mt passpod address
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:484] [INFO] /data/giant/webdir/test_project/login_release目录的权限修改为nobody...成功
+2018-06-29 13:58:41 [uWSGIWorker9Core0:139662061295680] [gpublish:91] [INFO] 开始分发到测试机器...
+
+2018-06-29 13:58:42 [uWSGIWorker9Core0:139662061295680] [gpublish:97] [INFO] login_release/common/config/
+login_release/common/config/params.php
+
+2018-06-29 13:58:42 [uWSGIWorker9Core0:139662061295680] [gpublish:98] [INFO] 同步[login_release]代码到[172.28.6.128]机器...成功
