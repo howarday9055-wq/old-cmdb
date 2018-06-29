@@ -24388,3 +24388,239 @@ Traceback (most recent call last):
   File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
     (bit, current))  # missing attribute
 django.template.base.VariableDoesNotExist: Failed lookup for key [do_idc] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'csrf_token\': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f2d1722e6a8>>, \'request\': <WSGIRequest: POST \'/gpublish/do_update/35/\'>, \'user\': <SimpleLazyObject: <User: admin>>, \'perms\': <django.contrib.auth.context_processors.PermWrapper object at 0x7f2d17592160>, \'messages\': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f2d18bb0a90>, \'DEFAULT_MESSAGE_LEVELS\': {\'DEBUG\': 10, \'INFO\': 20, \'SUCCESS\': 25, \'WARNING\': 30, \'ERROR\': 40}}, {}, {\'rel\': <MarkRelease: service-api--d3b581053350105fdec15271c--True>, \'history_log\': \'执行git clone操作\\n执行git reset操作\\nHEAD is now at d3b5810 修改嘉定登录充值系统IP\\nservice-api/\\nservice-api/README\\nservice-api/config.php\\nservice-api/index.html\\nservice-api/index.php\\nservice-api/production_jd.php\\nservice-api/production_yp.php\\nservice-api/css/\\nservice-api/css/bootstrap-theme.min.css\\nservice-api/css/bootstrap.min.css\\nservice-api/js/\\nservice-api/js/bootstrap.min.js\\nservice-api/js/jquery.cookie.js\\nservice-api/js/jquery.min.js\\nservice-api/js/tools.js\\nservice-api/module/\\nservice-api/module/AbstractController.php\\nservice-api/module/Beacon.php\\nservice-api/module/Cdkey.php\\nservice-api/module/Channel.php\\nservice-api/module/Passportapi.php\\nservice-api/module/Payment.php\\nservice-api/module/Stat.php\\n同步[service-api]项目到[172.28.6.129]机器...成功\\n同步[service-api]项目到[172.28.6.128]机器...成功\\n\', \'post_time\': \'2018-06-26 13:57:01\', \'dt\': datetime.datetime(2018, 6, 26, 13, 57, 1), \'rsync_result\': {\'server\': \'172.28.6.128\', \'rc\': 0, \'result\': \'service-api/\\nservice-api/README\\nservice-api/config.php\\nservice-api/index.html\\nservice-api/index.php\\nservice-api/production_jd.php\\nservice-api/production_yp.php\\nservice-api/css/\\nservice-api/css/bootstrap-theme.min.css\\nservice-api/css/bootstrap.min.css\\nservice-api/js/\\nservice-api/js/bootstrap.min.js\\nservice-api/js/jquery.cookie.js\\nservice-api/js/jquery.min.js\\nservice-api/js/tools.js\\nservice-api/module/\\nservice-api/module/AbstractController.php\\nservice-api/module/Beacon.php\\nservice-api/module/Cdkey.php\\nservice-api/module/Channel.php\\nservice-api/module/Passportapi.php\\nservice-api/module/Payment.php\\nservice-api/module/Stat.php\\n\'}, \'res\': <multiprocessing.pool.ApplyResult object at 0x7f2d175724a8>, \'rsync_result_list\': [\'service-api/\\nservice-api/README\\nservice-api/config.php\\nservice-api/index.html\\nservice-api/index.php\\nservice-api/production_jd.php\\nservice-api/production_yp.php\\nservice-api/css/\\nservice-api/css/bootstrap-theme.min.css\\nservice-api/css/bootstrap.min.css\\nservice-api/js/\\nservice-api/js/bootstrap.min.js\\nservice-api/js/jquery.cookie.js\\nservice-api/js/jquery.min.js\\nservice-api/js/tools.js\\nservice-api/module/\\nservice-api/module/AbstractController.php\\nservice-api/module/Beacon.php\\nservice-api/module/Cdkey.php\\nservice-api/module/Channel.php\\nservice-api/module/Passportapi.php\\nservice-api/module/Payment.php\\nservice-api/module/Stat.php\\n\', \'service-api/\\nservice-api/README\\nservice-api/config.php\\nservice-api/index.html\\nservice-api/index.php\\nservice-api/production_jd.php\\nservice-api/production_yp.php\\nservice-api/css/\\nservice-api/css/bootstrap-theme.min.css\\nservice-api/css/bootstrap.min.css\\nservice-api/js/\\nservice-api/js/bootstrap.min.js\\nservice-api/js/jquery.cookie.js\\nservice-api/js/jquery.min.js\\nservice-api/js/tools.js\\nservice-api/module/\\nservice-api/module/AbstractController.php\\nservice-api/module/Beacon.php\\nservice-api/module/Cdkey.php\\nservice-api/module/Channel.php\\nservice-api/module/Passportapi.php\\nservice-api/module/Payment.php\\nservice-api/module/Stat.php\\n\'], \'pool_result\': <multiprocessing.pool.ApplyResult object at 0x7f2d175724a8>, \'server\': \'172.28.6.128\', \'pool_result_list\': [<multiprocessing.pool.ApplyResult object at 0x7f2d17572128>, <multiprocessing.pool.ApplyResult object at 0x7f2d175724a8>], \'p\': <multiprocessing.pool.Pool object at 0x7f2d18af3400>, \'rsync_data\': \'同步[service-api]项目到[172.28.6.129]机器...成功\\n同步[service-api]项目到[172.28.6.128]机器...成功\\n\', \'hint\': \'开始分发到线上机器...\\n\', \'data\': \'HEAD is now at d3b5810 修改嘉定登录充值系统IP\\n开始分发到线上机器...\\nservice-api/\\nservice-api/README\\nservice-api/config.php\\nservice-api/index.html\\nservice-api/index.php\\nservice-api/production_jd.php\\nservice-api/production_yp.php\\nservice-api/css/\\nservice-api/css/bootstrap-theme.min.css\\nservice-api/css/bootstrap.min.css\\nservice-api/js/\\nservice-api/js/bootstrap.min.js\\nservice-api/js/jquery.cookie.js\\nservice-api/js/jquery.min.js\\nservice-api/js/tools.js\\nservice-api/module/\\nservice-api/module/AbstractController.php\\nservice-api/module/Beacon.php\\nservice-api/module/Cdkey.php\\nservice-api/module/Channel.php\\nservice-api/module/Passportapi.php\\nservice-api/module/Payment.php\\nservice-api/module/Stat.php\\n同步[service-api]项目到[172.28.6.129]机器...成功\\n同步[service-api]项目到[172.28.6.128]机器...成功\\n\', \'git_data\': {\'git_all_logs\': \'执行git clone操作\\n执行git reset操作\\nHEAD is now at d3b5810 修改嘉定登录充值系统IP\\n\', \'git_head\': \'HEAD is now at d3b5810 修改嘉定登录充值系统IP\\n\', \'status\': True}, \'remote_web_dir\': \'/var/www/html/\', \'exclude_project_file\': \'/data/giant/webdir/online_project/exclude/service-api\', \'web_dir\': \'/data/giant/webdir/online_project/service-api\', \'exclude_dir\': \'/data/giant/webdir/online_project/exclude\', \'web_base_dir\': \'/data/giant/webdir/online_project\', \'ip\': (\'172.28.6.128\',), \'ip_set\': <QuerySet [(\'172.28.6.129\',), (\'172.28.6.128\',)]>, \'pro\': <Project: service-api>, \'servers_online\': [\'172.28.6.129\', \'172.28.6.128\'], \'web_path\': \'/var/www/html/\', \'git_url\': \'http://publish:publish@222.73.33.131:8002/monitor/service-api.git\', \'m_time\': \'2018年06月26日 13:57:01\', \'do_version\': \'d3b581053350105fdec15271c\', \'do_project\': \'service-api\', \'referer\': \'http://222.73.155.135:89/gpublish/do_update/35/\', \'allow_user_list\': [\'admin\', \'dengchao\', \'wangjialong\', \'shiwenjun\', \'zhangxinwang\', \'liukui\', \'mabo\'], \'update_id\': \'35\', \'request\': <WSGIRequest: POST \'/gpublish/do_update/35/\'>}, {\'block\': <Block Node: content. Contents: [<TextNode: \'\\n<section class="content-\'>, <django.template.defaulttags.URLNode object at 0x7f2d1758d4e0>, <TextNode: \'" class="custom-return"><\'>, <django.template.defaulttags.URLNode object at 0x7f2d1758d1d0>, <TextNode: \'"><i class="fa fa-dashboa\'>, <Variable Node: do_project>, <TextNode: \'</td>\\n                </t\'>, <Variable Node: do_idc>, <TextNode: \'</td>\\n                </t\'>, <Variable Node: do_version>, <TextNode: \'</td>\\n                </t\'>, <Variable Node: data>, <TextNode: \'\\n            </pre>\\n     \'>]>}]'
+2018-06-29 18:44:15 [Dummy-1:139977621591808] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:44:15 [Dummy-1:139977621591808] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:44:16 [Dummy-1:139977621591808] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-06-29 18:44:16 [Dummy-1:139977621591808] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-06-29 18:44:24 [Thread-2:139977575159552] [django.template:925] [DEBUG] Exception while resolving variable 'message' in template 'user_manage/login.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [message] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f4f11c8bea0>>, 'request': <WSGIRequest: GET '/'>, 'user': <SimpleLazyObject: <function AuthenticationMiddleware.process_request.<locals>.<lambda> at 0x7f4f13c34400>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f4f12611f98>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f4f12707390>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}]"
+2018-06-29 18:44:24 [Thread-2:139977575159552] [django.server:124] [INFO] "GET / HTTP/1.1" 200 4885
+2018-06-29 18:44:24 [Thread-5:139977575159552] [django.template:925] [DEBUG] Exception while resolving variable 'name' in template 'unknown'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/exception.py", line 41, in inner
+    response = get_response(request)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/base.py", line 172, in _get_response
+    resolver_match = resolver.resolve(request.path_info)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/urls/resolvers.py", line 392, in resolve
+    raise Resolver404({'tried': tried, 'path': new_path})
+django.urls.exceptions.Resolver404: {'tried': [[<RegexURLResolver <RegexURLPattern list> (admin:admin) ^Gadmin/>], [<RegexURLResolver <module 'assets.urls' from '/home/frank/project/giant_autoops/giant_autoops/assets/urls.py'> (assets:assets) ^assets/>], [<RegexURLResolver <module 'gpublish.urls' from '/home/frank/project/giant_autoops/giant_autoops/gpublish/urls.py'> (gpublish:gpublish) ^gpublish/>], [<RegexURLPattern None ^login/>], [<RegexURLPattern None ^logout/>], [<RegexURLPattern None ^$>], [<RegexURLPattern None ^accounts/login/$>]], 'path': "{% static 'plugins/iCheck/square/red.css'"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'RegexURLResolver' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'RegexURLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [name] in '<RegexURLResolver <RegexURLPattern list> (admin:admin) ^Gadmin/>'
+2018-06-29 18:44:24 [Thread-5:139977575159552] [django.template:925] [DEBUG] Exception while resolving variable 'name' in template 'unknown'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/exception.py", line 41, in inner
+    response = get_response(request)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/base.py", line 172, in _get_response
+    resolver_match = resolver.resolve(request.path_info)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/urls/resolvers.py", line 392, in resolve
+    raise Resolver404({'tried': tried, 'path': new_path})
+django.urls.exceptions.Resolver404: {'tried': [[<RegexURLResolver <RegexURLPattern list> (admin:admin) ^Gadmin/>], [<RegexURLResolver <module 'assets.urls' from '/home/frank/project/giant_autoops/giant_autoops/assets/urls.py'> (assets:assets) ^assets/>], [<RegexURLResolver <module 'gpublish.urls' from '/home/frank/project/giant_autoops/giant_autoops/gpublish/urls.py'> (gpublish:gpublish) ^gpublish/>], [<RegexURLPattern None ^login/>], [<RegexURLPattern None ^logout/>], [<RegexURLPattern None ^$>], [<RegexURLPattern None ^accounts/login/$>]], 'path': "{% static 'plugins/iCheck/square/red.css'"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'RegexURLResolver' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'RegexURLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [name] in "<RegexURLResolver <module 'assets.urls' from '/home/frank/project/giant_autoops/giant_autoops/assets/urls.py'> (assets:assets) ^assets/>"
+2018-06-29 18:44:24 [Thread-5:139977575159552] [django.template:925] [DEBUG] Exception while resolving variable 'name' in template 'unknown'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/exception.py", line 41, in inner
+    response = get_response(request)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/base.py", line 172, in _get_response
+    resolver_match = resolver.resolve(request.path_info)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/urls/resolvers.py", line 392, in resolve
+    raise Resolver404({'tried': tried, 'path': new_path})
+django.urls.exceptions.Resolver404: {'tried': [[<RegexURLResolver <RegexURLPattern list> (admin:admin) ^Gadmin/>], [<RegexURLResolver <module 'assets.urls' from '/home/frank/project/giant_autoops/giant_autoops/assets/urls.py'> (assets:assets) ^assets/>], [<RegexURLResolver <module 'gpublish.urls' from '/home/frank/project/giant_autoops/giant_autoops/gpublish/urls.py'> (gpublish:gpublish) ^gpublish/>], [<RegexURLPattern None ^login/>], [<RegexURLPattern None ^logout/>], [<RegexURLPattern None ^$>], [<RegexURLPattern None ^accounts/login/$>]], 'path': "{% static 'plugins/iCheck/square/red.css'"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'RegexURLResolver' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'RegexURLResolver' object has no attribute 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'name'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [name] in "<RegexURLResolver <module 'gpublish.urls' from '/home/frank/project/giant_autoops/giant_autoops/gpublish/urls.py'> (gpublish:gpublish) ^gpublish/>"
+2018-06-29 18:44:24 [Thread-5:139977575159552] [django.request:152] [WARNING] Not Found: /{% static 'plugins/iCheck/square/red.css'
+2018-06-29 18:44:24 [Thread-5:139977575159552] [django.server:124] [WARNING] "GET /%7B%%20static%20'plugins/iCheck/square/red.css' HTTP/1.1" 404 2748
+2018-06-29 18:44:24 [Thread-4:139977558374144] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 304 0
+2018-06-29 18:44:24 [Thread-3:139977566766848] [django.server:124] [INFO] "GET /static/plugins/iCheck/icheck.min.js HTTP/1.1" 304 0
+2018-06-29 18:44:27 [Thread-6:139977566766848] [django.server:124] [INFO] "GET /static/common/js/login.js HTTP/1.1" 304 0
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'admin'; args=('admin',)
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:44:29.905563'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:44:29.905563')
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) UPDATE `auth_user` SET `last_login` = '2018-06-29 18:44:29.907741' WHERE `auth_user`.`id` = 1; args=('2018-06-29 18:44:29.907741', 1)
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.db.backends:91] [DEBUG] (0.000) UPDATE `django_session` SET `session_data` = 'YjI1NTE4MTQ2NTAzMzYzMGNjYjM1MWQyMTA4OTE5M2M4MTY3N2Q3MDp7Il9hdXRoX3VzZXJfaWQiOiIxIiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiJmNmU3OTcwMWJiOThiYjgwZjQ4ZjQxZmYxYzNmMjc1MWFjOTZjMWZiIn0=', `expire_date` = '2018-07-13 18:44:29.934566' WHERE `django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn'; args=('YjI1NTE4MTQ2NTAzMzYzMGNjYjM1MWQyMTA4OTE5M2M4MTY3N2Q3MDp7Il9hdXRoX3VzZXJfaWQiOiIxIiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiJmNmU3OTcwMWJiOThiYjgwZjQ4ZjQxZmYxYzNmMjc1MWFjOTZjMWZiIn0=', '2018-07-13 18:44:29.934566', 'v45u099k3ffe98gn3legret8aeta8egn')
+2018-06-29 18:44:29 [Thread-7:139977566766848] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 302 0
+2018-06-29 18:44:29 [Thread-8:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:44:29 [Thread-8:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:44:29 [Thread-8:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:44:29.977642'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:44:29.977642')
+2018-06-29 18:44:29 [Thread-8:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:44:30 [Thread-8:139977566766848] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 15630
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:44:32.746866'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:44:32.746866')
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name` FROM `assets_project`; args=()
+2018-06-29 18:44:32 [Thread-9:139977566766848] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 19378
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:44:50.320851'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:44:50.320851')
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`git_url` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`web_path` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:44:50 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`test_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:44:51 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG'; args=('PAY_BG',)
+2018-06-29 18:44:51 [Thread-10:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_idc`.`name` FROM `assets_asset` INNER JOIN `assets_asset_project_name` ON (`assets_asset`.`id` = `assets_asset_project_name`.`asset_id`) LEFT OUTER JOIN `assets_idc` ON (`assets_asset`.`idc_id` = `assets_idc`.`id`) WHERE (`assets_asset_project_name`.`project_id` = 13 AND `assets_asset`.`private_ip1` = '172.28.6.128') LIMIT 1; args=(13, '172.28.6.128')
+2018-06-29 18:44:51 [Thread-10:139977566766848] [django.server:124] [INFO] "POST /gpublish/test_update/ HTTP/1.1" 200 13093
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:45:17.155918'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:45:17.155918')
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name` FROM `assets_project`; args=()
+2018-06-29 18:45:17 [Thread-11:139977566766848] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 19378
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:46:29.873696'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:46:29.873696')
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name` FROM `assets_project`; args=()
+2018-06-29 18:46:29 [Thread-12:139977566766848] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 19378
+2018-06-29 18:46:30 [Thread-13:139977566766848] [django.server:124] [INFO] "GET /static/image/favicon.ico HTTP/1.1" 200 9662
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:46:47.799220'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:46:47.799220')
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`git_url` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`web_path` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:46:47 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`test_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:46:48 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG'; args=('PAY_BG',)
+2018-06-29 18:46:48 [Thread-14:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_idc`.`name` FROM `assets_asset` INNER JOIN `assets_asset_project_name` ON (`assets_asset`.`id` = `assets_asset_project_name`.`asset_id`) LEFT OUTER JOIN `assets_idc` ON (`assets_asset`.`idc_id` = `assets_idc`.`id`) WHERE (`assets_asset_project_name`.`project_id` = 13 AND `assets_asset`.`private_ip1` = '172.28.6.128') LIMIT 1; args=(13, '172.28.6.128')
+2018-06-29 18:46:49 [Thread-14:139977566766848] [django.server:124] [INFO] "POST /gpublish/test_update/ HTTP/1.1" 200 16609
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:47:41.615479'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:47:41.615479')
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name` FROM `assets_project`; args=()
+2018-06-29 18:47:41 [Thread-15:139977566766848] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 19378
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:47:56.689589'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:47:56.689589')
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`git_url` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`web_path` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:47:56 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`test_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG' LIMIT 1; args=('PAY_BG',)
+2018-06-29 18:47:57 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_BG'; args=('PAY_BG',)
+2018-06-29 18:47:57 [Thread-16:139977566766848] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_idc`.`name` FROM `assets_asset` INNER JOIN `assets_asset_project_name` ON (`assets_asset`.`id` = `assets_asset_project_name`.`asset_id`) LEFT OUTER JOIN `assets_idc` ON (`assets_asset`.`idc_id` = `assets_idc`.`id`) WHERE (`assets_asset_project_name`.`project_id` = 13 AND `assets_asset`.`private_ip1` = '172.28.6.128') LIMIT 1; args=(13, '172.28.6.128')
+2018-06-29 18:47:57 [Thread-16:139977566766848] [django.server:124] [INFO] "POST /gpublish/test_update/ HTTP/1.1" 200 13097
+2018-06-29 18:48:22 [Dummy-1:140570491361024] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:48:22 [Dummy-1:140570491361024] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:48:23 [Dummy-1:140570491361024] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-06-29 18:48:23 [Dummy-1:140570491361024] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:52:06.695059'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:52:06.695059')
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name` FROM `assets_project`; args=()
+2018-06-29 18:52:06 [Thread-2:140570377590528] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 19378
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'v45u099k3ffe98gn3legret8aeta8egn' AND `django_session`.`expire_date` > '2018-06-29 18:52:29.147489'); args=('v45u099k3ffe98gn3legret8aeta8egn', '2018-06-29 18:52:29.147489')
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`git_url` FROM `assets_project` WHERE `assets_project`.`name` = 'varcard_interface' LIMIT 1; args=('varcard_interface',)
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`web_path` FROM `assets_project` WHERE `assets_project`.`name` = 'varcard_interface' LIMIT 1; args=('varcard_interface',)
+2018-06-29 18:52:29 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`test_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'varcard_interface' LIMIT 1; args=('varcard_interface',)
+2018-06-29 18:52:30 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`name` = 'varcard_interface'; args=('varcard_interface',)
+2018-06-29 18:52:30 [Thread-3:140570377590528] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_idc`.`name` FROM `assets_asset` INNER JOIN `assets_asset_project_name` ON (`assets_asset`.`id` = `assets_asset_project_name`.`asset_id`) LEFT OUTER JOIN `assets_idc` ON (`assets_asset`.`idc_id` = `assets_idc`.`id`) WHERE (`assets_asset_project_name`.`project_id` = 14 AND `assets_asset`.`private_ip1` = '172.28.6.128') LIMIT 1; args=(14, '172.28.6.128')
+2018-06-29 18:52:30 [Thread-3:140570377590528] [django.server:124] [INFO] "POST /gpublish/test_update/ HTTP/1.1" 200 17863

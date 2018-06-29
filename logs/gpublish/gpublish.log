@@ -685,3 +685,290 @@ service-api/module/Stat.php
 2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:370] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
 2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:388] [INFO] 发布日志录入数据库...成功
 2018-06-29 18:32:14 [uWSGIWorker1Core0:139831956478016] [gpublish:397] [INFO] 发布状态更改...成功
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:407] [INFO] ############这是分割线#############
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:452] [INFO] 执行git pull操作
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:454] [INFO] Updating 3f31c47..fc56f80
+Fast-forward
+ inc/ol.inc.php               | 32 +++++++++++++++++++++++++++-----
+ web/admin/cron_web.php       |  4 ++--
+ web/admin/order_check/run.sh |  8 +-------
+ 3 files changed, 30 insertions(+), 14 deletions(-)
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:458] [INFO] 执行git reset操作
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:463] [INFO] HEAD is now at 3f31c47 去掉错误日志
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:476] [INFO] /data/giant/webdir/test_project/PAY_BG目录的权限修改为nobody...成功
+2018-06-29 18:44:50 [Thread-10:139977566766848] [gpublish:92] [INFO] 开始分发到测试机器...
+
+2018-06-29 18:44:51 [Thread-10:139977566766848] [gpublish:98] [INFO] PAY_BG/inc/
+PAY_BG/inc/ol.inc.php
+PAY_BG/web/admin/
+PAY_BG/web/admin/cron_web.php
+PAY_BG/web/admin/order_check/
+PAY_BG/web/admin/order_check/run.sh
+
+2018-06-29 18:44:51 [Thread-10:139977566766848] [gpublish:99] [INFO] 同步[PAY_BG]代码到[172.28.6.128]机器...成功
+2018-06-29 18:46:47 [Thread-14:139977566766848] [gpublish:71] [INFO] 创建PAY_BG项目/data/giant/webdir/test_project/exclude目录
+2018-06-29 18:46:47 [Thread-14:139977566766848] [gpublish:80] [INFO] 创建PAY_BG项目exclude文件/data/giant/webdir/test_project/exclude/PAY_BG
+2018-06-29 18:46:47 [Thread-14:139977566766848] [gpublish:407] [INFO] ############这是分割线#############
+2018-06-29 18:46:47 [Thread-14:139977566766848] [gpublish:420] [INFO] 执行git clone操作
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:426] [INFO] 执行git reset操作
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:431] [INFO] HEAD is now at 3f31c47 去掉错误日志
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:476] [INFO] /data/giant/webdir/test_project/PAY_BG目录的权限修改为nobody...成功
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:92] [INFO] 开始分发到测试机器...
+
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:98] [INFO] PAY_BG/
+PAY_BG/core/
+PAY_BG/core/Smarty_Setup.php
+PAY_BG/core/account.php
+PAY_BG/core/common.php
+PAY_BG/core/dataaccess.php
+PAY_BG/core/pcard.php
+PAY_BG/core/redis.class.php
+PAY_BG/core/tokenserver.php
+PAY_BG/core/zbillclient.php
+PAY_BG/core/zcard.php
+PAY_BG/core/zuserserver.php
+PAY_BG/core/alipay/
+PAY_BG/core/alipay/alipay_notify.php
+PAY_BG/core/alipay/alipay_service.php
+PAY_BG/core/alipayqrcode/
+PAY_BG/core/alipayqrcode/alipay.config.php
+PAY_BG/core/alipayqrcode/alipayapi.php
+PAY_BG/core/alipayqrcode/cacert.pem
+PAY_BG/core/alipayqrcode/index.php
+PAY_BG/core/alipayqrcode/log.txt
+PAY_BG/core/alipayqrcode/notify_url.php
+PAY_BG/core/alipayqrcode/readme.txt
+PAY_BG/core/alipayqrcode/lib/
+PAY_BG/core/alipayqrcode/lib/alipay_core.function.php
+PAY_BG/core/alipayqrcode/lib/alipay_md5.function.php
+PAY_BG/core/alipayqrcode/lib/alipay_notify.class.php
+PAY_BG/core/alipayqrcode/lib/alipay_submit.class.php
+PAY_BG/core/chinapay/
+PAY_BG/core/chinapay/chinapay_service.php
+PAY_BG/core/giant/
+PAY_BG/core/giant/auth_core.function.php
+PAY_BG/core/giant/auth_service.class.php
+PAY_BG/core/jdbank/
+PAY_BG/core/jdbank/my_rsa_private_key暂不用.pem
+PAY_BG/core/jdbank/seller_rsa_private_key.pem
+PAY_BG/core/jdbank/seller_rsa_public_key.pem
+PAY_BG/core/jdbank/wy_rsa_public_key.pem
+PAY_BG/core/jdbank/wy_rsa_public_key_seleted.pem
+PAY_BG/core/jdbank/parge/
+PAY_BG/core/jdbank/parge/ByteUtils.php
+PAY_BG/core/jdbank/parge/ConfigUtil.php
+PAY_BG/core/jdbank/parge/DesUtils.php
+PAY_BG/core/jdbank/parge/HttpUtils.php
+PAY_BG/core/jdbank/parge/RSAUtils.php
+PAY_BG/core/jdbank/parge/SignUtil.php
+PAY_BG/core/jdbank/parge/TDESUtil.php
+PAY_BG/core/model/
+PAY_BG/core/model/cardhouse.php
+PAY_BG/core/model/pay.php
+PAY_BG/core/model/userpurchase.php
+PAY_BG/core/model/ydc.class.php
+PAY_BG/core/smspay/
+PAY_BG/core/smspay/httpclient.php
+PAY_BG/core/smspay/cntel/
+PAY_BG/core/smspay/cntel/AES.php
+PAY_BG/core/smspay/cntel/EftHP.php
+PAY_BG/core/smspay/cntel/WebHP.php
+PAY_BG/core/smspay/cntel/cntel.php
+PAY_BG/core/wxpay/
+PAY_BG/core/wxpay/RequestHandler.php
+PAY_BG/core/wxpay/ResponseHandler.php
+PAY_BG/core/wxpay/TenpayHttpClient.php
+PAY_BG/inc/
+PAY_BG/inc/config.php
+PAY_BG/inc/db.dev.inc.php
+PAY_BG/inc/db.inc.php
+PAY_BG/inc/dbslave.inc.php
+PAY_BG/inc/dev.inc.php
+PAY_BG/inc/game.inc.php
+PAY_BG/inc/ol.inc.php
+PAY_BG/inc/pay.inc.php
+PAY_BG/modules/
+PAY_BG/modules/function_des.php
+PAY_BG/modules/function_g.php
+PAY_BG/web/
+PAY_BG/web/pay19.php
+PAY_BG/web/selectorder.php
+PAY_BG/web/szpay.php
+PAY_BG/web/wxqrc.php
+PAY_BG/web/admin/
+PAY_BG/web/admin/create_othercard.php
+PAY_BG/web/admin/cron_fillpoint.php
+PAY_BG/web/admin/cron_gamefill.php
+PAY_BG/web/admin/cron_web.php
+PAY_BG/web/admin/index.html
+PAY_BG/web/admin/orderquery_out.php
+PAY_BG/web/admin/reset_card.php
+PAY_BG/web/admin/cron/
+PAY_BG/web/admin/cron/test.txt
+PAY_BG/web/admin/order_check/
+PAY_BG/web/admin/order_check/19pay_check.php
+PAY_BG/web/admin/order_check/19paynew_check.php
+PAY_BG/web/admin/order_check/alipay_check.php
+PAY_BG/web/admin/order_check/alipay_check_byhour.php
+PAY_BG/web/admin/order_check/chinapay_check.php
+PAY_BG/web/admin/order_check/funs.php
+PAY_BG/web/admin/order_check/jdbank_check.php
+PAY_BG/web/admin/order_check/run.sh
+PAY_BG/web/admin/order_check/szpay_check.php
+PAY_BG/web/admin/order_check/wxpay_check.php
+PAY_BG/web/admin/order_check/wxpay_check_byhour.php
+PAY_BG/web/admin/wxpay/
+PAY_BG/web/admin/wxpay/RequestHandler.php
+PAY_BG/web/admin/wxpay/ResponseHandler.php
+PAY_BG/web/admin/wxpay/TenpayHttpClient.php
+PAY_BG/web/alipay/
+PAY_BG/web/alipay/create_othercard.php
+PAY_BG/web/alipay/fillin.php
+PAY_BG/web/alipayqrc/
+PAY_BG/web/alipayqrc/checkorder.php
+PAY_BG/web/alipayqrc/fillin.php
+
+2018-06-29 18:46:48 [Thread-14:139977566766848] [gpublish:99] [INFO] 同步[PAY_BG]代码到[172.28.6.128]机器...成功
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:407] [INFO] ############这是分割线#############
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:452] [INFO] 执行git pull操作
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:454] [INFO] Updating 3f31c47..fc56f80
+Fast-forward
+ inc/ol.inc.php               | 32 +++++++++++++++++++++++++++-----
+ web/admin/cron_web.php       |  4 ++--
+ web/admin/order_check/run.sh |  8 +-------
+ 3 files changed, 30 insertions(+), 14 deletions(-)
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:458] [INFO] 执行git reset操作
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:463] [INFO] HEAD is now at 2c764d1 更改userserver配置
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:476] [INFO] /data/giant/webdir/test_project/PAY_BG目录的权限修改为nobody...成功
+2018-06-29 18:47:56 [Thread-16:139977566766848] [gpublish:92] [INFO] 开始分发到测试机器...
+
+2018-06-29 18:47:57 [Thread-16:139977566766848] [gpublish:98] [INFO] PAY_BG/inc/
+PAY_BG/inc/ol.inc.php
+PAY_BG/web/admin/
+PAY_BG/web/admin/cron_web.php
+PAY_BG/web/admin/order_check/
+PAY_BG/web/admin/order_check/run.sh
+
+2018-06-29 18:47:57 [Thread-16:139977566766848] [gpublish:99] [INFO] 同步[PAY_BG]代码到[172.28.6.128]机器...成功
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:79] [INFO] 创建varcard_interface项目exclude文件/data/giant/webdir/test_project/exclude/varcard_interface
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:406] [INFO] ############这是分割线#############
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:419] [INFO] 执行git clone操作
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:425] [INFO] 执行git reset操作
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:430] [INFO] HEAD is now at 3f31c47 去掉错误日志
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:475] [INFO] /data/giant/webdir/test_project/varcard_interface目录的权限修改为nobody...成功
+2018-06-29 18:52:29 [Thread-3:140570377590528] [gpublish:91] [INFO] 开始分发到测试机器...
+
+2018-06-29 18:52:30 [Thread-3:140570377590528] [gpublish:97] [INFO] varcard_interface/
+varcard_interface/core/
+varcard_interface/core/Smarty_Setup.php
+varcard_interface/core/account.php
+varcard_interface/core/common.php
+varcard_interface/core/dataaccess.php
+varcard_interface/core/pcard.php
+varcard_interface/core/redis.class.php
+varcard_interface/core/tokenserver.php
+varcard_interface/core/zbillclient.php
+varcard_interface/core/zcard.php
+varcard_interface/core/zuserserver.php
+varcard_interface/core/alipay/
+varcard_interface/core/alipay/alipay_notify.php
+varcard_interface/core/alipay/alipay_service.php
+varcard_interface/core/alipayqrcode/
+varcard_interface/core/alipayqrcode/alipay.config.php
+varcard_interface/core/alipayqrcode/alipayapi.php
+varcard_interface/core/alipayqrcode/cacert.pem
+varcard_interface/core/alipayqrcode/index.php
+varcard_interface/core/alipayqrcode/log.txt
+varcard_interface/core/alipayqrcode/notify_url.php
+varcard_interface/core/alipayqrcode/readme.txt
+varcard_interface/core/alipayqrcode/lib/
+varcard_interface/core/alipayqrcode/lib/alipay_core.function.php
+varcard_interface/core/alipayqrcode/lib/alipay_md5.function.php
+varcard_interface/core/alipayqrcode/lib/alipay_notify.class.php
+varcard_interface/core/alipayqrcode/lib/alipay_submit.class.php
+varcard_interface/core/chinapay/
+varcard_interface/core/chinapay/chinapay_service.php
+varcard_interface/core/giant/
+varcard_interface/core/giant/auth_core.function.php
+varcard_interface/core/giant/auth_service.class.php
+varcard_interface/core/jdbank/
+varcard_interface/core/jdbank/my_rsa_private_key暂不用.pem
+varcard_interface/core/jdbank/seller_rsa_private_key.pem
+varcard_interface/core/jdbank/seller_rsa_public_key.pem
+varcard_interface/core/jdbank/wy_rsa_public_key.pem
+varcard_interface/core/jdbank/wy_rsa_public_key_seleted.pem
+varcard_interface/core/jdbank/parge/
+varcard_interface/core/jdbank/parge/ByteUtils.php
+varcard_interface/core/jdbank/parge/ConfigUtil.php
+varcard_interface/core/jdbank/parge/DesUtils.php
+varcard_interface/core/jdbank/parge/HttpUtils.php
+varcard_interface/core/jdbank/parge/RSAUtils.php
+varcard_interface/core/jdbank/parge/SignUtil.php
+varcard_interface/core/jdbank/parge/TDESUtil.php
+varcard_interface/core/model/
+varcard_interface/core/model/cardhouse.php
+varcard_interface/core/model/pay.php
+varcard_interface/core/model/userpurchase.php
+varcard_interface/core/model/ydc.class.php
+varcard_interface/core/smspay/
+varcard_interface/core/smspay/httpclient.php
+varcard_interface/core/smspay/cntel/
+varcard_interface/core/smspay/cntel/AES.php
+varcard_interface/core/smspay/cntel/EftHP.php
+varcard_interface/core/smspay/cntel/WebHP.php
+varcard_interface/core/smspay/cntel/cntel.php
+varcard_interface/core/wxpay/
+varcard_interface/core/wxpay/RequestHandler.php
+varcard_interface/core/wxpay/ResponseHandler.php
+varcard_interface/core/wxpay/TenpayHttpClient.php
+varcard_interface/inc/
+varcard_interface/inc/config.php
+varcard_interface/inc/db.dev.inc.php
+varcard_interface/inc/db.inc.php
+varcard_interface/inc/dbslave.inc.php
+varcard_interface/inc/dev.inc.php
+varcard_interface/inc/game.inc.php
+varcard_interface/inc/ol.inc.php
+varcard_interface/inc/pay.inc.php
+varcard_interface/modules/
+varcard_interface/modules/function_des.php
+varcard_interface/modules/function_g.php
+varcard_interface/web/
+varcard_interface/web/pay19.php
+varcard_interface/web/selectorder.php
+varcard_interface/web/szpay.php
+varcard_interface/web/wxqrc.php
+varcard_interface/web/admin/
+varcard_interface/web/admin/create_othercard.php
+varcard_interface/web/admin/cron_fillpoint.php
+varcard_interface/web/admin/cron_gamefill.php
+varcard_interface/web/admin/cron_web.php
+varcard_interface/web/admin/index.html
+varcard_interface/web/admin/orderquery_out.php
+varcard_interface/web/admin/reset_card.php
+varcard_interface/web/admin/cron/
+varcard_interface/web/admin/cron/test.txt
+varcard_interface/web/admin/order_check/
+varcard_interface/web/admin/order_check/19pay_check.php
+varcard_interface/web/admin/order_check/19paynew_check.php
+varcard_interface/web/admin/order_check/alipay_check.php
+varcard_interface/web/admin/order_check/alipay_check_byhour.php
+varcard_interface/web/admin/order_check/chinapay_check.php
+varcard_interface/web/admin/order_check/funs.php
+varcard_interface/web/admin/order_check/jdbank_check.php
+varcard_interface/web/admin/order_check/run.sh
+varcard_interface/web/admin/order_check/szpay_check.php
+varcard_interface/web/admin/order_check/wxpay_check.php
+varcard_interface/web/admin/order_check/wxpay_check_byhour.php
+varcard_interface/web/admin/wxpay/
+varcard_interface/web/admin/wxpay/RequestHandler.php
+varcard_interface/web/admin/wxpay/ResponseHandler.php
+varcard_interface/web/admin/wxpay/TenpayHttpClient.php
+varcard_interface/web/alipay/
+varcard_interface/web/alipay/create_othercard.php
+varcard_interface/web/alipay/fillin.php
+varcard_interface/web/alipayqrc/
+varcard_interface/web/alipayqrc/checkorder.php
+varcard_interface/web/alipayqrc/fillin.php
+
+2018-06-29 18:52:30 [Thread-3:140570377590528] [gpublish:98] [INFO] 同步[varcard_interface]代码到[172.28.6.128]机器...成功

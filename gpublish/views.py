@@ -116,7 +116,7 @@ def test_update(request):
         if not os.path.isdir(test_update_dir):
             os.makedirs(test_update_dir, mode=0o755)
         path_test_update_file = os.path.join(test_update_dir, test_update_file)
-        with open(path_test_update_file, 'ab') as f:
+        with open(path_test_update_file, 'wb') as f:
             f.write(git_data["git_all_logs"].encode("utf-8"))
             f.write(rsync_result.encode("utf-8"))
             f.write(test_idc.encode("utf-8"))
@@ -284,7 +284,7 @@ def section_update(request, update_id):
         if not os.path.isdir(sec_update_dir):
             os.makedirs(sec_update_dir, mode=0o755)
         path_sec_update_file = os.path.join(sec_update_dir, sec_update_file)
-        with open(path_sec_update_file, 'ab') as f:                        # encode("str")
+        with open(path_sec_update_file, 'wb') as f:                        # encode("str")
             f.write(git_data["git_all_logs"].encode("utf-8"))              # 将字符串转换成bytes类型
             f.write(rsync_result.encode("utf-8"))                          # decode("bytes")
             f.write(sec_idc.encode("utf-8"))                               # 将bytes类型转换成字符串类型

@@ -34,7 +34,7 @@
                             <select class="form-control" name="test_project" id="TestProject">
                                 <option value="">=请选择发布项目=</option>
                                 {% for test_project in project_list %}
-                                <option value="{{ test_project }}">{{ test_project }}</option>
+                                <option value="{{ test_project }}">{{ test_project|lower }}</option>
                                 {% endfor %}
                             </select>
                         </div> <!-- col-sm-4 -->
