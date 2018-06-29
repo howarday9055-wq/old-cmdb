@@ -314,19 +314,12 @@ def do_update(request, update_id):
         git_url = Project.objects.values_list("git_url").filter(name=do_project)[0][0]
         web_path = Project.objects.values_list("web_path").filter(name=do_project)[0][0]
 
-        # 获取线上机器列表(按机房)
+        # 获取线上机器列表
+        servers_online = []
         pro = Project.objects.get(name=do_project)
-        idc_list = []
-        raws_idc = pro.asset_set.values_list("idc__name").distinct()
-        for idc in raws_idc:
-            idc_list.append(idc[0])
-
-        idc_servers = dict()
-        for idc in idc_list:
-            assets = pro.asset_set.filter(idc__name=idc)
-            idc_servers[idc] = []
-            for asset in assets:
-                idc_servers[idc].append(asset.private_ip1)
+        ip_set = pro.asset_set.values_list("private_ip1")
+        for ip in ip_set:
+            servers_online.append(ip[0])
 
         # 目录设置
         web_base_dir = "/data/giant/webdir/online_project"
@@ -356,33 +349,31 @@ def do_update(request, update_id):
             return render(request, "gpublish/result.html", locals())
 
         # 线上发布
-        rsync_data = "开始分发到线上机器...\n"
+        hint = "开始分发到线上机器...\n"
         logger.info("开始分发到线上机器...\n")
-        # p = Pool(50)
-        # raw_rsync_result_list = []
-        for idc in idc_servers:
-            p = Pool(50)
-            raw_rsync_result_list = []
-            for server in idc_servers[idc]:
-                rsync_result = p.apply_async(rsync_distribute, args=(web_dir, do_project, server, remote_web_dir, exclude_project_file, ))
-                raw_rsync_result_list.append(rsync_result)
-            p.close()
-            p.join()
-            rsync_result_list = []
-            for res in raw_rsync_result_list:
-                rsync_result = res.get()
-
-                if rsync_result['rc'] == 0:
-                    rsync_result_list.append(rsync_result['result'])
-                    # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
-                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...成功\n" % (do_project, idc, rsync_result['server'])
-                    logger.info(rsync_result['result'])
-                    logger.info("同步[%s]项目到[%s]-[%s]机器...成功" % (do_project, idc, rsync_result['server']))
-                else:
-                    rsync_data += "同步[%s]项目到[%s]-[%s]机器...失败\n" % (do_project, idc, rsync_result['server'])
-                    rsync_data = rsync_data + rsync_result['result'] + "\n"
-                    logger.error("同步[%s]项目到[%s]-[%s]机器...失败" % (do_project, idc, rsync_result['server']))
-                    logger.error(rsync_result['result'])
+        rsync_data = ""
+        p = Pool(50)
+        pool_result_list = []
+        for server in servers_online:
+            pool_result = p.apply_async(rsync_distribute, args=(web_dir, do_project, server, remote_web_dir, exclude_project_file, ))
+            pool_result_list.append(pool_result)
+        p.close()
+        p.join()
+        rsync_result_list = []
+        for res in pool_result_list:
+            rsync_result = res.get()
+            if rsync_result['rc'] == 0:
+                rsync_result_list.append(rsync_result['result'])
+                # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
+                rsync_data += "同步[%s]项目到[%s]机器...成功\n" % (do_project, rsync_result['server'])
+                logger.info(rsync_result['result'])
+                logger.info("同步[%s]项目到[%s]机器...成功" % (do_project, rsync_result['server']))
+            else:
+                rsync_result_list.append("")
+                rsync_data += "同步[%s]项目到[%s]机器...失败\n" % (do_project, rsync_result['server'])
+                rsync_data = rsync_data + rsync_result['result'] + "\n"
+                logger.error("同步[%s]项目到[%s]机器...失败" % (do_project, rsync_result['server']))
+                logger.error(rsync_result['result'])
 
         # m_time时间格式转换
         dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
@@ -407,7 +398,7 @@ def do_update(request, update_id):
             except Exception as e:
                 logger.error("发布状态更改...失败，原因：%s" % e)
 
-        data = git_data['git_head'] + rsync_result_list[0] + rsync_data
+        data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
         return render(request, "gpublish/result.html", locals())
 
 
