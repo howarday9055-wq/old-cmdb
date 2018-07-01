@@ -30,10 +30,13 @@ log_file = LOGGING['handlers']['gpublish']['filename']
 @login_required
 def test_update(request):
     if request.method == "GET":
-        raw_project_list = Project.objects.values_list("name")
+        project_set = Project.objects.values_list("name", "cn_name")
         project_list = []
-        for project in raw_project_list:
-            project_list.append(project[0].strip())
+        for item in project_set:
+            project_list.append({
+                "pro_name": item[0],
+                "cn_name": item[1],
+            })
         return render(request, "gpublish/test_update.html", locals())
 
     if request.method == "POST":
@@ -129,10 +132,13 @@ def update(request):
     # 开发提交的发布项目录入数据库
     if request.method == "GET":
         # 列出所有项目
-        raw_project_list = Project.objects.values_list("name")
+        project_set = Project.objects.values_list("name", "cn_name")
         project_list = []
-        for project in raw_project_list:
-            project_list.append(project[0].strip())
+        for item in project_set:
+            project_list.append({
+                "pro_name": item[0],
+                "cn_name": item[1],
+            })
         return render(request, "gpublish/update.html", locals())
 
     if request.method == "POST":

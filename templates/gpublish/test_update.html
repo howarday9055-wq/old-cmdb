@@ -27,14 +27,14 @@
     <div class="container">
             <div class="well">
 
-                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:test_update' %}" method="POST">
+                <form id="update_form" class="form-horizontal test-update" role="form" action="{% url 'gpublish:test_update' %}" method="POST">
                     <div class="form-group">
                         <label class="col-sm-2 control-label">发布项目</label>
                         <div class="col-sm-4">
                             <select class="form-control" name="test_project" id="TestProject">
                                 <option value="">=请选择发布项目=</option>
-                                {% for test_project in project_list %}
-                                <option value="{{ test_project }}">{{ forloop.counter }}-{{ test_project|lower }}</option>
+                                {% for item in project_list|dictsort:"pro_name" %}
+                                <option value="{{ item.pro_name }}">{{ forloop.counter }} {{ item.pro_name|lower }} || {{ item.cn_name }}</option>
                                 {% endfor %}
                             </select>
                         </div> <!-- col-sm-4 -->
@@ -100,4 +100,5 @@
         });
     });
 </script>
+
 {% endblock %}

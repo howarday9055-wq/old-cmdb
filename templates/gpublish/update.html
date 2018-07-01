@@ -26,8 +26,8 @@
                         <div class="col-sm-4">
                             <select class="form-control" name="DeployProject" id="DeployProject">
                                 <option value="">=请选择发布项目=</option>
-                                {% for DeployProject in project_list %}
-                                <option value="{{ DeployProject }}">{{ forloop.counter }}-{{ DeployProject|lower }}</option>
+                                {% for item in project_list|dictsort:"pro_name" %}
+                                <option value="{{ item.pro_name }}">{{ forloop.counter }} {{ item.pro_name|lower }} || {{ item.cn_name }}</option>
                                 {% endfor %}
                             </select>
                         </div> <!-- col-sm-4 -->

@@ -1,0 +1,4 @@
+.git
+.svn
+config.php
+redisconf.php
