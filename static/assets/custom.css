@@ -53,15 +53,8 @@ button.uplish {
 .content-desc {
     position: relative;
     padding-top: 240px;
-    padding-left: 600px;
+    padding-left: 400px;
     font-size: 20px;
-}
-.forbidden-page span {
-    position: absolute;
-    font-size: 150px;
-    color: rgb(237,109,73);
-    top: 180px;
-    left: 300px;
 }
 
 ol.header-home li {
