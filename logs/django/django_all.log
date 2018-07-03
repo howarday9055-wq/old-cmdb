@@ -7071,3 +7071,822 @@ Traceback (most recent call last):
     (bit, current))  # missing attribute
 django.template.base.VariableDoesNotExist: Failed lookup for key [message] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f598c3f4268>>, 'request': <WSGIRequest: GET '/accounts/login/?next=/gpublish/update/'>, 'user': <SimpleLazyObject: <function AuthenticationMiddleware.process_request.<locals>.<lambda> at 0x7f598c3f4ea0>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f598d1144a8>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f598d117860>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}]"
 2018-07-03 17:26:03 [Thread-562:140021948466944] [django.server:124] [INFO] "GET /accounts/login/?next=/gpublish/update/ HTTP/1.1" 200 5122
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'gaohongming'; args=('gaohongming',)
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT (1) AS `a` FROM `django_session` WHERE `django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' LIMIT 1; args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm',)
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.001) INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES ('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-17 17:47:00.100792'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-17 17:47:00.100792')
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) UPDATE `auth_user` SET `last_login` = '2018-07-03 17:47:00.178211' WHERE `auth_user`.`id` = 6; args=('2018-07-03 17:47:00.178211', 6)
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.db.backends:91] [DEBUG] (0.000) UPDATE `django_session` SET `session_data` = 'MDE0MGRiYmM3ZmYwOWYxMzg3NjVmYTdhZWRlYzQyMTYzZGY3N2Y2ZDp7Il9hdXRoX3VzZXJfaWQiOiI2IiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiI3YTlmOWQyYzk2NzYyMjRmNTBiY2Q2YTZlNTZkZmI0MTlmZjgwMTM3In0=', `expire_date` = '2018-07-17 17:47:00.214859' WHERE `django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm'; args=('MDE0MGRiYmM3ZmYwOWYxMzg3NjVmYTdhZWRlYzQyMTYzZGY3N2Y2ZDp7Il9hdXRoX3VzZXJfaWQiOiI2IiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiI3YTlmOWQyYzk2NzYyMjRmNTBiY2Q2YTZlNTZkZmI0MTlmZjgwMTM3In0=', '2018-07-17 17:47:00.214859', 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm')
+2018-07-03 17:47:00 [Thread-563:140021948466944] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 302 0
+2018-07-03 17:47:00 [Thread-564:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 17:47:00 [Thread-564:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 17:47:00 [Thread-564:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 17:47:00.253617'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 17:47:00.253617')
+2018-07-03 17:47:00 [Thread-564:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 17:47:00 [Thread-564:140021948466944] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 3846
+2018-07-03 17:50:50 [Thread-565:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 17:50:50 [Thread-565:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 17:50:50 [Thread-565:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 17:50:50.623495'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 17:50:50.623495')
+2018-07-03 17:50:50 [Thread-565:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 17:50:50 [Thread-565:140021948466944] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 3846
+2018-07-03 17:50:52 [Thread-566:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 17:50:52 [Thread-566:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 17:50:52 [Thread-566:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 17:50:52.201612'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 17:50:52.201612')
+2018-07-03 17:50:52 [Thread-566:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 17:50:52 [Thread-566:140021948466944] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 3846
+2018-07-03 17:51:53 [Thread-567:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 17:51:53 [Thread-567:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 17:51:53 [Thread-567:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 17:51:53.094487'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 17:51:53.094487')
+2018-07-03 17:51:53 [Thread-567:140021948466944] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 17:51:53 [Thread-567:140021948466944] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 3846
+2018-07-03 18:01:17 [Dummy-1:140281827034880] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:01:17 [Dummy-1:140281827034880] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:01:18 [Dummy-1:140281827034880] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-03 18:01:18 [Dummy-1:140281827034880] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-07-03 18:05:17 [Thread-2:140281780602624] [django.template:925] [DEBUG] Exception while resolving variable 'message' in template 'user_manage/login.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [message] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95e5d76ea0>>, 'request': <WSGIRequest: GET '/'>, 'user': <SimpleLazyObject: <function AuthenticationMiddleware.process_request.<locals>.<lambda> at 0x7f95e7c39ae8>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f95e66f8b00>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f95e6825940>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}]"
+2018-07-03 18:05:17 [Thread-2:140281780602624] [django.server:124] [INFO] "GET / HTTP/1.1" 200 5122
+2018-07-03 18:05:17 [Thread-5:140281550731008] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-3:140281772209920] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-7:140281533945600] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-6:140281542338304] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-8:140281780602624] [django.server:124] [INFO] "GET /static/plugins/bootstrap-validator/css/bootstrapValidator.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-4:140281763817216] [django.server:124] [INFO] "GET /static/plugins/iCheck/square/red.css HTTP/1.1" 200 1594
+2018-07-03 18:05:17 [Thread-9:140281533945600] [django.server:124] [INFO] "GET /static/user_manage/login.css HTTP/1.1" 200 412
+2018-07-03 18:05:17 [Thread-10:140281533945600] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-13:140281542338304] [django.server:124] [INFO] "GET /static/plugins/bootstrap-validator/js/bootstrapValidator.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-11:140281763817216] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-12:140281533945600] [django.server:124] [INFO] "GET /static/plugins/iCheck/icheck.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-14:140281780602624] [django.server:124] [INFO] "GET /static/common/js/login.js HTTP/1.1" 304 0
+2018-07-03 18:05:17 [Thread-15:140281780602624] [django.server:124] [INFO] "GET /static/bootstrap/fonts/glyphicons-halflings-regular.woff2 HTTP/1.1" 304 0
+2018-07-03 18:05:25 [Thread-16:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:25 [Thread-16:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:25 [Thread-16:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'gaohongming'; args=('gaohongming',)
+2018-07-03 18:05:25 [Thread-16:140281780602624] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 200 5218
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'gaohongming'; args=('gaohongming',)
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '5d0ps5a5as9c1hstxixt27mhntvjik7w' AND `django_session`.`expire_date` > '2018-07-03 18:05:45.094760'); args=('5d0ps5a5as9c1hstxixt27mhntvjik7w', '2018-07-03 18:05:45.094760')
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT (1) AS `a` FROM `django_session` WHERE `django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' LIMIT 1; args=('07auqcpg01yet4xag2y754gffdgy90r5',)
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES ('07auqcpg01yet4xag2y754gffdgy90r5', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-17 18:05:45.097622'); args=('07auqcpg01yet4xag2y754gffdgy90r5', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-17 18:05:45.097622')
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) UPDATE `auth_user` SET `last_login` = '2018-07-03 18:05:45.118953' WHERE `auth_user`.`id` = 6; args=('2018-07-03 18:05:45.118953', 6)
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.db.backends:91] [DEBUG] (0.000) UPDATE `django_session` SET `session_data` = 'MDE0MGRiYmM3ZmYwOWYxMzg3NjVmYTdhZWRlYzQyMTYzZGY3N2Y2ZDp7Il9hdXRoX3VzZXJfaWQiOiI2IiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiI3YTlmOWQyYzk2NzYyMjRmNTBiY2Q2YTZlNTZkZmI0MTlmZjgwMTM3In0=', `expire_date` = '2018-07-17 18:05:45.138187' WHERE `django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5'; args=('MDE0MGRiYmM3ZmYwOWYxMzg3NjVmYTdhZWRlYzQyMTYzZGY3N2Y2ZDp7Il9hdXRoX3VzZXJfaWQiOiI2IiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiI3YTlmOWQyYzk2NzYyMjRmNTBiY2Q2YTZlNTZkZmI0MTlmZjgwMTM3In0=', '2018-07-17 18:05:45.138187', '07auqcpg01yet4xag2y754gffdgy90r5')
+2018-07-03 18:05:45 [Thread-17:140281780602624] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 302 0
+2018-07-03 18:05:45 [Thread-18:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:45 [Thread-18:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:45 [Thread-18:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:05:45.169270'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:05:45.169270')
+2018-07-03 18:05:45 [Thread-18:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:05:45 [Thread-18:140281780602624] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 200 3846
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:05:48.414062'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:05:48.414062')
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name`, `assets_project`.`cn_name` FROM `assets_project`; args=()
+2018-07-03 18:05:48 [Thread-19:140281780602624] [django.server:124] [INFO] "GET /gpublish/update/ HTTP/1.1" 200 20763
+2018-07-03 18:05:48 [Thread-20:140281780602624] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-21:140281533945600] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1261
+2018-07-03 18:05:48 [Thread-22:140281780602624] [django.server:124] [INFO] "GET /static/plugins/jQuery/jQuery-2.2.0.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-23:140281533945600] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-24:140281780602624] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-25:140281533945600] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-26:140281533945600] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-27:140281780602624] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-28:140281763817216] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-29:140281533945600] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 304 0
+2018-07-03 18:05:48 [Thread-30:140281533945600] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 304 0
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:05:51.319854'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:05:51.319854')
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:05:51 [Thread-31:140281533945600] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:05:51 [Thread-32:140281533945600] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 304 0
+2018-07-03 18:05:51 [Thread-33:140281763817216] [django.server:124] [INFO] "GET /static/plugins/datatables/select.bootstrap.min.css HTTP/1.1" 304 0
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:05:53.592257'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:05:53.592257')
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'passport-api'; args=('passport-api',)
+2018-07-03 18:05:53 [Thread-34:140281763817216] [django.server:124] [INFO] "GET /gpublish/list_publish/passport-api/ HTTP/1.1" 200 14938
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:05:58.222939'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:05:58.222939')
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:05:58 [Thread-35:140281763817216] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:08.680708'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:08.680708')
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'passport-api'; args=('passport-api',)
+2018-07-03 18:06:08 [Thread-36:140281763817216] [django.server:124] [INFO] "GET /gpublish/list_publish/passport-api/ HTTP/1.1" 200 14938
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:22.721493'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:22.721493')
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:06:22 [Thread-37:140281763817216] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:27.027223'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:27.027223')
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'service-api'; args=('service-api',)
+2018-07-03 18:06:27 [Thread-38:140281763817216] [django.server:124] [INFO] "GET /gpublish/list_publish/service-api/ HTTP/1.1" 200 16159
+2018-07-03 18:06:28 [Thread-39:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:28 [Thread-39:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:28 [Thread-39:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:28.637418'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:28.637418')
+2018-07-03 18:06:28 [Thread-39:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:28 [Thread-39:140281763817216] [django.server:124] [INFO] "GET /gpublish/do_update/35/ HTTP/1.1" 200 3846
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:32.901702'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:32.901702')
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name`, `assets_project`.`cn_name` FROM `assets_project`; args=()
+2018-07-03 18:06:32 [Thread-40:140281763817216] [django.server:124] [INFO] "GET /gpublish/update/ HTTP/1.1" 200 20763
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:37.928049'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:37.928049')
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:06:37 [Thread-41:140281763817216] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '07auqcpg01yet4xag2y754gffdgy90r5' AND `django_session`.`expire_date` > '2018-07-03 18:06:43.856372'); args=('07auqcpg01yet4xag2y754gffdgy90r5', '2018-07-03 18:06:43.856372')
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'service-api'; args=('service-api',)
+2018-07-03 18:06:43 [Thread-42:140281763817216] [django.server:124] [INFO] "GET /gpublish/list_publish/service-api/ HTTP/1.1" 200 16159
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:07:14.184960'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:07:14.184960')
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name`, `assets_project`.`cn_name` FROM `assets_project`; args=()
+2018-07-03 18:07:14 [Thread-43:140281763817216] [django.server:124] [INFO] "GET /gpublish/update/ HTTP/1.1" 200 20763
+2018-07-03 18:07:14 [Thread-44:140281763817216] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 304 0
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:07:16.651420'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:07:16.651420')
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:07:16 [Thread-45:140281763817216] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:07:16 [Thread-46:140281763817216] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-07-03 18:07:16 [Thread-47:140281533945600] [django.server:124] [INFO] "GET /static/plugins/datatables/select.bootstrap.min.css HTTP/1.1" 200 3890
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:07:30.370945'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:07:30.370945')
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'passport-api'; args=('passport-api',)
+2018-07-03 18:07:30 [Thread-48:140281533945600] [django.server:124] [INFO] "GET /gpublish/list_publish/passport-api/ HTTP/1.1" 200 14938
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:07:33.856829'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:07:33.856829')
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:07:33 [Thread-49:140281533945600] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76562
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:07:37.197024'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:07:37.197024')
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'service-api'; args=('service-api',)
+2018-07-03 18:07:37 [Thread-50:140281533945600] [django.server:124] [INFO] "GET /gpublish/list_publish/service-api/ HTTP/1.1" 200 16159
+2018-07-03 18:13:12 [Thread-51:140281533945600] [django.server:124] [INFO] "GET /Gadmin HTTP/1.1" 301 0
+2018-07-03 18:13:12 [Thread-53:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:12 [Thread-53:140281780602624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:12 [Thread-53:140281780602624] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:13:12.142354'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:13:12.142354')
+2018-07-03 18:13:12 [Thread-53:140281780602624] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:13:12 [Thread-53:140281780602624] [django.server:124] [INFO] "GET /Gadmin/ HTTP/1.1" 302 0
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:13:12.185436'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:13:12.185436')
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_content_type`.`app_label`, `auth_permission`.`codename` FROM `auth_permission` INNER JOIN `auth_user_user_permissions` ON (`auth_permission`.`id` = `auth_user_user_permissions`.`permission_id`) INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) WHERE `auth_user_user_permissions`.`user_id` = 6; args=(6,)
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_content_type`.`app_label`, `auth_permission`.`codename` FROM `auth_permission` INNER JOIN `auth_group_permissions` ON (`auth_permission`.`id` = `auth_group_permissions`.`permission_id`) INNER JOIN `auth_group` ON (`auth_group_permissions`.`group_id` = `auth_group`.`id`) INNER JOIN `auth_user_groups` ON (`auth_group`.`id` = `auth_user_groups`.`group_id`) INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) WHERE `auth_user_groups`.`user_id` = 6; args=(6,)
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/login.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95e52d3f28>>, 'request': <WSGIRequest: GET '/Gadmin/login/?next=/Gadmin/'>, 'user': <SimpleLazyObject: <User: gaohongming>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f95e671a940>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f95e67365f8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'form': <AdminAuthenticationForm bound=False, valid=Unknown, fields=(username;password)>, 'view': <django.contrib.auth.views.LoginView object at 0x7f95e6736da0>, 'next': '/Gadmin/', 'site': <django.contrib.sites.requests.RequestSite object at 0x7f95e672e240>, 'site_name': '222.73.155.135:500', 'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': False, 'available_apps': [], 'title': '登录', 'app_path': '/Gadmin/login/?next=/Gadmin/', 'username': 'gaohongming', 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/login.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95e52d3f28>>, 'request': <WSGIRequest: GET '/Gadmin/login/?next=/Gadmin/'>, 'user': <SimpleLazyObject: <User: gaohongming>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f95e671a940>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f95e67365f8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'form': <AdminAuthenticationForm bound=False, valid=Unknown, fields=(username;password)>, 'view': <django.contrib.auth.views.LoginView object at 0x7f95e6736da0>, 'next': '/Gadmin/', 'site': <django.contrib.sites.requests.RequestSite object at 0x7f95e672e240>, 'site_name': '222.73.155.135:500', 'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': False, 'available_apps': [], 'title': '登录', 'app_path': '/Gadmin/login/?next=/Gadmin/', 'username': 'gaohongming', 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-03 18:13:12 [Thread-52:140281763817216] [django.server:124] [INFO] "GET /Gadmin/login/?next=/Gadmin/ HTTP/1.1" 200 1803
+2018-07-03 18:13:12 [Thread-56:140281550731008] [django.server:124] [INFO] "GET /static/admin/css/login.css HTTP/1.1" 200 1203
+2018-07-03 18:13:12 [Thread-54:140281533945600] [django.server:124] [INFO] "GET /static/admin/css/base.css HTTP/1.1" 200 16066
+2018-07-03 18:13:12 [Thread-55:140281542338304] [django.server:124] [INFO] "GET /static/admin/css/fonts.css HTTP/1.1" 200 423
+2018-07-03 18:13:12 [Thread-58:140281533945600] [django.server:124] [INFO] "GET /static/admin/fonts/Roboto-Bold-webfont.woff HTTP/1.1" 200 82564
+2018-07-03 18:13:12 [Thread-57:140281542338304] [django.server:124] [INFO] "GET /static/admin/fonts/Roboto-Regular-webfont.woff HTTP/1.1" 200 80304
+2018-07-03 18:13:12 [Thread-59:140281550731008] [django.server:124] [INFO] "GET /static/admin/fonts/Roboto-Light-webfont.woff HTTP/1.1" 200 81348
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm' AND `django_session`.`expire_date` > '2018-07-03 18:13:15.143435'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm', '2018-07-03 18:13:15.143435')
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 6; args=(6,)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_content_type`.`app_label`, `auth_permission`.`codename` FROM `auth_permission` INNER JOIN `auth_user_user_permissions` ON (`auth_permission`.`id` = `auth_user_user_permissions`.`permission_id`) INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) WHERE `auth_user_user_permissions`.`user_id` = 6; args=(6,)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_content_type`.`app_label`, `auth_permission`.`codename` FROM `auth_permission` INNER JOIN `auth_group_permissions` ON (`auth_permission`.`id` = `auth_group_permissions`.`permission_id`) INNER JOIN `auth_group` ON (`auth_group_permissions`.`group_id` = `auth_group`.`id`) INNER JOIN `auth_user_groups` ON (`auth_group`.`id` = `auth_user_groups`.`group_id`) INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) WHERE `auth_user_groups`.`user_id` = 6; args=(6,)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'admin'; args=('admin',)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE `django_session`.`session_key` = 'ldm82vpo1mbrrd6vtg3iydc14vb9fjzm'; args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm',)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) DELETE FROM `django_session` WHERE `django_session`.`session_key` IN ('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm'); args=('ldm82vpo1mbrrd6vtg3iydc14vb9fjzm',)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) UPDATE `auth_user` SET `last_login` = '2018-07-03 18:13:15.230560' WHERE `auth_user`.`id` = 1; args=('2018-07-03 18:13:15.230560', 1)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.013) SELECT (1) AS `a` FROM `django_session` WHERE `django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' LIMIT 1; args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn',)
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES ('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', 'YjI1NTE4MTQ2NTAzMzYzMGNjYjM1MWQyMTA4OTE5M2M4MTY3N2Q3MDp7Il9hdXRoX3VzZXJfaWQiOiIxIiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiJmNmU3OTcwMWJiOThiYjgwZjQ4ZjQxZmYxYzNmMjc1MWFjOTZjMWZiIn0=', '2018-07-17 18:13:15.264944'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', 'YjI1NTE4MTQ2NTAzMzYzMGNjYjM1MWQyMTA4OTE5M2M4MTY3N2Q3MDp7Il9hdXRoX3VzZXJfaWQiOiIxIiwiX2F1dGhfdXNlcl9iYWNrZW5kIjoiZGphbmdvLmNvbnRyaWIuYXV0aC5iYWNrZW5kcy5Nb2RlbEJhY2tlbmQiLCJfYXV0aF91c2VyX2hhc2giOiJmNmU3OTcwMWJiOThiYjgwZjQ4ZjQxZmYxYzNmMjc1MWFjOTZjMWZiIn0=', '2018-07-17 18:13:15.264944')
+2018-07-03 18:13:15 [Thread-60:140281550731008] [django.server:124] [INFO] "POST /Gadmin/login/?next=/Gadmin/ HTTP/1.1" 302 0
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:15.296479'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:15.296479')
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/index.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95eda61a60>>, 'request': <WSGIRequest: GET '/Gadmin/'>, 'user': <SimpleLazyObject: <User: admin>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f95e66dafd0>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f95e6707ba8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'title': '站点管理', 'app_list': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/index.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95eda61a60>>, 'request': <WSGIRequest: GET '/Gadmin/'>, 'user': <SimpleLazyObject: <User: admin>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f95e66dafd0>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f95e6707ba8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'title': '站点管理', 'app_list': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.db.backends:91] [DEBUG] (0.002) SELECT `django_admin_log`.`id`, `django_admin_log`.`action_time`, `django_admin_log`.`user_id`, `django_admin_log`.`content_type_id`, `django_admin_log`.`object_id`, `django_admin_log`.`object_repr`, `django_admin_log`.`action_flag`, `django_admin_log`.`change_message`, `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined`, `django_content_type`.`id`, `django_content_type`.`app_label`, `django_content_type`.`model` FROM `django_admin_log` INNER JOIN `auth_user` ON (`django_admin_log`.`user_id` = `auth_user`.`id`) LEFT OUTER JOIN `django_content_type` ON (`django_admin_log`.`content_type_id` = `django_content_type`.`id`) WHERE `django_admin_log`.`user_id` = 1 ORDER BY `django_admin_log`.`action_time` DESC LIMIT 10; args=(1,)
+2018-07-03 18:13:15 [Thread-61:140281550731008] [django.server:124] [INFO] "GET /Gadmin/ HTTP/1.1" 200 8509
+2018-07-03 18:13:15 [Thread-62:140281550731008] [django.server:124] [INFO] "GET /static/admin/css/dashboard.css HTTP/1.1" 200 412
+2018-07-03 18:13:15 [Thread-63:140281550731008] [django.server:124] [INFO] "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+2018-07-03 18:13:15 [Thread-64:140281542338304] [django.server:124] [INFO] "GET /static/admin/img/icon-deletelink.svg HTTP/1.1" 200 392
+2018-07-03 18:13:15 [Thread-65:140281550731008] [django.server:124] [INFO] "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:17.376291'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:17.376291')
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `release_markrelease`.`id`, `release_markrelease`.`m_project`, `release_markrelease`.`m_version`, `release_markrelease`.`m_notes`, `release_markrelease`.`m_time`, `release_markrelease`.`if_section`, `release_markrelease`.`if_online`, `release_markrelease`.`git_url`, `release_markrelease`.`web_path`, `release_markrelease`.`logs`, `release_markrelease`.`author`, `release_markrelease`.`sec_publisher`, `release_markrelease`.`full_publisher` FROM `release_markrelease` WHERE `release_markrelease`.`m_project` = 'service-api'; args=('service-api',)
+2018-07-03 18:13:17 [Thread-66:140281550731008] [django.server:124] [INFO] "GET /gpublish/list_publish/service-api/ HTTP/1.1" 200 16141
+2018-07-03 18:13:17 [Thread-67:140281550731008] [django.server:124] [INFO] "GET /static/image/favicon.ico HTTP/1.1" 200 9662
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:20.206393'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:20.206393')
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_group`.`id`, `auth_group`.`name` FROM `auth_group`; args=()
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `auth_user`; args=()
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `auth_user`; args=()
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` ORDER BY `auth_user`.`username` ASC, `auth_user`.`id` DESC; args=()
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'show' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [show] in "[{'True': True, 'False': False, 'None': None, 'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f95e7c39ae8>>}]"
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'is_multipart' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_multipart] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-03 18:13:20 [Thread-68:140281550731008] [django.server:124] [INFO] "GET /Gadmin/auth/user/ HTTP/1.1" 200 8604
+2018-07-03 18:13:20 [Thread-69:140281550731008] [django.server:124] [INFO] "GET /static/admin/css/changelists.css HTTP/1.1" 200 6170
+2018-07-03 18:13:20 [Thread-71:140281542338304] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:20 [Thread-71:140281542338304] [django.db.backends:91] [DEBUG] (0.001) SELECT VERSION(); args=None
+2018-07-03 18:13:20 [Thread-73:140281763817216] [django.server:124] [INFO] "GET /static/admin/js/jquery.init.js HTTP/1.1" 200 363
+2018-07-03 18:13:20 [Thread-74:140281780602624] [django.server:124] [INFO] "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 6591
+2018-07-03 18:13:20 [Thread-70:140281550731008] [django.server:124] [INFO] "GET /static/admin/js/core.js HTTP/1.1" 200 7976
+2018-07-03 18:13:20 [Thread-71:140281542338304] [django.db.backends:91] [DEBUG] (0.002) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:20.307649'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:20.307649')
+2018-07-03 18:13:20 [Thread-75:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/actions.js HTTP/1.1" 200 6501
+2018-07-03 18:13:20 [Thread-71:140281542338304] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:20 [Thread-71:140281542338304] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-03 18:13:20 [Thread-76:140281542338304] [django.server:124] [INFO] "GET /static/admin/js/urlify.js HTTP/1.1" 200 8186
+2018-07-03 18:13:20 [Thread-77:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1538
+2018-07-03 18:13:20 [Thread-78:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 128820
+2018-07-03 18:13:20 [Thread-72:140281533945600] [django.server:124] [INFO] "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 258648
+2018-07-03 18:13:20 [Thread-79:140281533945600] [django.server:124] [INFO] "GET /static/admin/img/search.svg HTTP/1.1" 200 458
+2018-07-03 18:13:20 [Thread-80:140281533945600] [django.server:124] [INFO] "GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 436
+2018-07-03 18:13:20 [Thread-81:140281533945600] [django.server:124] [INFO] "GET /static/admin/img/icon-no.svg HTTP/1.1" 200 560
+2018-07-03 18:13:20 [Thread-82:140281533945600] [django.server:124] [INFO] "GET /static/admin/img/sorting-icons.svg HTTP/1.1" 200 1097
+2018-07-03 18:13:20 [Thread-83:140281525552896] [django.server:124] [INFO] "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 331
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:26.248877'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:26.248877')
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 3; args=(3,)
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_group`.`id`, `auth_group`.`name` FROM `auth_group` INNER JOIN `auth_user_groups` ON (`auth_group`.`id` = `auth_user_groups`.`group_id`) WHERE `auth_user_groups`.`user_id` = 3; args=(3,)
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_permission`.`id`, `auth_permission`.`name`, `auth_permission`.`content_type_id`, `auth_permission`.`codename` FROM `auth_permission` INNER JOIN `auth_user_user_permissions` ON (`auth_permission`.`id` = `auth_user_user_permissions`.`permission_id`) INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) WHERE `auth_user_user_permissions`.`user_id` = 3 ORDER BY `django_content_type`.`app_label` ASC, `django_content_type`.`model` ASC, `auth_permission`.`codename` ASC; args=(3,)
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_content_type`.`id`, `django_content_type`.`app_label`, `django_content_type`.`model` FROM `django_content_type` WHERE (`django_content_type`.`app_label` = 'auth' AND `django_content_type`.`model` = 'user'); args=('auth', 'user')
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_group`.`id`, `auth_group`.`name` FROM `auth_group` ORDER BY `auth_group`.`name` ASC; args=()
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.template:925] [DEBUG] Exception while resolving variable 'can_change_related' in template 'admin/widgets/related_widget_wrapper.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'Context' has no attribute 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [can_change_related] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'rendered_widget\': \'<select name="groups" id="id_groups" multiple="multiple" class="selectfilter" data-field-name="组" data-is-stacked="0">\\n</select>\', \'name\': \'groups\', \'url_params\': \'_to_field=id&_popup=1\', \'model\': \'组\', \'can_add_related\': True, \'add_related_url\': \'/Gadmin/auth/group/add/\'}, {\'block\': <Block Node: links. Contents: [<TextNode: \'\\n        \'>, <django.template.defaulttags.SpacelessNode object at 0x7f95e66ea0b8>, <TextNode: \'\\n    \'>]>}]'
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.template:925] [DEBUG] Exception while resolving variable 'can_delete_related' in template 'admin/widgets/related_widget_wrapper.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'Context' has no attribute 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [can_delete_related] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'rendered_widget\': \'<select name="groups" id="id_groups" multiple="multiple" class="selectfilter" data-field-name="组" data-is-stacked="0">\\n</select>\', \'name\': \'groups\', \'url_params\': \'_to_field=id&_popup=1\', \'model\': \'组\', \'can_add_related\': True, \'add_related_url\': \'/Gadmin/auth/group/add/\'}, {\'block\': <Block Node: links. Contents: [<TextNode: \'\\n        \'>, <django.template.defaulttags.SpacelessNode object at 0x7f95e66ea0b8>, <TextNode: \'\\n    \'>]>}]'
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_permission`.`id`, `auth_permission`.`name`, `auth_permission`.`content_type_id`, `auth_permission`.`codename`, `django_content_type`.`id`, `django_content_type`.`app_label`, `django_content_type`.`model` FROM `auth_permission` INNER JOIN `django_content_type` ON (`auth_permission`.`content_type_id` = `django_content_type`.`id`) ORDER BY `django_content_type`.`app_label` ASC, `django_content_type`.`model` ASC, `auth_permission`.`codename` ASC; args=()
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.template:925] [DEBUG] Exception while resolving variable 'can_change_related' in template 'admin/widgets/related_widget_wrapper.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'Context' has no attribute 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'can_change_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [can_change_related] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'rendered_widget\': \'<select name="user_permissions" id="id_user_permissions" multiple="multiple" class="selectfilter" data-field-name="用户权限" data-is-stacked="0">\\n  <option value="1" selected>admin | 日志记录 | Can add log entry</option>\\n\\n  <option value="2" selected>admin | 日志记录 | Can change log entry</option>\\n\\n  <option value="3" selected>admin | 日志记录 | Can delete log entry</option>\\n\\n  <option value="19" selected>assets | 资产统计表 | Can add 资产统计表</option>\\n\\n  <option value="20" selected>assets | 资产统计表 | Can change 资产统计表</option>\\n\\n  <option value="21" selected>assets | 资产统计表 | Can delete 资产统计表</option>\\n\\n  <option value="43">assets | domain | Can add domain</option>\\n\\n  <option value="44">assets | domain | Can change domain</option>\\n\\n  <option value="45">assets | domain | Can delete domain</option>\\n\\n  <option value="22" selected>assets | 机房 | Can add 机房</option>\\n\\n  <option value="23" selected>assets | 机房 | Can change 机房</option>\\n\\n  <option value="24" selected>assets | 机房 | Can delete 机房</option>\\n\\n  <option value="40">assets | 项目名称 | Can add 项目名称</option>\\n\\n  <option value="41">assets | 项目名称 | Can change 项目名称</option>\\n\\n  <option value="42">assets | 项目名称 | Can delete 项目名称</option>\\n\\n  <option value="46">assets | release | Can add 发布记录</option>\\n\\n  <option value="47">assets | release | Can change 发布记录</option>\\n\\n  <option value="48">assets | release | Can delete 发布记录</option>\\n\\n  <option value="25" selected>assets | 服务标签名 | Can add 服务标签名</option>\\n\\n  <option value="26" selected>assets | 服务标签名 | Can change 服务标签名</option>\\n\\n  <option value="27" selected>assets | 服务标签名 | Can delete 服务标签名</option>\\n\\n  <option value="7" selected>auth | 组 | Can add group</option>\\n\\n  <option value="8" selected>auth | 组 | Can change group</option>\\n\\n  <option value="9" selected>auth | 组 | Can delete group</option>\\n\\n  <option value="4" selected>auth | 权限 | Can add permission</option>\\n\\n  <option value="5" selected>auth | 权限 | Can change permission</option>\\n\\n  <option value="6" selected>auth | 权限 | Can delete permission</option>\\n\\n  <option value="10" selected>auth | 用户 | Can add user</option>\\n\\n  <option value="11" selected>auth | 用户 | Can change user</option>\\n\\n  <option value="12" selected>auth | 用户 | Can delete user</option>\\n\\n  <option value="13" selected>contenttypes | 内容类型 | Can add content type</option>\\n\\n  <option value="14" selected>contenttypes | 内容类型 | Can change content type</option>\\n\\n  <option value="15" selected>contenttypes | 内容类型 | Can delete content type</option>\\n\\n  <option value="49">gpublish | 线上发布提交 | Can add 发布提交</option>\\n\\n  <option value="50">gpublish | 线上发布提交 | Can change 发布提交</option>\\n\\n  <option value="51">gpublish | 线上发布提交 | Can delete 发布提交</option>\\n\\n  <option value="52">gpublish | testrelease | Can add 测试发布</option>\\n\\n  <option value="53">gpublish | testrelease | Can change 测试发布</option>\\n\\n  <option value="54">gpublish | testrelease | Can delete 测试发布</option>\\n\\n  <option value="28">oldrelease | mysql | Can add 项目MySQL</option>\\n\\n  <option value="29">oldrelease | mysql | Can change 项目MySQL</option>\\n\\n  <option value="30">oldrelease | mysql | Can delete 项目MySQL</option>\\n\\n  <option value="37">oldrelease | pendingversion | Can add 发布待审</option>\\n\\n  <option value="38">oldrelease | pendingversion | Can change 发布待审</option>\\n\\n  <option value="39">oldrelease | pendingversion | Can delete 发布待审</option>\\n\\n  <option value="31">oldrelease | project | Can add 项目信息表</option>\\n\\n  <option value="32">oldrelease | project | Can change 项目信息表</option>\\n\\n  <option value="33">oldrelease | project | Can delete 项目信息表</option>\\n\\n  <option value="34">oldrelease | redis | Can add 项目Redis</option>\\n\\n  <option value="35">oldrelease | redis | Can change 项目Redis</option>\\n\\n  <option value="36">oldrelease | redis | Can delete 项目Redis</option>\\n\\n  <option value="16" selected>sessions | 会话 | Can add session</option>\\n\\n  <option value="17" selected>sessions | 会话 | Can change session</option>\\n\\n  <option value="18" selected>sessions | 会话 | Can delete session</option>\\n\\n</select>\', \'name\': \'user_permissions\', \'url_params\': \'_to_field=id&_popup=1\', \'model\': \'权限\'}, {\'block\': <Block Node: links. Contents: [<TextNode: \'\\n        \'>, <django.template.defaulttags.SpacelessNode object at 0x7f95e670f208>, <TextNode: \'\\n    \'>]>}]'
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.template:925] [DEBUG] Exception while resolving variable 'can_add_related' in template 'admin/widgets/related_widget_wrapper.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'can_add_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'Context' has no attribute 'can_add_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'can_add_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [can_add_related] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'rendered_widget\': \'<select name="user_permissions" id="id_user_permissions" multiple="multiple" class="selectfilter" data-field-name="用户权限" data-is-stacked="0">\\n  <option value="1" selected>admin | 日志记录 | Can add log entry</option>\\n\\n  <option value="2" selected>admin | 日志记录 | Can change log entry</option>\\n\\n  <option value="3" selected>admin | 日志记录 | Can delete log entry</option>\\n\\n  <option value="19" selected>assets | 资产统计表 | Can add 资产统计表</option>\\n\\n  <option value="20" selected>assets | 资产统计表 | Can change 资产统计表</option>\\n\\n  <option value="21" selected>assets | 资产统计表 | Can delete 资产统计表</option>\\n\\n  <option value="43">assets | domain | Can add domain</option>\\n\\n  <option value="44">assets | domain | Can change domain</option>\\n\\n  <option value="45">assets | domain | Can delete domain</option>\\n\\n  <option value="22" selected>assets | 机房 | Can add 机房</option>\\n\\n  <option value="23" selected>assets | 机房 | Can change 机房</option>\\n\\n  <option value="24" selected>assets | 机房 | Can delete 机房</option>\\n\\n  <option value="40">assets | 项目名称 | Can add 项目名称</option>\\n\\n  <option value="41">assets | 项目名称 | Can change 项目名称</option>\\n\\n  <option value="42">assets | 项目名称 | Can delete 项目名称</option>\\n\\n  <option value="46">assets | release | Can add 发布记录</option>\\n\\n  <option value="47">assets | release | Can change 发布记录</option>\\n\\n  <option value="48">assets | release | Can delete 发布记录</option>\\n\\n  <option value="25" selected>assets | 服务标签名 | Can add 服务标签名</option>\\n\\n  <option value="26" selected>assets | 服务标签名 | Can change 服务标签名</option>\\n\\n  <option value="27" selected>assets | 服务标签名 | Can delete 服务标签名</option>\\n\\n  <option value="7" selected>auth | 组 | Can add group</option>\\n\\n  <option value="8" selected>auth | 组 | Can change group</option>\\n\\n  <option value="9" selected>auth | 组 | Can delete group</option>\\n\\n  <option value="4" selected>auth | 权限 | Can add permission</option>\\n\\n  <option value="5" selected>auth | 权限 | Can change permission</option>\\n\\n  <option value="6" selected>auth | 权限 | Can delete permission</option>\\n\\n  <option value="10" selected>auth | 用户 | Can add user</option>\\n\\n  <option value="11" selected>auth | 用户 | Can change user</option>\\n\\n  <option value="12" selected>auth | 用户 | Can delete user</option>\\n\\n  <option value="13" selected>contenttypes | 内容类型 | Can add content type</option>\\n\\n  <option value="14" selected>contenttypes | 内容类型 | Can change content type</option>\\n\\n  <option value="15" selected>contenttypes | 内容类型 | Can delete content type</option>\\n\\n  <option value="49">gpublish | 线上发布提交 | Can add 发布提交</option>\\n\\n  <option value="50">gpublish | 线上发布提交 | Can change 发布提交</option>\\n\\n  <option value="51">gpublish | 线上发布提交 | Can delete 发布提交</option>\\n\\n  <option value="52">gpublish | testrelease | Can add 测试发布</option>\\n\\n  <option value="53">gpublish | testrelease | Can change 测试发布</option>\\n\\n  <option value="54">gpublish | testrelease | Can delete 测试发布</option>\\n\\n  <option value="28">oldrelease | mysql | Can add 项目MySQL</option>\\n\\n  <option value="29">oldrelease | mysql | Can change 项目MySQL</option>\\n\\n  <option value="30">oldrelease | mysql | Can delete 项目MySQL</option>\\n\\n  <option value="37">oldrelease | pendingversion | Can add 发布待审</option>\\n\\n  <option value="38">oldrelease | pendingversion | Can change 发布待审</option>\\n\\n  <option value="39">oldrelease | pendingversion | Can delete 发布待审</option>\\n\\n  <option value="31">oldrelease | project | Can add 项目信息表</option>\\n\\n  <option value="32">oldrelease | project | Can change 项目信息表</option>\\n\\n  <option value="33">oldrelease | project | Can delete 项目信息表</option>\\n\\n  <option value="34">oldrelease | redis | Can add 项目Redis</option>\\n\\n  <option value="35">oldrelease | redis | Can change 项目Redis</option>\\n\\n  <option value="36">oldrelease | redis | Can delete 项目Redis</option>\\n\\n  <option value="16" selected>sessions | 会话 | Can add session</option>\\n\\n  <option value="17" selected>sessions | 会话 | Can change session</option>\\n\\n  <option value="18" selected>sessions | 会话 | Can delete session</option>\\n\\n</select>\', \'name\': \'user_permissions\', \'url_params\': \'_to_field=id&_popup=1\', \'model\': \'权限\'}, {\'block\': <Block Node: links. Contents: [<TextNode: \'\\n        \'>, <django.template.defaulttags.SpacelessNode object at 0x7f95e670f208>, <TextNode: \'\\n    \'>]>}]'
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.template:925] [DEBUG] Exception while resolving variable 'can_delete_related' in template 'admin/widgets/related_widget_wrapper.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'Context' has no attribute 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'can_delete_related'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [can_delete_related] in '[{\'True\': True, \'False\': False, \'None\': None}, {\'rendered_widget\': \'<select name="user_permissions" id="id_user_permissions" multiple="multiple" class="selectfilter" data-field-name="用户权限" data-is-stacked="0">\\n  <option value="1" selected>admin | 日志记录 | Can add log entry</option>\\n\\n  <option value="2" selected>admin | 日志记录 | Can change log entry</option>\\n\\n  <option value="3" selected>admin | 日志记录 | Can delete log entry</option>\\n\\n  <option value="19" selected>assets | 资产统计表 | Can add 资产统计表</option>\\n\\n  <option value="20" selected>assets | 资产统计表 | Can change 资产统计表</option>\\n\\n  <option value="21" selected>assets | 资产统计表 | Can delete 资产统计表</option>\\n\\n  <option value="43">assets | domain | Can add domain</option>\\n\\n  <option value="44">assets | domain | Can change domain</option>\\n\\n  <option value="45">assets | domain | Can delete domain</option>\\n\\n  <option value="22" selected>assets | 机房 | Can add 机房</option>\\n\\n  <option value="23" selected>assets | 机房 | Can change 机房</option>\\n\\n  <option value="24" selected>assets | 机房 | Can delete 机房</option>\\n\\n  <option value="40">assets | 项目名称 | Can add 项目名称</option>\\n\\n  <option value="41">assets | 项目名称 | Can change 项目名称</option>\\n\\n  <option value="42">assets | 项目名称 | Can delete 项目名称</option>\\n\\n  <option value="46">assets | release | Can add 发布记录</option>\\n\\n  <option value="47">assets | release | Can change 发布记录</option>\\n\\n  <option value="48">assets | release | Can delete 发布记录</option>\\n\\n  <option value="25" selected>assets | 服务标签名 | Can add 服务标签名</option>\\n\\n  <option value="26" selected>assets | 服务标签名 | Can change 服务标签名</option>\\n\\n  <option value="27" selected>assets | 服务标签名 | Can delete 服务标签名</option>\\n\\n  <option value="7" selected>auth | 组 | Can add group</option>\\n\\n  <option value="8" selected>auth | 组 | Can change group</option>\\n\\n  <option value="9" selected>auth | 组 | Can delete group</option>\\n\\n  <option value="4" selected>auth | 权限 | Can add permission</option>\\n\\n  <option value="5" selected>auth | 权限 | Can change permission</option>\\n\\n  <option value="6" selected>auth | 权限 | Can delete permission</option>\\n\\n  <option value="10" selected>auth | 用户 | Can add user</option>\\n\\n  <option value="11" selected>auth | 用户 | Can change user</option>\\n\\n  <option value="12" selected>auth | 用户 | Can delete user</option>\\n\\n  <option value="13" selected>contenttypes | 内容类型 | Can add content type</option>\\n\\n  <option value="14" selected>contenttypes | 内容类型 | Can change content type</option>\\n\\n  <option value="15" selected>contenttypes | 内容类型 | Can delete content type</option>\\n\\n  <option value="49">gpublish | 线上发布提交 | Can add 发布提交</option>\\n\\n  <option value="50">gpublish | 线上发布提交 | Can change 发布提交</option>\\n\\n  <option value="51">gpublish | 线上发布提交 | Can delete 发布提交</option>\\n\\n  <option value="52">gpublish | testrelease | Can add 测试发布</option>\\n\\n  <option value="53">gpublish | testrelease | Can change 测试发布</option>\\n\\n  <option value="54">gpublish | testrelease | Can delete 测试发布</option>\\n\\n  <option value="28">oldrelease | mysql | Can add 项目MySQL</option>\\n\\n  <option value="29">oldrelease | mysql | Can change 项目MySQL</option>\\n\\n  <option value="30">oldrelease | mysql | Can delete 项目MySQL</option>\\n\\n  <option value="37">oldrelease | pendingversion | Can add 发布待审</option>\\n\\n  <option value="38">oldrelease | pendingversion | Can change 发布待审</option>\\n\\n  <option value="39">oldrelease | pendingversion | Can delete 发布待审</option>\\n\\n  <option value="31">oldrelease | project | Can add 项目信息表</option>\\n\\n  <option value="32">oldrelease | project | Can change 项目信息表</option>\\n\\n  <option value="33">oldrelease | project | Can delete 项目信息表</option>\\n\\n  <option value="34">oldrelease | redis | Can add 项目Redis</option>\\n\\n  <option value="35">oldrelease | redis | Can change 项目Redis</option>\\n\\n  <option value="36">oldrelease | redis | Can delete 项目Redis</option>\\n\\n  <option value="16" selected>sessions | 会话 | Can add session</option>\\n\\n  <option value="17" selected>sessions | 会话 | Can change session</option>\\n\\n  <option value="18" selected>sessions | 会话 | Can delete session</option>\\n\\n</select>\', \'name\': \'user_permissions\', \'url_params\': \'_to_field=id&_popup=1\', \'model\': \'权限\'}, {\'block\': <Block Node: links. Contents: [<TextNode: \'\\n        \'>, <django.template.defaulttags.SpacelessNode object at 0x7f95e670f208>, <TextNode: \'\\n    \'>]>}]'
+2018-07-03 18:13:26 [Thread-84:140281525552896] [django.server:124] [INFO] "GET /Gadmin/auth/user/3/change/ HTTP/1.1" 200 16391
+2018-07-03 18:13:26 [Thread-85:140281525552896] [django.server:124] [INFO] "GET /static/admin/css/forms.css HTTP/1.1" 200 8173
+2018-07-03 18:13:26 [Thread-86:140281533945600] [django.server:124] [INFO] "GET /static/admin/js/SelectBox.js HTTP/1.1" 200 5755
+2018-07-03 18:13:26 [Thread-87:140281542338304] [django.server:124] [INFO] "GET /static/admin/js/SelectFilter2.js HTTP/1.1" 200 12389
+2018-07-03 18:13:26 [Thread-89:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/calendar.js HTTP/1.1" 200 7790
+2018-07-03 18:13:26 [Thread-90:140281542338304] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:13:26 [Thread-90:140281542338304] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:13:26 [Thread-90:140281542338304] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:13:26.418657'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:13:26.418657')
+2018-07-03 18:13:26 [Thread-90:140281542338304] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:13:26 [Thread-88:140281533945600] [django.server:124] [INFO] "GET /static/admin/js/admin/DateTimeShortcuts.js HTTP/1.1" 200 20529
+2018-07-03 18:13:26 [Thread-90:140281542338304] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-03 18:13:26 [Thread-91:140281525552896] [django.server:124] [INFO] "GET /static/admin/css/widgets.css HTTP/1.1" 200 10340
+2018-07-03 18:13:26 [Thread-92:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/change_form.js HTTP/1.1" 200 712
+2018-07-03 18:13:26 [Thread-93:140281525552896] [django.server:124] [INFO] "GET /static/admin/js/prepopulate_init.js HTTP/1.1" 200 495
+2018-07-03 18:13:26 [Thread-94:140281525552896] [django.server:124] [INFO] "GET /static/admin/img/selector-icons.svg HTTP/1.1" 200 3291
+2018-07-03 18:13:26 [Thread-95:140281525552896] [django.server:124] [INFO] "GET /static/admin/img/icon-unknown-alt.svg HTTP/1.1" 200 655
+2018-07-03 18:13:26 [Thread-96:140281525552896] [django.server:124] [INFO] "GET /static/admin/img/icon-unknown.svg HTTP/1.1" 200 655
+2018-07-03 18:13:26 [Thread-97:140281525552896] [django.server:124] [INFO] "GET /static/admin/img/icon-clock.svg HTTP/1.1" 200 677
+2018-07-03 18:13:26 [Thread-98:140281542338304] [django.server:124] [INFO] "GET /static/admin/img/icon-calendar.svg HTTP/1.1" 200 1086
+2018-07-03 18:49:01 [MainThread:140643275306816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:49:01 [MainThread:140643275306816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:49:01 [MainThread:140643275306816] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:56:22.148087'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:56:22.148087')
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name`, `assets_project`.`cn_name` FROM `assets_project`; args=()
+2018-07-03 18:56:22 [Thread-99:140281525552896] [django.server:124] [INFO] "GET /gpublish/test_update/ HTTP/1.1" 200 20441
+2018-07-03 18:56:22 [Thread-100:140281525552896] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 304 0
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:56:50.668857'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:56:50.668857')
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`name`, `assets_project`.`cn_name` FROM `assets_project`; args=()
+2018-07-03 18:56:50 [Thread-101:140281525552896] [django.server:124] [INFO] "GET /gpublish/update/ HTTP/1.1" 200 20745
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-03 18:56:53.300116'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-03 18:56:53.300116')
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-03 18:56:53 [Thread-102:140281525552896] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76544

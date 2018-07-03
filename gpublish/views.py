@@ -487,8 +487,5 @@ def git_operation(project, version, git_url, web_base_dir):
 
 @login_required
 def project_list(request):
-    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'lixuesong', 'mabo']
-    if request.user.username not in allow_user_list:
-        return render(request, "gpublish/403.html", {"username": request.user.username})
     pro_infos = Project.objects.all()
     return render(request, 'gpublish/project_list.html', locals())
