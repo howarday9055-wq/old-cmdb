@@ -249,27 +249,35 @@ def section_update(request, update_id):
             data = git_data['git_all_logs']
             return render(request, "gpublish/sec_result.html", locals())
 
-        # 分发到机器
-        rsync_result = "开始分发到灰度机器...\n"
+        # 灰度发布
+        hint = "开始分发到灰度机器...\n"
         logger.info("开始分发到灰度机器...\n")
+        rsync_data = ""
+        p = Pool(10)
+        pool_result_list = []
         for server in servers_section:
-            rsync_output = rsync_distribute(web_dir, sec_project, server, remote_web_dir, exclude_project_file)
-            if rsync_output['rc'] == 0:
-                rsync_result = rsync_result + rsync_output['result'] + "\n"
-                rsync_result += "同步[%s]代码到[%s]机器...成功\t" % (sec_project, rsync_output['server'])
-                logger.info(rsync_output['result'])
-                logger.info("同步[%s]代码到[%s]机器...成功" % (sec_project, rsync_output['server']))
+            pool_result = p.apply_async(rsync_distribute,
+                                        args=(web_dir, sec_project, server, remote_web_dir, exclude_project_file,))
+            pool_result_list.append(pool_result)
+        p.close()
+        p.join()
+        # 存入代码分发明细
+        rsync_result_list = []
+        for res in pool_result_list:
+            rsync_result = res.get()
+            if rsync_result['rc'] == 0:
+                rsync_result_list.append(rsync_result['result'])    # 只要一次代码分发日志
+                # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
+                rsync_data += "同步[%s]项目到[%s]机器...成功\n" % (sec_project, rsync_result['server'])
+                logger.info(rsync_result['result'])
+                logger.info("同步[%s]项目到[%s]机器...成功" % (sec_project, rsync_result['server']))
             else:
-                rsync_result += "同步[%s]代码到[%s]机器...失败\n" % (sec_project, rsync_output['server'])
-                rsync_result = rsync_result + rsync_output['result'] + "\t"
-                logger.error("同步[%s]代码到[%s]机器...失败" % (sec_project, rsync_output['server']))
-                logger.error(rsync_output['result'])
-        # 获取灰度机器的机房
-        pro = Project.objects.get(name=sec_project)
-        try:
-            sec_idc = pro.asset_set.values_list("idc__name").filter(private_ip1=servers_section[0])[0][0]
-        except:
-            sec_idc = ""
+                rsync_result_list.append("")
+                rsync_data += "同步[%s]项目到[%s]机器...失败\n" % (sec_project, rsync_result['server'])
+                rsync_data = rsync_data + rsync_result['result'] + "\n"
+                logger.error("同步[%s]项目到[%s]机器...失败" % (sec_project, rsync_result['server']))
+                logger.error(rsync_result['result'])
+
 
         # m_time时间格式转换
         dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
@@ -292,11 +300,10 @@ def section_update(request, update_id):
         path_sec_update_file = os.path.join(sec_update_dir, sec_update_file)
         with open(path_sec_update_file, 'wb') as f:                        # encode("str")
             f.write(git_data["git_all_logs"].encode("utf-8"))              # 将字符串转换成bytes类型
-            f.write(rsync_result.encode("utf-8"))                          # decode("bytes")
-            f.write(sec_idc.encode("utf-8"))                               # 将bytes类型转换成字符串类型
+            f.write(rsync_data.encode("utf-8"))                              # 将bytes类型转换成字符串类型
             f.write("\n".encode("utf-8"))
 
-        data = git_data['git_head'] + rsync_result + sec_idc
+            data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
         return render(request, "gpublish/sec_result.html", locals())
 
 
