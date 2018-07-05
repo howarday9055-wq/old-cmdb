@@ -483,7 +483,7 @@ def git_operation(project, version, git_url, web_base_dir):
             status = False
             return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
-    if project in ["PAY_V4", "mpayq_new", ]:
+    if project in ["PAY_V4", "mpayq_new", "risk-credit", "risk-api", "risk-api-old", ]:
         res_chown = subprocess.Popen("chown -R ptweb. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                      shell=True)
         res_chmod = subprocess.Popen("chmod -R 0775 %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

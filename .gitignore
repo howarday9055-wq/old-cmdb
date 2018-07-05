@@ -1,5 +1,8 @@
-# 日志文件
+# 日志 / 静态 文件
 logs/*
+!logs/django/django_all.log
+!logs/gpublish/gpublish.log
+static/online_public_ip/*
 
 # Byte-compiled / optimized / DLL 文件
 *.py[cod]
