@@ -7890,3 +7890,1639 @@ django.template.base.VariableDoesNotExist: Failed lookup for key [can_delete_rel
 2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
 2018-07-03 18:56:53 [Thread-102:140281525552896] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
 2018-07-03 18:56:53 [Thread-102:140281525552896] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 76544
+2018-07-05 12:32:39 [Dummy-1:140726844536576] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:32:39 [Dummy-1:140726844536576] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:32:40 [Dummy-1:140726844536576] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-05 12:32:40 [Dummy-1:140726844536576] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-07-05 12:33:48 [Dummy-1:140050296223488] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:33:48 [Dummy-1:140050296223488] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:33:49 [Dummy-1:140050296223488] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-05 12:33:49 [Dummy-1:140050296223488] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:10.076381'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:10.076381')
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/index.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f5ffd843950>>, 'request': <WSGIRequest: GET '/Gadmin/'>, 'user': <SimpleLazyObject: <User: admin>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f5ffe2164a8>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f5ffe268cf8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'title': '站点管理', 'app_list': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.template:925] [DEBUG] Exception while resolving variable 'is_popup' in template 'admin/index.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_popup'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_popup] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f5ffd843950>>, 'request': <WSGIRequest: GET '/Gadmin/'>, 'user': <SimpleLazyObject: <User: admin>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f5ffe2164a8>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f5ffe268cf8>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'site_title': 'Django 站点管理员', 'site_header': 'Django 管理', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'title': '站点管理', 'app_list': [{'name': 'Assets', 'app_label': 'assets', 'app_url': '/Gadmin/assets/', 'has_module_perms': True, 'models': [{'name': '服务标签名', 'object_name': 'Service', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/service/', 'add_url': '/Gadmin/assets/service/add/'}, {'name': '机房', 'object_name': 'IDC', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/idc/', 'add_url': '/Gadmin/assets/idc/add/'}, {'name': '资产统计表', 'object_name': 'Asset', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/asset/', 'add_url': '/Gadmin/assets/asset/add/'}, {'name': '项目名称', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/assets/project/', 'add_url': '/Gadmin/assets/project/add/'}]}, {'name': 'Gpublish', 'app_label': 'gpublish', 'app_url': '/Gadmin/gpublish/', 'has_module_perms': True, 'models': [{'name': '线上发布提交', 'object_name': 'MarkRelease', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/gpublish/markrelease/', 'add_url': '/Gadmin/gpublish/markrelease/add/'}]}, {'name': '认证和授权', 'app_label': 'auth', 'app_url': '/Gadmin/auth/', 'has_module_perms': True, 'models': [{'name': '用户', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/user/', 'add_url': '/Gadmin/auth/user/add/'}, {'name': '组', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True}, 'admin_url': '/Gadmin/auth/group/', 'add_url': '/Gadmin/auth/group/add/'}]}], 'LANGUAGE_CODE': 'zh-hans', 'LANGUAGE_BIDI': False}]"
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.db.backends:91] [DEBUG] (0.002) SELECT `django_admin_log`.`id`, `django_admin_log`.`action_time`, `django_admin_log`.`user_id`, `django_admin_log`.`content_type_id`, `django_admin_log`.`object_id`, `django_admin_log`.`object_repr`, `django_admin_log`.`action_flag`, `django_admin_log`.`change_message`, `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined`, `django_content_type`.`id`, `django_content_type`.`app_label`, `django_content_type`.`model` FROM `django_admin_log` INNER JOIN `auth_user` ON (`django_admin_log`.`user_id` = `auth_user`.`id`) LEFT OUTER JOIN `django_content_type` ON (`django_admin_log`.`content_type_id` = `django_content_type`.`id`) WHERE `django_admin_log`.`user_id` = 1 ORDER BY `django_admin_log`.`action_time` DESC LIMIT 10; args=(1,)
+2018-07-05 12:34:10 [Thread-2:140050249791232] [django.server:124] [INFO] "GET /Gadmin/ HTTP/1.1" 200 8509
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:12.497473'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:12.497473')
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project`; args=()
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project`; args=()
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` ORDER BY `assets_project`.`id` DESC; args=()
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'show' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [show] in "[{'True': True, 'False': False, 'None': None, 'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f5ffd843510>>}]"
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'is_multipart' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_multipart] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:12 [Thread-3:140050241398528] [django.server:124] [INFO] "GET /Gadmin/assets/project/ HTTP/1.1" 200 34070
+2018-07-05 12:34:12 [Thread-4:140050025150208] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:12 [Thread-4:140050025150208] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:12 [Thread-4:140050025150208] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:12.817361'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:12.817361')
+2018-07-05 12:34:12 [Thread-4:140050025150208] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:12 [Thread-4:140050025150208] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:25.213437'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:25.213437')
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project` WHERE (`assets_project`.`name` LIKE '%PAY\\_V%' OR `assets_project`.`domain_name` LIKE '%PAY\\_V%' OR `assets_project`.`cn_name` LIKE '%PAY\\_V%' OR `assets_project`.`section_ip` LIKE '%PAY\\_V%' OR `assets_project`.`test_ip` LIKE '%PAY\\_V%' OR `assets_project`.`git_url` LIKE '%PAY\\_V%' OR `assets_project`.`web_path` LIKE '%PAY\\_V%' OR `assets_project`.`comment` LIKE '%PAY\\_V%'); args=('%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%')
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project`; args=()
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE (`assets_project`.`name` LIKE '%PAY\\_V%' OR `assets_project`.`domain_name` LIKE '%PAY\\_V%' OR `assets_project`.`cn_name` LIKE '%PAY\\_V%' OR `assets_project`.`section_ip` LIKE '%PAY\\_V%' OR `assets_project`.`test_ip` LIKE '%PAY\\_V%' OR `assets_project`.`git_url` LIKE '%PAY\\_V%' OR `assets_project`.`web_path` LIKE '%PAY\\_V%' OR `assets_project`.`comment` LIKE '%PAY\\_V%') ORDER BY `assets_project`.`id` DESC; args=('%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%')
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [errors] in 'None'
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'show' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [show] in "[{'True': True, 'False': False, 'None': None, 'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f6001272a60>>}]"
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'is_multipart' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_multipart] in 'None'
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:25 [Thread-8:140050008364800] [django.server:124] [INFO] "GET /Gadmin/assets/project/?q=PAY_V HTTP/1.1" 200 6493
+2018-07-05 12:34:25 [Thread-9:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:25 [Thread-9:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:25 [Thread-9:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:25.295718'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:25.295718')
+2018-07-05 12:34:25 [Thread-9:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:25 [Thread-9:140050008364800] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:27.012629'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:27.012629')
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`id` = 15; args=(15,)
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_content_type`.`id`, `django_content_type`.`app_label`, `django_content_type`.`model` FROM `django_content_type` WHERE (`django_content_type`.`app_label` = 'assets' AND `django_content_type`.`model` = 'project'); args=('assets', 'project')
+2018-07-05 12:34:27 [Thread-10:140050008364800] [django.server:124] [INFO] "GET /Gadmin/assets/project/15/change/?_changelist_filters=q%3DPAY_V HTTP/1.1" 200 8339
+2018-07-05 12:34:27 [Thread-11:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:27 [Thread-11:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:27 [Thread-11:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:27.110524'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:27.110524')
+2018-07-05 12:34:27 [Thread-11:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:27 [Thread-11:140050008364800] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:48.775066'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:48.775066')
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE `assets_project`.`id` = 15; args=(15,)
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.001) SELECT (1) AS `a` FROM `assets_project` WHERE (`assets_project`.`name` = 'PAY_V4' AND NOT (`assets_project`.`id` = 15)) LIMIT 1; args=('PAY_V4', 15)
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) UPDATE `assets_project` SET `name` = 'PAY_V4', `git_url` = 'http://publisher:publisher@172.28.171.210/ptzx/PAY_V4_DEV.git', `web_path` = '/usr/local/nginx/html/', `domain_name` = 'pay.hmjz2.com', `cn_name` = '端游充值前台', `port` = 80, `section_ip` = '172.30.100.97,172.30.100.98,172.30.100.99', `test_ip` = '172.28.6.128', `comment` = '王嘉龙' WHERE `assets_project`.`id` = 15; args=('PAY_V4', 'http://publisher:publisher@172.28.171.210/ptzx/PAY_V4_DEV.git', '/usr/local/nginx/html/', 'pay.hmjz2.com', '端游充值前台', 80, '172.30.100.97,172.30.100.98,172.30.100.99', '172.28.6.128', '王嘉龙', 15)
+2018-07-05 12:34:48 [Thread-12:140050008364800] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `django_admin_log` (`action_time`, `user_id`, `content_type_id`, `object_id`, `object_repr`, `action_flag`, `change_message`) VALUES ('2018-07-05 12:34:48.979791', 1, 14, '15', 'PAY_V4', 2, '[{\"changed\": {\"fields\": [\"section_ip\"]}}]'); args=['2018-07-05 12:34:48.979791', 1, 14, '15', 'PAY_V4', 2, '[{"changed": {"fields": ["section_ip"]}}]']
+2018-07-05 12:34:49 [Thread-12:140050008364800] [django.server:124] [INFO] "POST /Gadmin/assets/project/15/change/?_changelist_filters=q%3DPAY_V HTTP/1.1" 302 0
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:49.077034'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:49.077034')
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project` WHERE (`assets_project`.`name` LIKE '%PAY\\_V%' OR `assets_project`.`domain_name` LIKE '%PAY\\_V%' OR `assets_project`.`cn_name` LIKE '%PAY\\_V%' OR `assets_project`.`section_ip` LIKE '%PAY\\_V%' OR `assets_project`.`test_ip` LIKE '%PAY\\_V%' OR `assets_project`.`git_url` LIKE '%PAY\\_V%' OR `assets_project`.`web_path` LIKE '%PAY\\_V%' OR `assets_project`.`comment` LIKE '%PAY\\_V%'); args=('%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%')
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT COUNT(*) AS `__count` FROM `assets_project`; args=()
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project` WHERE (`assets_project`.`name` LIKE '%PAY\\_V%' OR `assets_project`.`domain_name` LIKE '%PAY\\_V%' OR `assets_project`.`cn_name` LIKE '%PAY\\_V%' OR `assets_project`.`section_ip` LIKE '%PAY\\_V%' OR `assets_project`.`test_ip` LIKE '%PAY\\_V%' OR `assets_project`.`git_url` LIKE '%PAY\\_V%' OR `assets_project`.`web_path` LIKE '%PAY\\_V%' OR `assets_project`.`comment` LIKE '%PAY\\_V%') ORDER BY `assets_project`.`id` DESC; args=('%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%', '%PAY\\_V%')
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [errors] in 'None'
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'show' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'show'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [show] in "[{'True': True, 'False': False, 'None': None, 'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f6005565488>>}]"
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'is_multipart' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'is_multipart'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [is_multipart] in 'None'
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.template:925] [DEBUG] Exception while resolving variable 'non_field_errors' in template 'admin/change_list.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 890, in _resolve_lookup
+    current = getattr(current, bit)
+AttributeError: 'NoneType' object has no attribute 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'non_field_errors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops_dev/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [non_field_errors] in 'None'
+2018-07-05 12:34:49 [Thread-13:140050008364800] [django.server:124] [INFO] "GET /Gadmin/assets/project/?q=PAY_V HTTP/1.1" 200 6697
+2018-07-05 12:34:49 [Thread-14:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:34:49 [Thread-14:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:34:49 [Thread-14:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'sf22p3g73o75xtgmt7k01a4lpnnv7rvn' AND `django_session`.`expire_date` > '2018-07-05 12:34:49.167673'); args=('sf22p3g73o75xtgmt7k01a4lpnnv7rvn', '2018-07-05 12:34:49.167673')
+2018-07-05 12:34:49 [Thread-14:140050008364800] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-05 12:34:49 [Thread-14:140050008364800] [django.server:124] [INFO] "GET /Gadmin/jsi18n/ HTTP/1.1" 200 7682
+2018-07-05 12:37:44 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 12:37:44 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`section_ip` FROM `assets_project` LIMIT 21; args=()
+2018-07-05 12:38:03 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 12:38:03 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_V4' LIMIT 21; args=('PAY_V4',)
+2018-07-05 12:38:08 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_V4' LIMIT 1; args=('PAY_V4',)
+2018-07-05 12:38:14 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_V4' LIMIT 1; args=('PAY_V4',)
+2018-07-05 12:39:17 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'PAY_V4' LIMIT 1; args=('PAY_V4',)
+2018-07-05 12:41:56 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'service-api' LIMIT 21; args=('service-api',)
+2018-07-05 12:42:02 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'service-api' LIMIT 1; args=('service-api',)
+2018-07-05 12:42:07 [MainThread:140154862176064] [django.db.backends:91] [DEBUG] (0.000) SELECT `assets_project`.`section_ip` FROM `assets_project` WHERE `assets_project`.`name` = 'service-api' LIMIT 1; args=('service-api',)
+2018-07-05 13:58:32 [Dummy-1:140711896680192] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 13:58:32 [Dummy-1:140711896680192] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 13:58:33 [Dummy-1:140711896680192] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-05 13:58:33 [Dummy-1:140711896680192] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-07-05 14:02:27 [Dummy-1:139789117470464] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-05 14:02:27 [Dummy-1:139789117470464] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-05 14:02:28 [Dummy-1:139789117470464] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-05 14:02:28 [Dummy-1:139789117470464] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()

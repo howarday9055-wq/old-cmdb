@@ -222,7 +222,7 @@ def section_update(request, update_id):
         # 获取线上灰度机器
         servers_section = []
         server_section = Project.objects.values_list("section_ip").filter(name=sec_project)[0][0]
-        servers_section.append(server_section)
+        servers_section.extend(server_section.split(","))
 
         # 目录设置
         web_base_dir = "/data/giant/webdir/online_project"
@@ -476,12 +476,25 @@ def git_operation(project, version, git_url, web_base_dir):
             status = False
             return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
-    res_chown = subprocess.Popen("chown -R nobody. %s" % web_dir, shell=True)
-    if res_chown.wait() == 0:
-        logger.info("%s目录的权限修改为nobody...成功" % web_dir)
+    if project in ["PAY_V4", "mpayq_new", ]:
+        res_chown = subprocess.Popen("chown -R ptweb. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                     shell=True)
+        res_chmod = subprocess.Popen("chmod -R 0775 %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                     shell=True)
+        if res_chown.wait() == 0 and res_chmod.wait() == 0:
+            logger.info("%s目录的权限修改为ptweb[0775]...成功" % web_dir)
+        else:
+            logger.error("%s目录的权限修改为ptweb[0775]...失败" % web_dir)
+            logger.error(res_chown.stderr.read().decode())
+            logger.error(res_chmod.stderr.read().decode())
     else:
-        logger.error("%s目录的权限修改为nobody...失败" % web_dir)
-        logger.error(res_chown.stdout.read().decode())
+        res_chown = subprocess.Popen("chown -R nobody. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                     shell=True)
+        if res_chown.wait() == 0:
+            logger.info("%s目录的权限修改为nobody...成功" % web_dir)
+        else:
+            logger.error("%s目录的权限修改为nobody...失败" % web_dir)
+            logger.error(res_chown.stdout.read().decode())
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
 

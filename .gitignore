@@ -1,0 +1,7 @@
+# 日志文件
+logs/*
+
+# Byte-compiled / optimized / DLL 文件
+*.py[cod]
+__pycache__/
+*$py.class
