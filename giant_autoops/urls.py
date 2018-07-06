@@ -17,6 +17,7 @@ from django.conf.urls import url
 from django.conf.urls import include
 from django.contrib import admin
 from user_manage import views
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     url(r'^Gadmin/', admin.site.urls),
@@ -26,4 +27,6 @@ urlpatterns = [
     url(r'^logout/', views.logout),
     url(r'^$', views.index),
     url(r'^accounts/login/$', views.login),
+    url(r'^change-password/$', auth_views.PasswordChangeView.as_view(template_name="user_manage/password_change_form.html"), name="password_change"),
+    url(r'^password_change/done/$', auth_views.PasswordChangeDoneView.as_view(template_name="user_manage/password_change_done.html"), name="password_change_done"),
 ]

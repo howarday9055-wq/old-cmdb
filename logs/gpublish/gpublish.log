@@ -93,3 +93,100 @@ service-api/module/Stat.php
 
 2018-07-06 21:08:51 [Thread-11:140567354283776] [gpublish:276] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
 2018-07-06 21:08:51 [Thread-11:140567354283776] [gpublish:294] [INFO] 灰度状态更改已灰度...成功
+2018-07-07 05:56:25 [Thread-35:140406960412416] [gpublish:423] [INFO] ############这是分割线#############
+2018-07-07 05:56:25 [Thread-35:140406960412416] [gpublish:468] [INFO] 执行git pull操作
+2018-07-07 05:56:25 [Thread-35:140406960412416] [gpublish:470] [INFO] Updating d3b5810..b0ae511
+Fast-forward
+ config.php                    |  5 +++
+ cron.php                      | 84 +++++++++++++++++++++++++++++++++++++++++++
+ index.html                    | 14 +++++++-
+ js/tools.js                   |  4 +++
+ module/AbstractController.php | 38 +++++++++++++++++---
+ module/Beacon.php             |  3 +-
+ module/Cdkey.php              |  3 +-
+ module/Channel.php            | 34 ++++++++++++++++--
+ module/Mobilesdkservice.php   | 38 ++++++++++++++++++++
+ module/Passport.php           | 70 ++++++++++++++++++++++++++++++++++++
+ module/Passportapi.php        | 63 +++++++++++++++++++++++++++++---
+ module/Payment.php            |  3 +-
+ module/Stat.php               | 15 +++++---
+ production_jd.php             |  4 +++
+ production_yp.php             |  4 +++
+ 15 files changed, 361 insertions(+), 21 deletions(-)
+ create mode 100644 cron.php
+ create mode 100644 module/Mobilesdkservice.php
+ create mode 100644 module/Passport.php
+2018-07-07 05:56:25 [Thread-35:140406960412416] [gpublish:474] [INFO] 执行git reset操作
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:479] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:505] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:255] [INFO] 开始分发到灰度机器...
+
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:275] [INFO] service-api/
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/js/
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passport.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:276] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:275] [INFO] service-api/
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/js/
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passport.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:276] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-07 05:56:26 [Thread-35:140406960412416] [gpublish:294] [INFO] 灰度状态更改已灰度...成功
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:423] [INFO] ############这是分割线#############
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:468] [INFO] 执行git pull操作
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:470] [INFO] Already up-to-date.
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:474] [INFO] 执行git reset操作
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:479] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:505] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-07 05:56:35 [Thread-41:140406960412416] [gpublish:370] [INFO] 开始分发到线上机器...
+
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:386] [INFO] 
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:387] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:386] [INFO] 
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:387] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:405] [INFO] 发布日志录入数据库...成功
+2018-07-07 05:56:36 [Thread-41:140406960412416] [gpublish:414] [INFO] 发布状态更改...成功
+2018-07-07 05:56:48 [Thread-48:140406960412416] [gpublish:423] [INFO] ############这是分割线#############
+2018-07-07 05:56:48 [Thread-48:140406960412416] [gpublish:468] [INFO] 执行git pull操作
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:470] [INFO] Already up-to-date.
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:474] [INFO] 执行git reset操作
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:479] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:505] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:370] [INFO] 开始分发到线上机器...
+
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:386] [INFO] 
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:387] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:386] [INFO] 
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:387] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:405] [INFO] 发布日志录入数据库...成功
+2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:414] [INFO] 发布状态更改...成功
