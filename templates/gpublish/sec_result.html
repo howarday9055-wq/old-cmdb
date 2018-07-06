@@ -20,8 +20,8 @@
                     <td>{{ sec_project }}</td>
                 </tr>
                 <tr>
-                    <td><b>发布机房</b></td>
-                    <td>{{ sec_idc }}</td>
+                    <td><b>发布机器</b></td>
+                    <td>{{ servers_str }}</td>
                 </tr>
                 <tr>
                     <td><b>发布版本号</b></td>
@@ -51,9 +51,6 @@
                 element = '<p style="color:green;font-weight:bold;">' + element.trim() + '</p>'
             }
             else if(element.search("失败") != -1) {
-                element = '<p style="color:red;font-weight:bold;">' + element.trim() + '</p>'
-            }
-            else if(element.search("fail") != -1) {
                 element = '<p style="color:red;font-weight:bold;">' + element.trim() + '</p>'
             }
             else {

@@ -223,6 +223,7 @@ def section_update(request, update_id):
         servers_section = []
         server_section = Project.objects.values_list("section_ip").filter(name=sec_project)[0][0]
         servers_section.extend(server_section.split(","))
+        servers_section.sort()
 
         # 目录设置
         web_base_dir = "/data/giant/webdir/online_project"
@@ -255,7 +256,9 @@ def section_update(request, update_id):
         rsync_data = ""
         p = Pool(10)
         pool_result_list = []
+        servers_str = ""  # 传送给模板
         for server in servers_section:
+            servers_str = servers_str + server + "    "
             pool_result = p.apply_async(rsync_distribute,
                                         args=(web_dir, sec_project, server, remote_web_dir, exclude_project_file,))
             pool_result_list.append(pool_result)
@@ -303,7 +306,7 @@ def section_update(request, update_id):
             f.write(rsync_data.encode("utf-8"))                              # 将bytes类型转换成字符串类型
             f.write("\n".encode("utf-8"))
 
-            data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
+        data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
         return render(request, "gpublish/sec_result.html", locals())
 
 
@@ -333,6 +336,7 @@ def do_update(request, update_id):
         ip_set = pro.asset_set.values_list("private_ip1")
         for ip in ip_set:
             servers_online.append(ip[0])
+        servers_online.sort()
 
         # 目录设置
         web_base_dir = "/data/giant/webdir/online_project"
