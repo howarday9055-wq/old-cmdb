@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}测试审核{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<style>
+    ol.header-home li {
+        font-size:16px;
+    }
+    section.header-section {
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+
+<section class="content-header header-section">
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">测试审核</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div class="well">
+
+            <form id="update_form" class="form-horizontal test-update" role="form" action="{% url 'gpublish:test_review' review_ins.m_version %}" method="POST">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">审核项目</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" name="check_project" value="{{ review_ins.m_project }}" readonly>
+                    </div> <!-- col-sm-4 -->
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">审核版本</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" name="check_version" value="{{ review_ins.m_version }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">发布信息</label>
+                    <div class="col-sm-4">
+                        <textarea class="autosize-transition form-control" rows="8" cols="50" name="publish_notes" readonly>{{ review_ins.m_notes }}</textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">审核批注</label>
+                    <div class="col-sm-4">
+                        <textarea class="autosize-transition form-control" rows="8" cols="50" name="review_notes"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-4">
+                        <button type="submit" class="btn btn-primary" name="deploy_upload" style="margin-left:188px;width:350px;height:50px;font-size:23px;">审核提交</button>
+                    </div>
+                </div>
+            </form>
+        </div> <!-- well -->
+
+    </div> <!-- container -->
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#update_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                review_notes: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布项目不能为空"
+                        }
+                    }
+                },
+            }
+        });
+    });
+</script>
+
+{% endblock %}

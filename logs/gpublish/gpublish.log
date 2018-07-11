@@ -190,3 +190,189 @@ service-api/module/Stat.php
 2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:387] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
 2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:405] [INFO] 发布日志录入数据库...成功
 2018-07-07 05:56:49 [Thread-48:140406960412416] [gpublish:414] [INFO] 发布状态更改...成功
+2018-07-09 16:53:45 [Thread-6:140395049801472] [gpublish:428] [INFO] ############这是分割线#############
+2018-07-09 16:53:45 [Thread-6:140395049801472] [gpublish:473] [INFO] 执行git pull操作
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:475] [INFO] Already up-to-date.
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:479] [INFO] 执行git reset操作
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:484] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:510] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:260] [INFO] 开始分发到灰度机器...
+
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:280] [INFO] 
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:281] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:280] [INFO] 
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:281] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-09 16:53:46 [Thread-6:140395049801472] [gpublish:299] [INFO] 灰度状态更改已灰度...成功
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:428] [INFO] ############这是分割线#############
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:473] [INFO] 执行git pull操作
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:475] [INFO] Already up-to-date.
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:479] [INFO] 执行git reset操作
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:484] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:510] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-09 16:54:14 [Thread-16:140395049801472] [gpublish:375] [INFO] 开始分发到线上机器...
+
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:391] [INFO] 
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:392] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:391] [INFO] 
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:392] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:410] [INFO] 发布日志录入数据库...成功
+2018-07-09 16:54:15 [Thread-16:140395049801472] [gpublish:419] [INFO] 发布状态更改...成功
+2018-07-10 10:51:42 [Thread-33:140568358872832] [gpublish:198] [INFO] 测试状态更改为已审核！
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:476] [INFO] ############这是分割线#############
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:521] [INFO] 执行git pull操作
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:523] [INFO] Already up-to-date.
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:527] [INFO] 执行git reset操作
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:532] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:558] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-10 10:52:10 [Thread-39:140568358872832] [gpublish:308] [INFO] 开始分发到灰度机器...
+
+2018-07-10 10:52:11 [Thread-39:140568358872832] [gpublish:328] [INFO] service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passport.php
+
+2018-07-10 10:52:11 [Thread-39:140568358872832] [gpublish:329] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-10 10:52:11 [Thread-39:140568358872832] [gpublish:328] [INFO] service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passport.php
+
+2018-07-10 10:52:11 [Thread-39:140568358872832] [gpublish:329] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-10 10:52:11 [Thread-39:140568358872832] [gpublish:347] [INFO] 灰度状态更改已灰度...成功
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:476] [INFO] ############这是分割线#############
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:521] [INFO] 执行git pull操作
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:523] [INFO] Updating fdf21d6..b0ae511
+Fast-forward
+ module/AbstractController.php |  2 ++
+ module/Channel.php            | 25 +++++++++++++++++++++++++
+ module/Passport.php           | 21 +++++++++++++++++++++
+ 3 files changed, 48 insertions(+)
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:527] [INFO] 执行git reset操作
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:532] [INFO] HEAD is now at fdf21d6 巨人移动帐号登录
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:558] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为nobody...成功
+2018-07-10 10:53:11 [Thread-61:140568325039872] [gpublish:308] [INFO] 开始分发到灰度机器...
+
+2018-07-10 10:53:12 [Thread-61:140568325039872] [gpublish:328] [INFO] service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passport.php
+
+2018-07-10 10:53:12 [Thread-61:140568325039872] [gpublish:329] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-10 10:53:12 [Thread-61:140568325039872] [gpublish:328] [INFO] service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passport.php
+
+2018-07-10 10:53:12 [Thread-61:140568325039872] [gpublish:329] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-10 10:53:12 [Thread-61:140568325039872] [gpublish:347] [INFO] 灰度状态更改已灰度...成功
+2018-07-10 11:23:31 [Thread-31:140097315997440] [gpublish:200] [INFO] 测试状态更改为已审核！
+2018-07-11 10:34:26 [Thread-53:139954118190848] [gpublish:227] [INFO] 测试状态更改为已审核！
+2018-07-11 10:34:32 [Thread-53:139954118190848] [gpublish:255] [INFO] 发邮件通知运维负责人...成功
+2018-07-11 16:09:23 [Thread-20:140626479290112] [gpublish:194] [INFO] 发邮件通知dengchao@ztgame.com,dengchao@ztgame.com
+2018-07-11 16:09:23 [Thread-20:140626479290112] [gpublish:195] [INFO] 测试审核
+        审核项目：service-api
+        审核Git版本：9e047775b9995b485abbfa3c4
+        测试更新功能：发送短信方式修改
+        请访问 /gpublish/list_publish/service-api/ 测试审核提交审核批注
+2018-07-11 16:09:28 [Thread-20:140626479290112] [gpublish:197] [INFO] 发邮件通知测试负责人...成功
+2018-07-11 16:15:13 [Thread-3:139725683619584] [gpublish:229] [INFO] 测试状态更改为已审核！
+2018-07-11 16:15:13 [Thread-3:139725683619584] [gpublish:256] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-11 16:15:13 [Thread-3:139725683619584] [gpublish:257] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：9e047775b9995b485abbfa3c4
+        更新功能：发送短信方式修改
+        审核批注：测试结果：  测试通过
+
+更新内容：
+1.	修复用户中心实名认证页面适配问题；
+2.	用户中心相关页面增加Content-Security-Policy，防止运营商注入广告；
+
+
+更新影响范围：
+1.     用户中心实名认证、修改密码、绑定\换绑手机号码；
+
+
+更新步骤：
+1.       更新此版本至线上测试环境（已更新）
+2.       手机网络切换至pingtai-test wifi，测试相关功能是否正常（沈百玲）
+3.       择机发布线上（邓超）
+
+测试步骤：分别链接平台wifi，登录征途2手游、街头篮球，进行实名认证、修改密码、绑定\换绑手机号码等操作
+
+        请访问 222.73.155.135:500/gpublish/list_publish/service-api/ 线上发布执行发布任务
+2018-07-11 16:15:18 [Thread-3:139725683619584] [gpublish:259] [INFO] 发邮件通知运维负责人...成功
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:547] [INFO] ############这是分割线#############
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:592] [INFO] 执行git pull操作
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:594] [INFO] Updating fdf21d6..b0ae511
+Fast-forward
+ module/AbstractController.php |  2 ++
+ module/Channel.php            | 25 +++++++++++++++++++++++++
+ module/Passport.php           | 21 +++++++++++++++++++++
+ 3 files changed, 48 insertions(+)
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:598] [INFO] 执行git reset操作
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:603] [INFO] HEAD is now at 9e04777 发送短信方式修改
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:629] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb[0755]...成功
+2018-07-11 16:43:33 [Thread-3:140594633811712] [gpublish:380] [INFO] 开始分发到灰度机器...
+
+2018-07-11 16:43:34 [Thread-3:140594633811712] [gpublish:400] [INFO] service-api/
+service-api/config.php
+service-api/index.html
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/js/
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+
+2018-07-11 16:43:34 [Thread-3:140594633811712] [gpublish:401] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-11 16:43:34 [Thread-3:140594633811712] [gpublish:400] [INFO] service-api/
+service-api/config.php
+service-api/index.html
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/js/
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Channel.php
+service-api/module/Passportapi.php
+
+2018-07-11 16:43:34 [Thread-3:140594633811712] [gpublish:401] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-11 16:43:34 [Thread-3:140594633811712] [gpublish:419] [INFO] 灰度状态更改已灰度...成功
+2018-07-11 16:52:44 [Thread-8:140594633811712] [gpublish:194] [INFO] 发邮件通知dengchao@ztgame.com,a835515401@qq.com
+2018-07-11 16:52:44 [Thread-8:140594633811712] [gpublish:195] [INFO] 测试审核
+        审核项目：service-api
+        审核Git版本：49625b73d4771ceb0ba40eeeb
+        测试更新功能：监控获取OPENID接口
+        请访问 222.73.155.135:500/gpublish/list_publish/service-api/ 测试审核提交审核批注
+2018-07-11 16:52:50 [Thread-8:140594633811712] [gpublish:197] [INFO] 发邮件通知测试负责人...成功
+2018-07-11 17:10:56 [Thread-14:140594633811712] [gpublish:229] [INFO] 测试状态更改为已审核！
+2018-07-11 17:10:56 [Thread-14:140594633811712] [gpublish:256] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-11 17:10:56 [Thread-14:140594633811712] [gpublish:257] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：49625b73d4771ceb0ba40eeeb
+        更新功能：监控获取OPENID接口
+        审核批注：测试结果：  测试通过
+
+更新内容：
+1.	修复用户中心实名认证页面适配问题；
+2.	用户中心相关页面增加Content-Security-Policy，防止运营商注入广告；
+
+
+更新影响范围：
+1.     用户中心实名认证、修改密码、绑定\换绑手机号码；
+
+
+更新步骤：
+1.       更新此版本至线上测试环境（已更新）
+2.       手机网络切换至pingtai-test wifi，测试相关功能是否正常（沈百玲）
+3.       择机发布线上（邓超）
+
+测试步骤：分别链接平台wifi，登录征途2手游、街头篮球，进行实名认证、修改密码、绑定\换绑手机号码等操作
+
+        请访问 222.73.155.135:500/gpublish/list_publish/service-api/ 线上发布执行发布任务
+2018-07-11 17:11:01 [Thread-14:140594633811712] [gpublish:259] [INFO] 发邮件通知运维负责人...成功

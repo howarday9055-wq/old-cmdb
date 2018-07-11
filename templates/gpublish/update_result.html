@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布结果{% endblock %}
+
+{% block content %}
+<section class="content-header header-section">
+    <a href="{% url 'gpublish:update' %}" class="custom-return"><i class="fa fa-arrow-circle-left"></i> 返回提交</a>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">提交结果</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div class="well">
+            <table class="display table table-bordered table-hover" style="width:100%;">
+                <tr>
+                    <td><b>提交项目</b></td>
+                    <td>{{ d_project }}</td>
+                </tr>
+                <tr>
+                    <td><b>提交版本号</b></td>
+                    <td>{{ d_version }}</td>
+                </tr>
+            </table>
+
+            <pre id="loadData"></pre>
+            <pre class="hidden">
+                {{ data }}
+            </pre>
+            <P><a style="padding:10px 5px;font-size:18px;" href="{{ url_publish_list }}">返回发布列表</a></P>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        var data = $(".hidden").html();
+        var data_list = data.split("\n");
+        $.each(data_list, function(index, element){
+            element = '<p style="color: red">' + element.trim() + '</p>'
+            $("#loadData").append(element)
+        });
+    });
+</script>
+{% endblock %}

@@ -191,3 +191,11 @@ LOGGING = {
         }
     }
 }
+
+# 邮件相关配置
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "172.30.101.110"
+EMAIL_PORT = 25
+EMAIL_HOST_USER = "ztgame@ztgame.com.cn"
+EMAIL_HOST_PASSWORD = "123456"
+EMAIL_TIMEOUT = 60

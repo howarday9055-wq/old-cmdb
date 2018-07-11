@@ -22,6 +22,7 @@ def index(request):
 
     return render(request, "assets/index.html", locals())
 
+
 @login_required
 def alist(request):
     allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'lixuesong', 'mabo']
@@ -31,14 +32,17 @@ def alist(request):
     assets = models.Asset.objects.all()
     return render(request, "assets/alist.html", locals())
 
+
 @login_required
 def dashboard(request):
     return HttpResponse("还没开发")
+
 
 @login_required
 def detail(request, asset_id):
     asset = get_object_or_404(models.Asset, pk=asset_id)
     return render(request, "assets/detail.html", locals())
+
 
 @login_required
 def add(request):
@@ -72,6 +76,7 @@ def add(request):
         service_name = models.Service.objects.get(name=request.POST.get("service_tags"))
         asset_obj.service_tags.add(service_name)
         return HttpResponseRedirect("/assets/alist")
+
 
 @login_required
 def edit(request, row_id):

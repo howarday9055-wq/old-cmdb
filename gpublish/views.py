@@ -3,15 +3,19 @@ from django.shortcuts import get_object_or_404
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
+from django.urls import reverse
+from django.core.mail import send_mail
+from django.contrib.auth.models import User
+from django.template import loader
+
 from assets.models import Asset
 from assets.models import Project
 from assets.models import IDC
 from gpublish import models
 from giant_autoops.settings import BASE_DIR
 from giant_autoops.settings import LOGGING
-from gpublish.tools import Mysql
-from gpublish.tools import run_task
 from gpublish.tools import rsync_distribute
+from gpublish.tools import allow_user_list
 
 import json
 import datetime
@@ -147,6 +151,13 @@ def update(request):
         d_version = request.POST.get("DeployVersion", None)[0:25]
         d_notes = request.POST.get("DeployNotes", None)
 
+        # 确保同一个项目版本号唯一性
+        exist_version_list = models.MarkRelease.objects.values_list("m_version").filter(m_project=d_project)
+        if len(exist_version_list) > 0 and d_version in exist_version_list[0][0]:
+            data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % d_version
+            url_publish_list = reverse("gpublish:list_publish", args=(d_project, ))
+            return render(request, "gpublish/update_result.html", locals())
+
         # 获取 git_url、 web_path
         git_url = Project.objects.values_list("git_url").filter(name=d_project)[0][0]
         web_path = Project.objects.values_list("web_path").filter(name=d_project)[0][0]
@@ -161,7 +172,108 @@ def update(request):
             author=request.user.username
         )
         insert_r.save()
-        return HttpResponseRedirect("/gpublish/list_publish/%s/" % d_project)
+
+        # 发邮件通知测试负责人
+        subject = "[测试审核] 项目：%s Git版本：%s" % (d_project, d_version)
+        url = request.get_host() + reverse("gpublish:list_publish", args=(d_project, ))
+        message = """测试审核
+        审核项目：%s
+        审核Git版本：%s
+        测试更新功能：%s
+        请访问 %s 测试审核提交审核批注""" % (d_project, d_version, d_notes, url)
+        from_email = "GiantAutoOps发布系统"
+        recipient_list = []
+        test_email_set = User.objects.values_list("email").filter(last_name="测试")   # 获取测试人员邮箱地址
+        for test_email in test_email_set:
+            recipient_list.append(test_email[0])
+        html_message = loader.render_to_string("email/notice_tester.html", {'project': d_project,
+                                                                            'version': d_version,
+                                                                            'comments': d_notes,
+                                                                            'url': url})
+        try:
+            logger.info("发邮件通知%s" % ','.join(recipient_list))
+            logger.info(message)
+            send_mail(subject, message, from_email,recipient_list, html_message=html_message)
+            logger.info("发邮件通知测试负责人...成功")
+        except Exception as e:
+            logger.error("发邮件通知测试负责人...失败，原因：%s" % e)
+        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(d_project, )))
+
+
+@login_required
+def test_review(request, version):
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+    if request.method == "GET":
+        if_test = models.MarkRelease.objects.values_list("if_test").filter(m_version=version)[0][0]
+        if not if_test:
+            review_ins = models.MarkRelease.objects.get(m_version=version)
+            return render(request, "gpublish/test_review.html", locals())
+
+    if request.method == "POST":
+        review_notes = request.POST.get("review_notes", None)
+        publish_notes = request.POST.get("publish_notes", None)
+        review_project = request.POST.get("check_project", None)
+        review_version = request.POST.get("check_version", None)
+        # 审核数据入数据库
+        m_version_ins = models.MarkRelease.objects.get(m_version=review_version)
+        insert_review = models.TestRelease(
+            test_version=m_version_ins,
+            test_name=request.user.username,
+            test_comment=review_notes
+        )
+        insert_review.save()
+        # 更改审核状态
+        try:
+            models.MarkRelease.objects.filter(m_version=review_version).update(if_test=True)
+            logger.info("测试状态更改为已审核！")
+        except Exception as e:
+            logger.error("测试状态更改...失败，原因：%s" % e)
+
+        # 发邮件通知运维负责人
+        subject = "[线上发布] 项目：%s Git版本：%s" % (review_project, review_version)
+        url = request.get_host() + reverse("gpublish:list_publish", args=(review_project,))
+        message = """线上发布
+        发布项目：%s
+        发布Git版本：%s
+        更新功能：%s
+        审核批注：%s
+        请访问 %s 线上发布执行发布任务""" % (review_project, review_version, publish_notes, review_notes, url)
+        from_email = "GiantAutoOps发布系统"
+        recipient_list = []
+        operator_name_set = Project.objects.values_list("comment").filter(name=review_project)  # 获取运维负责人中文名称
+        if len(operator_name_set) > 0:
+            name_list = operator_name_set[0][0].split(",")
+        for name in name_list:
+            email_set = User.objects.values_list("email").filter(first_name=name)
+            recipient_list.append(email_set[0][0])
+        html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
+                                                                            'version': review_version,
+                                                                            'comments': review_notes,
+                                                                            'publish_notes': publish_notes,
+                                                                            'url': url})
+        try:
+            logger.info("发邮件通知%s" % ",".join(recipient_list))
+            logger.info(message)
+            send_mail(subject, message, from_email, recipient_list, html_message=html_message)
+            logger.info("发邮件通知运维负责人...成功")
+        except Exception as e:
+            logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
+
+        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(review_project, )))
+
+
+def get_review_data(request,version):
+    review_ins = models.TestRelease.objects.get(test_version__m_version__exact=version)
+    test_user = review_ins.test_name
+    test_time = review_ins.test_time.strftime("%Y-%m-%d %H:%M:%S")
+    test_notes = review_ins.test_comment
+    data = {
+        "user": test_user,
+        "time": test_time,
+        "comment": test_notes
+    }
+    return HttpResponse(json.dumps(data))
 
 
 @login_required
@@ -181,7 +293,6 @@ def show_idc(request, project):
 def list_publish(request, project=None):
     # 待发布以及发布历史
     if not project:
-        allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
         if request.user.username not in allow_user_list:
             return render(request, "gpublish/403.html", {"username": request.user.username})
 
@@ -193,14 +304,28 @@ def list_publish(request, project=None):
 
 
 @login_required
-def show_history_logs(request, version, strtime):
+def show_sec_logs(request, project, version):
+    time_set = models.MarkRelease.objects.values_list("m_time").filter(m_version=version)
+    dt_stamp = time_set[0][0].strftime("%Y%m%d%H%M%S")
+    sec_logs_dir = "/data/giant/webdir/online_project/logs"
+    logs_file = "%s_%s_%s" % (project, version, dt_stamp)
+    logs_path = os.path.join(sec_logs_dir, logs_file)
+    try:
+        with open(logs_path, 'r') as f:
+            data = f.read()
+    except FileNotFoundError:
+        data = "没有日志！"
+    return HttpResponse(data)
+
+
+@login_required
+def show_all_logs(request, version, strtime):
     history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(m_time=strtime)[0][0]
     return HttpResponse(history_logs)
 
 
 @login_required
 def section_update(request, update_id):
-    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     referer = request.META.get("HTTP_REFERER")
@@ -312,7 +437,6 @@ def section_update(request, update_id):
 
 @login_required
 def do_update(request, update_id):
-    allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo']
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     referer = request.META.get('HTTP_REFERER')
@@ -499,12 +623,12 @@ def git_operation(project, version, git_url, web_base_dir):
             logger.error(res_chown.stderr.read().decode())
             logger.error(res_chmod.stderr.read().decode())
     else:
-        res_chown = subprocess.Popen("chown -R nobody. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        res_chown = subprocess.Popen("chown -R ptweb. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                      shell=True)
         if res_chown.wait() == 0:
-            logger.info("%s目录的权限修改为nobody...成功" % web_dir)
+            logger.info("%s目录的权限修改为ptweb[0755]...成功" % web_dir)
         else:
-            logger.error("%s目录的权限修改为nobody...失败" % web_dir)
+            logger.error("%s目录的权限修改为ptweb[0755]...失败" % web_dir)
             logger.error(res_chown.stdout.read().decode())
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
