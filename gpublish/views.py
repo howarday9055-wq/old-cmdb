@@ -16,6 +16,7 @@ from giant_autoops.settings import BASE_DIR
 from giant_autoops.settings import LOGGING
 from gpublish.tools import rsync_distribute
 from gpublish.tools import allow_user_list
+from gpublish.tools import allow_review_user
 from gpublish.task import sendemail
 
 import json
@@ -187,7 +188,6 @@ def update(request):
         test_email_set = User.objects.values_list("email").filter(last_name="测试")   # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
-        recipient_list.append("dengchao@ztgame.com")
         recipient_list.sort()
         recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  # 测试
@@ -208,7 +208,7 @@ def update(request):
 
 @login_required
 def test_review(request, version):
-    if request.user.username not in allow_user_list:
+    if request.user.username not in allow_review_user:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     if request.method == "GET":
         if_test = models.MarkRelease.objects.values_list("if_test").filter(m_version=version)[0][0]
