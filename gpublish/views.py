@@ -175,7 +175,7 @@ def update(request):
         insert_r.save()
 
         # 发邮件通知测试负责人
-        subject = "[测试邮件，请忽略][测试审核] 项目：%s Git版本：%s" % (d_project, d_version)
+        subject = "[请测试审核...] 项目：%s Git版本：%s" % (d_project, d_version)
         url = request.get_host() + reverse("gpublish:list_publish", args=(d_project, ))
         message = """测试审核
         审核项目：%s
@@ -237,7 +237,7 @@ def test_review(request, version):
             logger.error("测试状态更改...失败，原因：%s" % e)
 
         # 发邮件通知运维负责人
-        subject = "[测试邮件，请忽略][线上发布] 项目：%s Git版本：%s" % (review_project, review_version)
+        subject = "[请线上发布...] 项目：%s Git版本：%s" % (review_project, review_version)
         url = request.get_host() + reverse("gpublish:list_publish", args=(review_project,))
         message = """线上发布
         发布项目：%s
