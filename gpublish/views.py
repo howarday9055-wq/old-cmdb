@@ -16,6 +16,7 @@ from giant_autoops.settings import BASE_DIR
 from giant_autoops.settings import LOGGING
 from gpublish.tools import rsync_distribute
 from gpublish.tools import allow_user_list
+from gpublish.task import sendemail
 
 import json
 import datetime
@@ -174,7 +175,7 @@ def update(request):
         insert_r.save()
 
         # 发邮件通知测试负责人
-        subject = "[测试审核] 项目：%s Git版本：%s" % (d_project, d_version)
+        subject = "[测试邮件，请忽略][测试审核] 项目：%s Git版本：%s" % (d_project, d_version)
         url = request.get_host() + reverse("gpublish:list_publish", args=(d_project, ))
         message = """测试审核
         审核项目：%s
@@ -186,6 +187,10 @@ def update(request):
         test_email_set = User.objects.values_list("email").filter(last_name="测试")   # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
+        recipient_list.append("dengchao@ztgame.com")
+        recipient_list.sort()
+        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list = ["dengchao@ztgame.com", ]  # 测试
         html_message = loader.render_to_string("email/notice_tester.html", {'project': d_project,
                                                                             'version': d_version,
                                                                             'comments': d_notes,
@@ -193,7 +198,8 @@ def update(request):
         try:
             logger.info("发邮件通知%s" % ','.join(recipient_list))
             logger.info(message)
-            send_mail(subject, message, from_email,recipient_list, html_message=html_message)
+            # send_mail(subject, message, from_email,recipient_list, html_message=html_message)
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
             logger.info("发邮件通知测试负责人...成功")
         except Exception as e:
             logger.error("发邮件通知测试负责人...失败，原因：%s" % e)
@@ -231,7 +237,7 @@ def test_review(request, version):
             logger.error("测试状态更改...失败，原因：%s" % e)
 
         # 发邮件通知运维负责人
-        subject = "[线上发布] 项目：%s Git版本：%s" % (review_project, review_version)
+        subject = "[测试邮件，请忽略][线上发布] 项目：%s Git版本：%s" % (review_project, review_version)
         url = request.get_host() + reverse("gpublish:list_publish", args=(review_project,))
         message = """线上发布
         发布项目：%s
@@ -241,12 +247,16 @@ def test_review(request, version):
         请访问 %s 线上发布执行发布任务""" % (review_project, review_version, publish_notes, review_notes, url)
         from_email = "GiantAutoOps发布系统"
         recipient_list = []
-        operator_name_set = Project.objects.values_list("comment").filter(name=review_project)  # 获取运维负责人中文名称
-        if len(operator_name_set) > 0:
-            name_list = operator_name_set[0][0].split(",")
-        for name in name_list:
-            email_set = User.objects.values_list("email").filter(first_name=name)
-            recipient_list.append(email_set[0][0])
+        pro_ins = Project.objects.get(name=review_project)
+        # 获取相关开发人员邮箱
+        for dev in pro_ins.developer.all():
+            recipient_list.append(dev.email)
+        # 获取相关运维人员邮箱
+        for op in pro_ins.operator.all():
+            recipient_list.append(op.email)
+        recipient_list.sort()   # 按字母顺序排列
+        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list = ["dengchao@ztgame.com", ]  # 测试
         html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
                                                                             'version': review_version,
                                                                             'comments': review_notes,
@@ -255,7 +265,8 @@ def test_review(request, version):
         try:
             logger.info("发邮件通知%s" % ",".join(recipient_list))
             logger.info(message)
-            send_mail(subject, message, from_email, recipient_list, html_message=html_message)
+            # send_mail(subject, message, from_email, recipient_list, html_message=html_message)
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
             logger.info("发邮件通知运维负责人...成功")
         except Exception as e:
             logger.error("发邮件通知运维负责人...失败，原因：%s" % e)

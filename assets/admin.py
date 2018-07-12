@@ -45,8 +45,19 @@ class ServiceAdmin(admin.ModelAdmin):
 
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('name', 'cn_name', 'git_url', 'web_path', 'domain_name', 'port', 'section_ip', 'test_ip', 'comment')
-    search_fields = ('name', 'domain_name', 'cn_name', 'section_ip', 'test_ip', 'git_url', 'web_path', 'comment')
+    list_display = ('name', 'cn_name', 'git_url', 'web_path', 'domain_name', 'port', 'section_ip', 'test_ip',
+                    'show_operator_name', 'show_developer_name')
+    search_fields = ('name', 'domain_name', 'cn_name', 'section_ip', 'test_ip', 'git_url', 'web_path',
+                     'operator__first_name', 'developer__first_name')
+    filter_horizontal = ('operator', 'developer')
+
+    def show_operator_name(self, obj):
+        return [user.first_name for user in obj.operator.all()]
+    show_operator_name.short_description = "运维负责人"
+
+    def show_developer_name(self, obj):
+        return [user.first_name for user in obj.developer.all()]
+    show_developer_name.short_description = "开发负责人"
 
 
 admin.site.register(models.Asset, AssetAdmin)

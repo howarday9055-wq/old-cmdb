@@ -49,9 +49,9 @@
                             <td class="text-center project-name"><label class="label label-primary">{{ project.name }}</label></td>
                             <td class="text-center">{{ project.cn_name }}</td>
                             <td class="text-center">{{ project.domain_name }}:{{ project.port }}</td>
-                            <td class="text-center">{{ project.section_ip }}</td>
+                            <td class="text-center"><textarea readonly>{{ project.section_ip }}</textarea></td>
                             <td class="text-center">{{ project.test_ip }}</td>
-                            <td class="text-center">{{ project.comment|title }}</td>
+                            <td class="text-center">{{ project.comment }}</td>
                             <td class="text-center">
                                 <a href="{% url 'gpublish:list_publish' project.name %}">
                                     <button class="btn btn-primary publish-history">发布记录</button>

@@ -2,6 +2,7 @@
 from __future__ import unicode_literals
 
 from django.db import models
+from django.contrib.auth.models import User
 import django.utils.timezone as timezone
 
 # Create your models here.
@@ -90,7 +91,9 @@ class Project(models.Model):
     port = models.IntegerField(verbose_name="端口", blank=True, null=True)
     section_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
     test_ip = models.CharField(max_length=256, verbose_name="测试机器", blank=True, null=True)
-    comment = models.CharField(max_length=512, verbose_name="运维负责人", blank=True, null=True)
+    comment = models.CharField(max_length=512, verbose_name="运维", blank=True, null=True)
+    operator = models.ManyToManyField(User, related_name="operators", verbose_name="运维负责人", blank=True)
+    developer = models.ManyToManyField(User, related_name="developers", verbose_name="开发负责人", blank=True)
 
     def __str__(self):
         return self.name
