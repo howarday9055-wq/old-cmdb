@@ -3,6 +3,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
+from django.urls import reverse
 
 # Create your views here.
 
@@ -17,7 +18,7 @@ def login(request):
         user = authenticate(username=username, password=password)
         if user is not None:
             auth_login(request, user)
-            return HttpResponseRedirect("/assets/index/")
+            return HttpResponseRedirect(reverse('gpublish:project_list'))
         else:
             return render(request, "user_manage/login.html", {"message": "用户名或密码不正确"})
     return render(request, "user_manage/login.html")

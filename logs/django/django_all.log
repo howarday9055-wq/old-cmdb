@@ -1,0 +1,118 @@
+2018-07-16 11:17:32 [Dummy-1:139650276185856] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:17:32 [Dummy-1:139650276185856] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:17:33 [Dummy-1:139650276185856] [django.db.backends:91] [DEBUG] (0.001) SHOW FULL TABLES; args=None
+2018-07-16 11:17:33 [Dummy-1:139650276185856] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_migrations`.`app`, `django_migrations`.`name` FROM `django_migrations`; args=()
+2018-07-16 11:21:12 [Thread-2:139650162554624] [django.server:124] [INFO] "GET /logout HTTP/1.1" 301 0
+2018-07-16 11:21:12 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:21:12 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:21:12 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = '1w1uqsmz26uhmz8d8pmdfdmlpueue11h' AND `django_session`.`expire_date` > '2018-07-16 11:21:12.990699'); args=('1w1uqsmz26uhmz8d8pmdfdmlpueue11h', '2018-07-16 11:21:12.990699')
+2018-07-16 11:21:12 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 1; args=(1,)
+2018-07-16 11:21:12 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE `django_session`.`session_key` = '1w1uqsmz26uhmz8d8pmdfdmlpueue11h'; args=('1w1uqsmz26uhmz8d8pmdfdmlpueue11h',)
+2018-07-16 11:21:13 [Thread-3:139650162554624] [django.db.backends:91] [DEBUG] (0.001) DELETE FROM `django_session` WHERE `django_session`.`session_key` IN ('1w1uqsmz26uhmz8d8pmdfdmlpueue11h'); args=('1w1uqsmz26uhmz8d8pmdfdmlpueue11h',)
+2018-07-16 11:21:13 [Thread-3:139650162554624] [django.server:124] [INFO] "GET /logout/ HTTP/1.1" 302 0
+2018-07-16 11:21:13 [Thread-4:139650162554624] [django.server:124] [INFO] "GET /assets/index/ HTTP/1.1" 302 0
+2018-07-16 11:21:13 [Thread-5:139650162554624] [django.template:925] [DEBUG] Exception while resolving variable 'message' in template 'user_manage/login.html'.
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 882, in _resolve_lookup
+    current = current[bit]
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/context.py", line 87, in __getitem__
+    raise KeyError(key)
+KeyError: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 888, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(type(current), bit):
+AttributeError: type object 'RequestContext' has no attribute 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+ValueError: invalid literal for int() with base 10: 'message'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 903, in _resolve_lookup
+    (bit, current))  # missing attribute
+django.template.base.VariableDoesNotExist: Failed lookup for key [message] in "[{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: <function csrf.<locals>._get_val at 0x7f02d65769d8>>, 'request': <WSGIRequest: GET '/accounts/login/?next=/assets/index/'>, 'user': <SimpleLazyObject: <function AuthenticationMiddleware.process_request.<locals>.<lambda> at 0x7f02d6576620>>, 'perms': <django.contrib.auth.context_processors.PermWrapper object at 0x7f02d7172a58>, 'messages': <django.contrib.messages.storage.fallback.FallbackStorage object at 0x7f02d7167518>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}]"
+2018-07-16 11:21:13 [Thread-5:139650162554624] [django.server:124] [INFO] "GET /accounts/login/?next=/assets/index/ HTTP/1.1" 200 5122
+2018-07-16 11:21:17 [Thread-6:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:21:17 [Thread-6:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:21:17 [Thread-6:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'lvchen'; args=('lvchen',)
+2018-07-16 11:21:17 [Thread-6:139650162554624] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 200 5218
+2018-07-16 11:21:28 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:21:28 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:21:28 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'lvchen'; args=('lvchen',)
+2018-07-16 11:21:29 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT (1) AS `a` FROM `django_session` WHERE `django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb' LIMIT 1; args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb',)
+2018-07-16 11:21:29 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES ('c0mxs8481g0q4awjv4iwfusfkzhz00bb', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-30 11:21:29.003332'); args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb', 'MzQ2ODYzODQ3NzdiMGIzZjM2ODljZWQ3YTU3OTg1MjU1Mzc4Y2ZhMzp7fQ==', '2018-07-30 11:21:29.003332')
+2018-07-16 11:21:29 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) UPDATE `auth_user` SET `last_login` = '2018-07-16 11:21:29.022868' WHERE `auth_user`.`id` = 13; args=('2018-07-16 11:21:29.022868', 13)
+2018-07-16 11:21:29 [Thread-7:139650162554624] [django.db.backends:91] [DEBUG] (0.000) UPDATE `django_session` SET `session_data` = 'YmFmZmY4MTA5NDI0MjU1NGVlMzQyNjQ3YzI2ZjhkMmVkYmQ1ZmE0Yzp7Il9hdXRoX3VzZXJfaWQiOiIxMyIsIl9hdXRoX3VzZXJfYmFja2VuZCI6ImRqYW5nby5jb250cmliLmF1dGguYmFja2VuZHMuTW9kZWxCYWNrZW5kIiwiX2F1dGhfdXNlcl9oYXNoIjoiY2QyZmMxZmQ3ZGI4ZDFlY2FmOTIwZDAxOTcyMjJmYjQ5MDBhNjZkOSJ9', `expire_date` = '2018-07-30 11:21:29.049174' WHERE `django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb'; args=('YmFmZmY4MTA5NDI0MjU1NGVlMzQyNjQ3YzI2ZjhkMmVkYmQ1ZmE0Yzp7Il9hdXRoX3VzZXJfaWQiOiIxMyIsIl9hdXRoX3VzZXJfYmFja2VuZCI6ImRqYW5nby5jb250cmliLmF1dGguYmFja2VuZHMuTW9kZWxCYWNrZW5kIiwiX2F1dGhfdXNlcl9oYXNoIjoiY2QyZmMxZmQ3ZGI4ZDFlY2FmOTIwZDAxOTcyMjJmYjQ5MDBhNjZkOSJ9', '2018-07-30 11:21:29.049174', 'c0mxs8481g0q4awjv4iwfusfkzhz00bb')
+2018-07-16 11:21:29 [Thread-7:139650162554624] [django.server:124] [INFO] "POST /login/ HTTP/1.1" 302 0
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb' AND `django_session`.`expire_date` > '2018-07-16 11:21:29.081886'); args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb', '2018-07-16 11:21:29.081886')
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 13; args=(13,)
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-16 11:21:29 [Thread-8:139650162554624] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 78242
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb' AND `django_session`.`expire_date` > '2018-07-16 11:21:32.046863'); args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb', '2018-07-16 11:21:32.046863')
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 13; args=(13,)
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.request:135] [ERROR] Internal Server Error: /assets/alist/
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 507, in parse
+    compile_func = self.tags[command]
+KeyError: "url'gpublish:project_list'"
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/exception.py", line 41, in inner
+    response = get_response(request)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/base.py", line 187, in _get_response
+    response = self.process_exception_by_middleware(e, request)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/core/handlers/base.py", line 185, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "/home/frank/project/giant_autoops/giant_autoops/assets/views.py", line 30, in alist
+    return render(request, "gpublish/403.html", {"username": request.user.username})
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/shortcuts.py", line 30, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/loader.py", line 67, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/loader.py", line 21, in get_template
+    return engine.get_template(template_name)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/backends/django.py", line 39, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/engine.py", line 162, in get_template
+    template, origin = self.find_template(template_name)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/engine.py", line 136, in find_template
+    name, template_dirs=dirs, skip=skip,
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/loaders/base.py", line 44, in get_template
+    contents, origin, origin.template_name, self.engine,
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 191, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 230, in compile_nodelist
+    return parser.parse()
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 509, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "/home/frank/project/giant_autoops/lib/python3.6/site-packages/django/template/base.py", line 571, in invalid_block_tag
+    "or load this tag?" % (token.lineno, command)
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 14: 'url'gpublish:project_list''. Did you forget to register or load this tag?
+2018-07-16 11:21:32 [Thread-9:139650162554624] [django.server:124] [ERROR] "GET /assets/alist/ HTTP/1.1" 500 148553
+2018-07-16 11:22:06 [Thread-10:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:22:06 [Thread-10:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:22:06 [Thread-10:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb' AND `django_session`.`expire_date` > '2018-07-16 11:22:06.220466'); args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb', '2018-07-16 11:22:06.220466')
+2018-07-16 11:22:06 [Thread-10:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 13; args=(13,)
+2018-07-16 11:22:06 [Thread-10:139650162554624] [django.server:124] [INFO] "GET /assets/alist/ HTTP/1.1" 200 3939
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'c0mxs8481g0q4awjv4iwfusfkzhz00bb' AND `django_session`.`expire_date` > '2018-07-16 11:22:07.507057'); args=('c0mxs8481g0q4awjv4iwfusfkzhz00bb', '2018-07-16 11:22:07.507057')
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 13; args=(13,)
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.db.backends:91] [DEBUG] (0.001) SELECT `assets_project`.`id`, `assets_project`.`name`, `assets_project`.`git_url`, `assets_project`.`web_path`, `assets_project`.`domain_name`, `assets_project`.`cn_name`, `assets_project`.`port`, `assets_project`.`section_ip`, `assets_project`.`test_ip`, `assets_project`.`comment` FROM `assets_project`; args=()
+2018-07-16 11:22:07 [Thread-11:139650162554624] [django.server:124] [INFO] "GET /gpublish/all/project_list/ HTTP/1.1" 200 78242
