@@ -4,6 +4,9 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.urls import reverse
+from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+import json
 
 # Create your views here.
 
@@ -27,3 +30,13 @@ def login(request):
 def logout(request):
     auth_logout(request)
     return HttpResponseRedirect(request.META.get("HTTP_REFERER", "/"))
+
+@login_required
+def get_username(request):
+    username = request.user.username
+    user_ins = User.objects.get(username=username)
+    user_dict = {
+        "name_cn": user_ins.first_name,
+        "name_en": user_ins.username,
+    }
+    return HttpResponse(json.dumps(user_dict))

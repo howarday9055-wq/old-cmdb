@@ -25,9 +25,14 @@
                 </tr>
             </table>
 
-            <pre id="loadData"></pre>
+            <hr>
+            <div id="loadData">
+                <p style="color:green;font-weight:bold;">{{ data1 }}</p>
+                <p>{{ data2 }}</p>
+                <p><textarea rows="10" cols="100" readonly>{{ data3 }}</textarea></p>
+            </div>
             <pre class="hidden">
-                {{ data }}
+                {{ data4 }}
             </pre>
         </div>
     </div>
@@ -37,20 +42,18 @@
 {% block script %}
 <script>
     $(document).ready(function () {
+        var textarea_obj = $("#loadData textarea");
+        if (textarea_obj.text() == ""){
+            textarea_obj.remove();
+        }
         var data = $(".hidden").html();
         var data_list = data.split("\n");
         $.each(data_list, function(index, element){
             if(element.search("成功") != -1) {
-                element = '<p style="color: green">' + element.trim() + '</p>'
-            }
-            else if(element.search("HEAD is now at") != -1) {
                 element = '<p style="color:green;font-weight:bold;">' + element.trim() + '</p>'
             }
             else if(element.search("失败") != -1) {
-                element = '<p style="color: red">' + element.trim() + '</p>'
-            }
-            else {
-                element = '<p>' + element.trim() + '</p>'
+                element = '<p style="color:red;font-weight:bold;">' + element.trim() + '</p>'
             }
             $("#loadData").append(element)
         });

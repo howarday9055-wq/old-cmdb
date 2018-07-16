@@ -29,4 +29,5 @@ urlpatterns = [
     url(r'^accounts/login/$', views.login),
     url(r'^change-password/$', auth_views.PasswordChangeView.as_view(template_name="user_manage/password_change_form.html"), name="password_change"),
     url(r'^password_change/done/$', auth_views.PasswordChangeDoneView.as_view(template_name="user_manage/password_change_done.html"), name="password_change_done"),
+    url(r'^get_username/$', views.get_username, name="get_username"),
 ]

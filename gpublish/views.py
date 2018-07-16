@@ -54,7 +54,7 @@ def test_update(request):
         git_url = Project.objects.values_list("git_url").filter(name=test_project)[0][0]
         web_path = Project.objects.values_list("web_path").filter(name=test_project)[0][0]
 
-        # 获取灰度机器
+        # 获取测试机器
         servers_test = []
         server_test = Project.objects.values_list("test_ip").filter(name=test_project)[0][0]
         servers_test.append(server_test)
@@ -111,6 +111,7 @@ def test_update(request):
                 logger.error("同步[%s]代码到[%s]机器...失败" % (test_project, rsync_output['server']))
                 logger.error(rsync_output['result'])
         data = git_data['git_head'] + rsync_result
+        servers_str = ",".join(servers_test)
 
         # 获取测试机器的机房
         pro = Project.objects.get(name=test_project)
@@ -183,14 +184,14 @@ def update(request):
         审核Git版本：%s
         测试更新功能：%s
         请访问 %s 测试审核提交审核批注""" % (d_project, d_version, d_notes, url)
-        from_email = "GiantAutoOps发布系统"
+        from_email = "GiantAutoOps发布系统 <dengchao@ztgame.com>"
         recipient_list = []
         test_email_set = User.objects.values_list("email").filter(last_name="测试")   # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
         recipient_list.sort()
         recipient_list.append("YDPTJSZ@ztgame.com")
-        # recipient_list = ["dengchao@ztgame.com", ]  # 测试
+        # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_tester.html", {'project': d_project,
                                                                             'version': d_version,
                                                                             'comments': d_notes,
@@ -245,7 +246,7 @@ def test_review(request, version):
         更新功能：%s
         审核批注：%s
         请访问 %s 线上发布执行发布任务""" % (review_project, review_version, publish_notes, review_notes, url)
-        from_email = "GiantAutoOps发布系统"
+        from_email = "GiantAutoOps发布系统 <dengchao@ztgame.com>"
         recipient_list = []
         pro_ins = Project.objects.get(name=review_project)
         # 获取相关开发人员邮箱
@@ -256,7 +257,7 @@ def test_review(request, version):
             recipient_list.append(op.email)
         recipient_list.sort()   # 按字母顺序排列
         recipient_list.append("YDPTJSZ@ztgame.com")
-        # recipient_list = ["dengchao@ztgame.com", ]  # 测试
+        # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
                                                                             'version': review_version,
                                                                             'comments': review_notes,
@@ -442,6 +443,46 @@ def section_update(request, update_id):
             f.write(rsync_data.encode("utf-8"))                              # 将bytes类型转换成字符串类型
             f.write("\n".encode("utf-8"))
 
+        # 灰度发布结果邮件通知
+        subject = "[线上灰度发布完成...] 项目：%s Git版本：%s" % (sec_project, sec_version)
+        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=sec_version)[0][0]
+        review_notes = models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=sec_version)[0][0]
+        message = """线上发布
+        发布项目：%s
+        发布Git版本：%s
+        更新功能：%s
+        审核批注：%s
+        灰度机器：%s""" % (sec_project, sec_version, publish_notes, review_notes, servers_section)
+        from_email = "GiantAutoOps发布系统 <dengchao@ztgame.com>"
+        recipient_list = []
+        pro_ins = Project.objects.get(name=sec_project)
+        # 获取相关开发人员邮箱
+        for dev in pro_ins.developer.all():
+            recipient_list.append(dev.email)
+        # 获取相关运维人员邮箱
+        for op in pro_ins.operator.all():
+            recipient_list.append(op.email)
+        recipient_list.sort()  # 按字母顺序排列
+        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
+        html_message = loader.render_to_string("email/publish_done.html", {'project': sec_project,
+                                                                           'version': sec_version,
+                                                                           'comments': review_notes,
+                                                                           'publish_notes': publish_notes,
+                                                                           'servers': servers_section})
+        try:
+            logger.info("发邮件通知%s" % ",".join(recipient_list))
+            logger.info(message)
+            # send_mail(subject, message, from_email, recipient_list, html_message=html_message)
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
+            logger.info("发邮件通知运维负责人...成功")
+        except Exception as e:
+            logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
+
+        data1 = git_data['git_head']
+        data2 = hint
+        data3 = rsync_result_list[0]
+        data4 = rsync_data
         data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
         return render(request, "gpublish/sec_result.html", locals())
 
@@ -550,6 +591,46 @@ def do_update(request, update_id):
             except Exception as e:
                 logger.error("发布状态更改...失败，原因：%s" % e)
 
+        # 全量发布结果邮件通知
+        subject = "[线上全量发布完成...] \n项目：%s \nGit版本：%s" % (do_project, do_version)
+        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=do_version)[0][0]
+        review_notes = models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=do_version)[0][0]
+        message = """线上发布
+        发布项目：%s
+        发布Git版本：%s
+        更新功能：%s
+        审核批注：%s
+        全量机器：%s""" % (do_project, do_version, publish_notes, review_notes, servers_online)
+        from_email = "GiantAutoOps发布系统 <dengchao@ztgame.com>"
+        recipient_list = []
+        pro_ins = Project.objects.get(name=do_project)
+        # 获取相关开发人员邮箱
+        for dev in pro_ins.developer.all():
+            recipient_list.append(dev.email)
+        # 获取相关运维人员邮箱
+        for op in pro_ins.operator.all():
+            recipient_list.append(op.email)
+        recipient_list.sort()  # 按字母顺序排列
+        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
+        html_message = loader.render_to_string("email/publish_done.html", {'project': do_project,
+                                                                           'version': do_version,
+                                                                           'comments': review_notes,
+                                                                           'publish_notes': publish_notes,
+                                                                           'servers': servers_online})
+        try:
+            logger.info("发邮件通知%s" % ",".join(recipient_list))
+            logger.info(message)
+            # send_mail(subject, message, from_email, recipient_list, html_message=html_message)
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
+            logger.info("发邮件通知运维负责人...成功")
+        except Exception as e:
+            logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
+
+        data1 = git_data['git_head']
+        data2 = hint
+        data3 = rsync_result_list[0]
+        data4 = rsync_data
         data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
         return render(request, "gpublish/result.html", locals())
 
