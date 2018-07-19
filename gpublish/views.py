@@ -719,12 +719,10 @@ def git_operation(project, version, git_url, web_base_dir):
     else:
         res_chown = subprocess.Popen("chown -R ptweb. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                      shell=True)
-        res_chmod = subprocess.Popen("chmod -R 0755 %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                     shell=True)
-        if res_chown.wait() == 0 and res_chmod.wait() == 0:
-            logger.info("%s目录的权限修改为ptweb[0755]...成功" % web_dir)
+        if res_chown.wait() == 0:
+            logger.info("%s目录的权限修改为ptweb...成功" % web_dir)
         else:
-            logger.error("%s目录的权限修改为ptweb[0755]...失败" % web_dir)
+            logger.error("%s目录的权限修改为ptweb...失败" % web_dir)
             logger.error(res_chown.stdout.read().decode())
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
