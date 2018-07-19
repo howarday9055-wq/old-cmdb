@@ -379,6 +379,7 @@ def section_update(request, update_id):
             with open(exclude_project_file, 'a') as f:
                 f.write(".git\n")
                 f.write(".svn\n")
+                f.write(".gitignore\n")
             logger.info("创建%s项目exclude文件%s" % (sec_project, exclude_project_file))
 
         # 拉取代码
@@ -531,6 +532,7 @@ def do_update(request, update_id):
             with open(exclude_project_file, 'a') as f:
                 f.write(".git\n")
                 f.write(".svn\n")
+                f.write(".gitignore\n")
             logger.info("创建%s项目exclude文件%s" % (do_project, exclude_project_file))
         #
         remote_web_dir = web_path
@@ -717,7 +719,9 @@ def git_operation(project, version, git_url, web_base_dir):
     else:
         res_chown = subprocess.Popen("chown -R ptweb. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                      shell=True)
-        if res_chown.wait() == 0:
+        res_chmod = subprocess.Popen("chmod -R 0755 %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                     shell=True)
+        if res_chown.wait() == 0 and res_chmod.wait() == 0:
             logger.info("%s目录的权限修改为ptweb[0755]...成功" % web_dir)
         else:
             logger.error("%s目录的权限修改为ptweb[0755]...失败" % web_dir)
