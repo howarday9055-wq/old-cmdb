@@ -87,6 +87,7 @@ class Project(models.Model):
     git_url = models.URLField(max_length=256, verbose_name="代码仓库地址", blank=True)
     web_path = models.CharField(max_length=256, verbose_name="代码本地地址", blank=True)
     domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True)
+    domain_type = models.CharField(max_length=32, verbose_name="运营商", blank=True, null=True)
     cn_name = models.CharField(max_length=256, verbose_name="项目简介", blank=True, null=True)
     port = models.IntegerField(verbose_name="端口", blank=True, null=True)
     section_ip = models.CharField(max_length=256, verbose_name="灰度机器", blank=True, null=True)
