@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
 <style>
     button {
         width: 85px;
@@ -180,6 +183,7 @@
 {% endblock %}
 
 {% block script %}
+<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#publish_table").DataTable({

@@ -894,3 +894,37 @@ service-api/module/Beacon.php
         审核批注：通过
         全量机器：['172.28.6.128', '172.28.6.129']
 2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:628] [INFO] 发邮件通知运维负责人...成功
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:686] [INFO] 执行git pull操作
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:688] [INFO] Updating b0ae511..8635d43
+Fast-forward
+ module/Beacon.php | 106 ++++++++++++++++++++++++------------------------------
+ 1 file changed, 46 insertions(+), 60 deletions(-)
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:692] [INFO] 执行git reset操作
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:729] [INFO] 版本号写入GVersion.txt
+2018-07-27 16:47:40 [Thread-4:140371073955584] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:564] [INFO] service-api/
+service-api/GVersion.txt
+service-api/module/
+service-api/module/Beacon.php
+
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:564] [INFO] service-api/
+service-api/GVersion.txt
+service-api/module/
+service-api/module/Beacon.php
+
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-27 16:47:41 [Thread-4:140371073955584] [gpublish:628] [INFO] 发邮件通知运维负责人...成功

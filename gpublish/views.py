@@ -724,6 +724,13 @@ def git_operation(project, version, git_url, web_base_dir):
         else:
             logger.error("%s目录的权限修改为ptweb...失败" % web_dir)
             logger.error(res_chown.stdout.read().decode())
+    # 记录版本号
+    version_path = os.path.join(web_dir, "GVersion.txt")
+    logger.info("版本号写入GVersion.txt")
+    with open(version_path, "w") as f:
+        f.write(version)
+        f.write("\n")
+
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
 

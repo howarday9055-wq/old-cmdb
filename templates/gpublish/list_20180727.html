@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布列表{% endblock %}
+
+{% block css %}
+<!-- DataTables 1.10.7 -->
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+<style>
+    button {
+        width: 85px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header">
+    <h1>
+        发布列表
+        <small>assets list</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">发布列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+
+            <div class="box">
+                <div class="box-body">
+                    <table id="publish_table" class="display table table-bordered table-hover" style="width:100%;">
+                        <thead>
+                        <tr>
+                            <th class="text-center">审核详情</th>
+                            <th class="text-center">发布项目</th>
+                            <th class="text-center">发布版本</th>
+                            <th class="text-center">提交时间</th>
+                            <th class="text-center">提交者</th>
+                            <th class="text-center">是否测试</th>
+                            <th class="text-center">是否灰度</th>
+                            <th class="text-center">灰度发布者</th>
+                            <th class="text-center">是否发布</th>
+                            <th class="text-center">全量发布者</th>
+                            <td class="text-center">操作</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for publish in publishs %}
+                        <tr id="release_list">
+                            <!--<td class="text-center">{{ forloop.counter }}</td>-->
+                            <td class="text-center details-control"></td>
+                            <td class="text-center publish-project">{{ publish.m_project }}</td>
+                            <td class="text-center publish-version">{{ publish.m_version }}</td>
+                            <td class="text-center post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
+                            <td class="text-center">{{ publish.author | title }}</td>
+                            <td class="if-test">{{ publish.if_test }}</td>
+
+                            {% if not publish.if_test %}
+                            <td class="text-green text-bold text-center if-section">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-green text-bold text-center if-online">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-center">
+                                <a href="{% url 'gpublish:test_review' publish.m_version %}">
+                                    <button class="btn btn-warning">测试审核</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-warning" disabled>灰度发布</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-warning" disabled>全量发布</button>
+                                </a>
+                            </td>
+                            {% else %}
+                            {% if not publish.if_section %}
+                            <td class="text-green text-bold text-center if-section">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-green text-bold text-center if-online">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-center">
+                                <span>
+                                    <button class="btn btn-primary">审核通过</button>
+                                </span>
+                                |
+                                <a href="{% url 'gpublish:section_update' publish.id %}">
+                                    <button class="btn btn-warning">灰度发布</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-warning" disabled>全量发布</button>
+                                </a>
+                            </td>
+                            {% elif publish.if_section and not publish.if_online %}
+                            <td class="text-gray text-bold text-center if-section">是</td>
+                            <td class="text-center">{{ publish.sec_publisher|title }}</td>
+                            <td class="text-green text-bold text-center if-online">否</td>
+                            <td class="text-center">无</td>
+                            <td class="text-center">
+                                <span>
+                                    <button class="btn btn-primary">审核通过</button>
+                                </span>
+                                |
+                                <span>
+                                    <button class="btn btn-primary" data-toggle="modal" data-target="#ViewSecLogs">灰度日志</button>
+                                </span>
+                                |
+                                <a href="{% url 'gpublish:do_update' publish.id %}">
+                                    <button class="btn btn-warning">全量发布</button>
+                                </a>
+                            </td>
+                            {% elif publish.if_section and publish.if_online %}
+                            <td class="text-gray text-bold text-center if-section">是</td>
+                            <td class="text-center">{{ publish.sec_publisher|title }}</td>
+                            <td class="text-gray text-bold text-center if-online">是</td>
+                            <td class="text-center">{{ publish.full_publisher|title }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'gpublish:do_update' publish.id %}">
+                                    <button class="btn btn-primary">全量回滚</button>
+                                </a>
+                                |
+                                <button class="btn btn-primary" data-toggle="modal" data-target="#ViewSecLogs">灰度日志</button>
+                                |
+                                <button class="btn btn-primary" data-toggle="modal" data-target="#ViewAllLogs">全量日志</button>
+                            </td>
+                            {% endif %}
+                            {% endif %}
+                        </tr>
+                        {% empty %}
+                        <tr>没有数据</tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> <!-- ./box -->
+        </div> <!-- ./col-xs-12 -->
+    </div>
+</section>
+
+<!-- 查看灰度日志 -->
+<div class="modal fade" id="ViewSecLogs" tabindex="-1" role="dialog" aria-labelledby="SecLogsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
+                <h3 class="modal-title" id="SecLogsLabel" style="text-align:center;">
+                    查看灰度日志
+                </h3>
+            </div> <!-- /.modal-header -->
+            <textarea class="autosize-transition form-control" id="SecLogs" rows="15" cols="50" name="notes" readonly></textarea>
+            <div class="modal-body">
+            </div> <!-- /.modal-body -->
+        </div> <!-- /.modal-content -->
+    </div> <!-- /.modal-dialog -->
+</div> <!-- /.modal -->
+
+<!-- 查看全量日志 -->
+<div class="modal fade" id="ViewAllLogs" tabindex="-1" role="dialog" aria-labelledby="AllLogsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
+                <h3 class="modal-title" id="AllLogsLabel" style="text-align:center;">
+                    查看全量日志
+                </h3>
+            </div> <!-- /.modal-header -->
+            <textarea class="autosize-transition form-control" id="AllLogs" rows="15" cols="50" name="notes" readonly></textarea>
+            <div class="modal-body">
+            </div> <!-- /.modal-body -->
+        </div> <!-- /.modal-content -->
+    </div> <!-- /.modal-dialog -->
+</div> <!-- /.modal -->
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#publish_table").DataTable({
+            "scrollX": true,
+            "paging": true,       <!-- 允许分页 -->
+            "pagingType": "full_numbers",
+            "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+            "searching": true,    <!-- 允许内容搜索 -->
+            "ordering": true,     <!-- 允许排序 -->
+            "info": true,         <!-- 显示信息 -->
+            "bAutoWidth": false,
+            "language": {
+                "search": "搜索: ",
+                "lengthMenu": "显示 _MENU_ 条",
+                "zeroRecords": "没有您要搜索的内容",
+                "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                "infoEmpty": "记录数为0",
+                "infoFiltered": "(全部记录数 _MAX_ 条)",
+                "infoPostFix": "",
+                "paginate": {
+                    "sFirst": "第一页",
+                    "sPrevious": "上一页",
+                    "sNext": "下一页",
+                    "sLast": "最后一页"
+                }
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $(".if-test").each(function() {
+            if($(this).text() == "True") {
+                $(this).addClass("text-center text-gray text-bold");
+                $(this).text("是");
+            }
+            else if($(this).text() == "False") {
+                $(this).addClass("text-center text-green text-bold");
+                $(this).text("否");
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $("#publish_table button[data-target='#ViewAllLogs']").on('click', function() {
+            var version = $(this).closest("tr").find(".publish-version").text();
+            var strtime = $(this).closest("tr").find(".post-time").text();
+
+            var get_url = "/gpublish/show_all_logs/" + version + "/" + strtime;
+            $.ajax({
+                url: get_url,
+                type: "GET",
+                success: function(data) {
+                    if(data) {
+                        //alert(data);
+                        $("#AllLogs").text(data);
+                    }
+                },
+                error: function(xhr) {
+                    var data = "错误提示:" + xhr.status + " " + xhr.statusText;
+                    $("#AllLogs").text(data);
+                }
+            });
+        });
+        $("#publish_table button[data-target='#ViewSecLogs']").on('click', function() {
+            var project = $(this).closest("tr").find(".publish-project").text();
+            var version = $(this).closest("tr").find(".publish-version").text();
+            var get_url = "/gpublish/show_sec_logs/" + project + "/" + version;
+            $.ajax({
+                url: get_url,
+                type: "GET",
+                success: function(data) {
+                    if(data) {
+                        $("#SecLogs").text(data);
+                    }
+                },
+                error: function(xhr) {
+                    var data = "错误提示:" + xhr.status + " " + xhr.statusText;
+                    $("#SecLogs").text(data);
+                }
+            });
+        });
+    });
+</script>
+<script>
+    function format(data) {
+        return "<table cellpadding='5' cellspacing='5' style='padding-left:50px;width:550px;height:100px;font-size:18px;'>" +
+                "<tr>" +
+                    "<td>测试人员: </td>" +
+                    "<td style='text-transform:capitalize;'>" + data.user + "</td>" +
+                "</tr>" +
+                "<tr>" +
+                    "<td>测试时间: </td>" +
+                    "<td>" + data.time + "</td>" +
+                "</tr>" +
+                "<tr>" +
+                    "<td>测试说明: </td>" +
+                     "<td><textarea class='autosize-transition form-control' rows='8' cols='45' name='review_notes' readonly>" + data.comment + "</textarea></td>" +
+                "</tr>" +
+                "</table>";
+    }
+
+    $(document).ready(function() {
+        var table = $("#publish_table").DataTable();
+        $("#publish_table").on("click", "td.details-control", function() {
+            var tr = $(this).closest("tr");
+            var row = table.row(tr);
+            if(row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass("shown");
+            }
+            else {
+                var version = row.data()[2];
+                $.ajax({
+                    url: "/gpublish/get_review_data/" + version,
+                    type: "GET",
+                    dataType: "json",
+                    success: function(data){
+                        if(data){
+                            row.child(format(data)).show();
+                            tr.addClass("shown");
+                        }
+                    },
+                    error: function(xhr){
+                        var error = xhr.status + " " + xhr.statusText;
+                        row.child(format(error)).show();
+                        tr.addClass("shown");
+                    }
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}
