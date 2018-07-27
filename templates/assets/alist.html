@@ -7,7 +7,7 @@
 <!-- DataTables 1.10.7 -->
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
-
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/semantic.min.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="box-body">
-                    <table id="assets_table" class="display table table-bordered table-hover" style="width:100%;">
+                    <table id="assets_table" class="ui celled table" style="width:100%;">
                         <thead>
                         <tr>
                             <th class="text-center">序号</th>
@@ -260,7 +260,13 @@
               "searching": true,    <!-- 允许内容搜索 -->
               "ordering": true,     <!-- 允许排序 -->
               "info": true,         <!-- 显示信息 -->
-              "bAutoWidth": false,
+              "autoWidth": false,
+              "columnDefs": [
+                {
+                    targets: "text-center",
+                    className: "center aligned"
+                }
+            ],
               "language": {
                   "search": "搜索: ",
                   "lengthMenu": "显示 _MENU_ 条",

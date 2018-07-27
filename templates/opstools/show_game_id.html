@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}游戏ID列表{% endblock %}
+
+{% block css %}
+<!-- DataTables 1.10.7 -->
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/semantic.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+<style>
+    .fancybox-slide--iframe .fancybox-content {
+        width: 600px;
+        height: 400px;
+        max-width: 80%;
+        max-height: 80%;
+        margin: 0;
+        background: #191919;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header">
+    <h1>
+        游戏ID
+        <small>game_id list</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">游戏ID列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+
+            <div class="box">
+                <div class="box-header">
+                    <h3 class="box-title">游戏ID列表</h3>
+                </div>
+
+                <div class="box-body">
+                    <table id="game-id-table" data-url="{% url 'opstools:get_game_data' %}" class="ui celled table" style="width:100%;">
+                        <thead>
+                        <tr>
+                            <th class="text-center">游戏ID</th>
+                            <th class="text-center">游戏名称</th>
+                            <th class="text-center">备注</th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>  <!-- box-body -->
+            </div>  <! -- box -->
+        </div>  <! -- col -->
+    </div>  <! -- row -->
+</section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/datatables/dataTables.select.min.js' %}"></script>
+<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+
+<script>
+    $(document).ready(function() {
+        var url = $("#game-id-table").attr("data-url");
+        $("#game-id-table").DataTable({
+            "ajax": url,
+            "columns": [
+                {"data": "game_id"},
+                {"data": "game_name"},
+                {"data": "comments"}
+            ],
+            "order": [[ 0, "asc"]],
+            statSave: true,
+            "pagingType": "full_numbers",
+            "autoWidth": false,
+            "scrollX": true,
+            "columnDefs": [
+                {
+                    targets: [0,1,2],
+                    className: "center aligned"
+                }
+            ],
+            "language": {
+                  "search": "搜索: ",
+                  "lengthMenu": "显示 _MENU_ 条",
+                  "zeroRecords": "没有您要搜索的内容",
+                  "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                  "infoEmpty": "记录数为0",
+                  "infoFiltered": "(全部记录数 _MAX_ 条)",
+                  "infoPostFix": "",
+                  "paginate": {
+                      "sFirst": "第一页",
+                      "sPrevious": "上一页",
+                      "sNext": "下一页",
+                      "sLast": "最后一页"
+                  }
+            }
+        });
+        var table = $("#game-id-table").DataTable();
+
+        $("#game-id-table tbody").on('click', 'tr', function() {
+            if ($(this).hasClass("selected")){
+                $(this).removeClass("selected");
+                $(".edit_game_id").attr("disabled", "true");
+                $(".del_game_id").attr("disabled", "true");
+            }
+            else {
+                table.$('tr.selected').removeClass("selected");
+                $(this).addClass("selected");
+                $(".edit_game_id").removeAttr("disabled");
+                $(".del_game_id").removeAttr("disabled");
+                // 编辑
+                var tr_obj = $("tbody tr.selected");
+                var gameid = table.row(tr_obj).data()["game_id"];
+                $(".edit_game_id").attr({
+                    "data-src": "/opstools/edit_game_id/" + gameid + "/",
+                    "data-type": "iframe"
+                });
+            }
+        });
+
+        $('#game-id-table_filter').append(' <a data-fancybox class="btn btn-primary add_game_id">新增</a>');
+        $('#game-id-table_filter').append(' <button data-fancybox class="btn btn-default edit_game_id fancybox">编辑</button>');
+        $('#game-id-table_filter').append(' <button class="btn btn-default del_game_id">删除</button>');
+
+        // Add uses data attributes
+        $(".add_game_id").attr({
+            "href": "{% url 'opstools:add_game_id' %}",
+            "data-type": "iframe",
+            "data-small-btn": "true",
+            "data-iframe": '{"preload": false}'
+        });
+
+        // Edit uses .fancybox() method
+        $(".fancybox").fancybox({
+            toolbar: false,
+            smallBtn: true,
+            iframe: {
+                preload: false
+            }
+        });
+
+        // 执行删除
+        $("button.del_game_id").on('click', function () {
+            var tr_obj = $("tbody tr.selected");
+            var gameid = table.row(tr_obj).data()["game_id"];
+            event.preventDefault();
+            // 这一步是多余的，mark下此插件的继承
+            const swalWithBootstrapButtons = swal.mixin({
+                confirmButtonClass: 'btn btn-success',  // buttonsStyling=>true时，不生效
+                cancelButtonClass: 'btn btn-danger',    // buttonsStyling=>true时，不生效
+                buttonsStyling: true
+            });
+            swalWithBootstrapButtons({
+                title: '确定删除吗？',
+                text: '你将无法恢复它！',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '确定删除！',
+                cancelButtonText: '取消删除！'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: "/opstools/del_game_id/" + gameid + "/",
+                        type: "GET",
+                        success: function(result){
+                            swal({
+                                title: "删除成功",
+                                text: result['message'],
+                                type: "success"
+                            }).then((result) => {
+                                if(result.value){
+                                    window.location.reload();
+                                }
+                            })
+                        },
+                        error: function(xhr){
+                            swal({
+                                title: "删除失败",
+                                text: "错误提示：" + "[" + xhr.status + "]" + xhr.statusText,
+                                type: "error"
+                            })
+                        }
+                    });
+                }
+                else if (result.dismiss === swal.DismissReason.cancel)
+                    // Read more about handling dismissals
+                {
+                    swal({
+                        title: "已取消",
+                        text: "",
+                        type: "info"
+                    });
+                }
+            })
+        });
+
+        $(".edit_game_id").attr("disabled", "true");
+        $(".del_game_id").attr("disabled", "true");
+    });
+</script>
+{% endblock %}

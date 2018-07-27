@@ -725,3 +725,172 @@ service-api/module/Stat.php
         审核批注：通过
         全量机器：['172.28.6.128', '172.28.6.129']
 2018-07-16 18:32:40 [Thread-82:140678164117248] [gpublish:626] [INFO] 发邮件通知运维负责人...成功
+2018-07-24 12:08:12 [Thread-13:140362661521152] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-24 12:08:12 [Thread-13:140362661521152] [gpublish:686] [INFO] 执行git pull操作
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:688] [INFO] Already up-to-date.
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:692] [INFO] 执行git reset操作
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:564] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passport.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:564] [INFO] service-api/
+service-api/README
+service-api/config.php
+service-api/cron.php
+service-api/index.html
+service-api/index.php
+service-api/production_jd.php
+service-api/production_yp.php
+service-api/css/
+service-api/css/bootstrap-theme.min.css
+service-api/css/bootstrap.min.css
+service-api/js/
+service-api/js/bootstrap.min.js
+service-api/js/jquery.cookie.js
+service-api/js/jquery.min.js
+service-api/js/tools.js
+service-api/module/
+service-api/module/AbstractController.php
+service-api/module/Beacon.php
+service-api/module/Cdkey.php
+service-api/module/Channel.php
+service-api/module/Mobilesdkservice.php
+service-api/module/Passport.php
+service-api/module/Passportapi.php
+service-api/module/Payment.php
+service-api/module/Stat.php
+
+2018-07-24 12:08:13 [Thread-13:140362661521152] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-24 12:08:14 [Thread-13:140362661521152] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-24 12:08:14 [Thread-13:140362661521152] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-24 12:08:14 [Thread-13:140362661521152] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-24 12:08:14 [Thread-13:140362661521152] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-24 12:08:14 [Thread-13:140362661521152] [gpublish:628] [INFO] 发邮件通知运维负责人...成功
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:686] [INFO] 执行git pull操作
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:688] [INFO] Already up-to-date.
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:692] [INFO] 执行git reset操作
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-24 12:11:14 [Thread-6:140071492556544] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:564] [INFO] 
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:564] [INFO] 
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-24 12:11:15 [Thread-6:140071492556544] [gpublish:628] [INFO] 发邮件通知运维负责人...成功
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:686] [INFO] 执行git pull操作
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:688] [INFO] Already up-to-date.
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:692] [INFO] 执行git reset操作
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-24 12:12:30 [Thread-6:139925905692416] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:564] [INFO] 
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:564] [INFO] 
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-24 12:12:31 [Thread-6:139925905692416] [gpublish:628] [INFO] 发邮件通知运维负责人...成功
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:686] [INFO] 执行git pull操作
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:688] [INFO] Already up-to-date.
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:692] [INFO] 执行git reset操作
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-25 14:45:12 [Thread-9:140666075256576] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:564] [INFO] 
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:564] [INFO] 
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-25 14:45:13 [Thread-9:140666075256576] [gpublish:628] [INFO] 发邮件通知运维负责人...成功
+2018-07-27 14:39:47 [Thread-7:140393233962752] [gpublish:641] [INFO] ############这是分割线#############
+2018-07-27 14:39:47 [Thread-7:140393233962752] [gpublish:686] [INFO] 执行git pull操作
+2018-07-27 14:39:48 [Thread-7:140393233962752] [gpublish:688] [INFO] Updating b0ae511..8635d43
+Fast-forward
+ module/Beacon.php | 106 ++++++++++++++++++++++++------------------------------
+ 1 file changed, 46 insertions(+), 60 deletions(-)
+2018-07-27 14:39:48 [Thread-7:140393233962752] [gpublish:692] [INFO] 执行git reset操作
+2018-07-27 14:39:48 [Thread-7:140393233962752] [gpublish:697] [INFO] HEAD is now at b0ae511 监控channel check-token
+2018-07-27 14:39:48 [Thread-7:140393233962752] [gpublish:723] [INFO] /data/giant/webdir/online_project/service-api目录的权限修改为ptweb...成功
+2018-07-27 14:39:48 [Thread-7:140393233962752] [gpublish:548] [INFO] 开始分发到线上机器...
+
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:564] [INFO] service-api/module/
+service-api/module/Beacon.php
+
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.128]机器...成功
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:564] [INFO] service-api/module/
+service-api/module/Beacon.php
+
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:565] [INFO] 同步[service-api]项目到[172.28.6.129]机器...成功
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:583] [INFO] 发布日志录入数据库...成功
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:592] [INFO] 发布状态更改...成功
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:624] [INFO] 发邮件通知dengchao@ztgame.com
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:625] [INFO] 线上发布
+        发布项目：service-api
+        发布Git版本：b0ae511c17a65bd2cd957082a
+        更新功能：监控channel check-token
+        审核批注：通过
+        全量机器：['172.28.6.128', '172.28.6.129']
+2018-07-27 14:39:49 [Thread-7:140393233962752] [gpublish:628] [INFO] 发邮件通知运维负责人...成功

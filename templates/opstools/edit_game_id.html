@@ -1,0 +1,102 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'adminlte/css/AdminLTE.min.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+    <link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+</head>
+<body>
+<div class="col-md-3">
+    <div class="box-header with-border">
+        <h3 class="box-title">编辑游戏ID</h3>
+        <!--
+        <div class="box-tools pull-right">
+            <button type="button" class="btn btn-box-tool" data-widget="remove">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        -->
+    </div>
+    <div class="box-body">
+        {% if message %}
+            <div class="alert alert-warning">{{ message }}</div>
+        {% endif %}
+        <form class="form-horizontal" data-url="{% url 'opstools:edit_game_id' game_ins.game_id %}" id="edit_game_form">
+            <div class="form-group">
+                <label for="inputGameId" class="col-sm-2 control-label">游戏ID</label>
+                <div class="col-sm-10">
+                    <input type="number" class="form-control" id="inputGameId" placeholder="game id" name="game_id" value="{{ game_ins.game_id }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputGameName" class="col-sm-2 control-label">游戏名称</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" id="inputGameName" placeholder="game name" name="game_name" value="{{ game_ins.game_name }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputGameMemo" class="col-sm-2 control-label">备注</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" id="inputGameMemo" placeholder="comments" name="game_memo" value="{{ game_ins.comments|default_if_none:'没有备注' }}">
+                </div>
+            </div>
+            <div class="box-footer col-sm-10">
+                <button data-fancybox-close type="submit" class="btn btn-info form-control" style="height: 50px;font-size: 20px;">更新</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+<script src="{% static 'plugins/jQuery/jQuery-2.2.0.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
+<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script>
+$(document).ready(function() {
+    $("#edit_game_form").validate({
+        rules: {
+            game_id: "required",
+            game_name: "required"
+        },
+        messages: {
+            game_id: "游戏ID不能为空",
+            game_name: "游戏名称不能为空"
+        },
+        submitHandler: function (form) {
+            var post_url = $("#edit_game_form").attr("data-url");
+            $.ajax({
+                type: "POST",
+                url: post_url,
+                data: $(form).serialize(),
+                success: function (result) {
+                    swal({
+                        title: "编辑游戏ID",
+                        text: result['message'],
+                        heightAuto: false,
+                        type: "success",
+                        confirmButtonText: "确认",
+                    }).then((result) => {
+                        if(result.value){
+                        parent.jQuery.fancybox.getInstance().close();
+                        parent.window.location.reload();
+                        }
+                    })
+                },
+                error: function (xhr) {
+                    swal({
+                        title: "编辑游戏ID",
+                        text: "错误提示：" + "[" + xhr.status + "]" + xhr.statusText,
+                        type: "error",
+                        confirmButtonText: "确认",
+                        timer: 5000
+                    })
+                }
+            });
+            return false;
+        }
+    });
+})
+</script>
