@@ -112,7 +112,7 @@
                                 </span>
                                 |
                                 <span>
-                                    <button class="btn btn-primary" data-toggle="modal" data-target="#ViewSecLogs">灰度日志</button>
+                                    <button data-fancybox data-src="#ViewSecLog" class="btn btn-primary view-sec-logs">灰度日志</button>
                                 </span>
                                 |
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
@@ -129,9 +129,9 @@
                                     <button class="btn btn-primary">全量回滚</button>
                                 </a>
                                 |
-                                <button class="btn btn-primary" data-toggle="modal" data-target="#ViewSecLogs">灰度日志</button>
+                                <button data-fancybox data-src="#ViewSecLog" class="btn btn-primary view-sec-logs">灰度日志</button>
                                 |
-                                <button class="btn btn-primary" data-toggle="modal" data-target="#ViewAllLogs">全量日志</button>
+                                <button data-fancybox data-src="#ViewAllLog" class="btn btn-primary view-all-logs">全量日志</button>
                             </td>
                             {% endif %}
                             {% endif %}
@@ -148,38 +148,17 @@
 </section>
 
 <!-- 查看灰度日志 -->
-<div class="modal fade" id="ViewSecLogs" tabindex="-1" role="dialog" aria-labelledby="SecLogsLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
-                <h3 class="modal-title" id="SecLogsLabel" style="text-align:center;">
-                    查看灰度日志
-                </h3>
-            </div> <!-- /.modal-header -->
-            <textarea class="autosize-transition form-control" id="SecLogs" rows="15" cols="50" name="notes" readonly></textarea>
-            <div class="modal-body">
-            </div> <!-- /.modal-body -->
-        </div> <!-- /.modal-content -->
-    </div> <!-- /.modal-dialog -->
-</div> <!-- /.modal -->
+<div style="display: none;" id="ViewSecLog">
+    <div id="SecLogContent"></div>
+    <div class="btn btn-primary ShowAllSec" style="width:100%;font-size:15px;">查看全部</div>
+</div>
 
 <!-- 查看全量日志 -->
-<div class="modal fade" id="ViewAllLogs" tabindex="-1" role="dialog" aria-labelledby="AllLogsLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><li class="fa fa-remove"></li></button>
-                <h3 class="modal-title" id="AllLogsLabel" style="text-align:center;">
-                    查看全量日志
-                </h3>
-            </div> <!-- /.modal-header -->
-            <textarea class="autosize-transition form-control" id="AllLogs" rows="15" cols="50" name="notes" readonly></textarea>
-            <div class="modal-body">
-            </div> <!-- /.modal-body -->
-        </div> <!-- /.modal-content -->
-    </div> <!-- /.modal-dialog -->
-</div> <!-- /.modal -->
+<div style="display: none;" id="ViewAllLog">
+    <div id="AllLogContent"></div>
+    <div class="btn btn-primary ShowAllAll" style="width:100%;font-size=15px;">查看全部</div>
+</div>
+
 {% endblock %}
 
 {% block script %}
@@ -194,7 +173,9 @@
             "searching": true,    <!-- 允许内容搜索 -->
             "ordering": true,     <!-- 允许排序 -->
             "info": true,         <!-- 显示信息 -->
-            "bAutoWidth": false,
+            "autoWidth": false,
+            "order": [[ 3, "desc"]],
+            statSave: true,
             "language": {
                 "search": "搜索: ",
                 "lengthMenu": "显示 _MENU_ 条",
@@ -229,27 +210,35 @@
 </script>
 <script>
     $(document).ready(function () {
-        $("#publish_table button[data-target='#ViewAllLogs']").on('click', function() {
+        $("#publish_table button.view-all-logs").on('click', function() {
+            $("#AllLogContent").empty();
             var version = $(this).closest("tr").find(".publish-version").text();
             var strtime = $(this).closest("tr").find(".post-time").text();
-
             var get_url = "/gpublish/show_all_logs/" + version + "/" + strtime;
             $.ajax({
                 url: get_url,
                 type: "GET",
                 success: function(data) {
                     if(data) {
-                        //alert(data);
-                        $("#AllLogs").text(data);
+                        data_list = data.split("\n");
+                        $.each(data_list, function(index, element){
+                            element = $("<p></p>").text(element.trim());
+                            if (index >= 20){
+                                element.css("display", "none");
+                                element.addClass("hidden-content")
+                            }
+                            $("#AllLogContent").append(element);
+                        });
                     }
                 },
                 error: function(xhr) {
                     var data = "错误提示:" + xhr.status + " " + xhr.statusText;
-                    $("#AllLogs").text(data);
+                    $("#ViewAllLog").text(data);
                 }
             });
         });
-        $("#publish_table button[data-target='#ViewSecLogs']").on('click', function() {
+        $("#publish_table button.view-sec-logs").on('click', function() {
+            $("#SecLogContent").empty();
             var project = $(this).closest("tr").find(".publish-project").text();
             var version = $(this).closest("tr").find(".publish-version").text();
             var get_url = "/gpublish/show_sec_logs/" + project + "/" + version;
@@ -258,14 +247,51 @@
                 type: "GET",
                 success: function(data) {
                     if(data) {
-                        $("#SecLogs").text(data);
+                        data_list = data.split("\n");
+                        $.each(data_list, function(index, element){
+//                            html_ele = "<p>" + element.trim() + "</p>"    // 使用 HTML 标签创建文本
+//                            dom_ele = document.createElement("p");        // 使用 DOM 创建文本
+//                            dom_ele.innerHTML = element.trim();           // 使用 DOM 创建文本
+                            element = $("<p></p>").text(element.trim());    // 使用 jQuery 创建文本
+                            if (index >= 20){
+                                element.css("display", "none");
+                                element.addClass("hidden-content")
+                            }
+                            $("#SecLogContent").append(element);
+                        });
                     }
                 },
                 error: function(xhr) {
                     var data = "错误提示:" + xhr.status + " " + xhr.statusText;
-                    $("#SecLogs").text(data);
+                    $("#ViewSecLog").text(data);
                 }
             });
+        });
+        // 灰度日志查看全部/收起切换
+        $("div.ShowAllSec").on('click', function(){
+            var txt = $(this).text();
+            if (txt == "查看全部"){
+                $("p.hidden-content").css("display", "");
+                $(this).text("收起");
+            }
+            else if (txt == "收起"){
+                $("p.hidden-content").css("display", "none");
+                $(this).text("查看全部");
+            }
+
+        });
+        // 全量日志查看全部/收起切换
+        $("div.ShowAllAll").on('click', function(){
+            var txt = $(this).text();
+            if (txt == "查看全部"){
+                $("p.hidden-content").css("display", "");
+                $(this).text("收起");
+            }
+            else if (txt == "收起"){
+                $("p.hidden-content").css("display", "none");
+                $(this).text("查看全部");
+            }
+
         });
     });
 </script>

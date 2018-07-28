@@ -77,7 +77,10 @@ def edit_game_id(request, gameid):
         game_id = request.POST.get("game_id", None)
         game_name = request.POST.get("game_name", None)
         game_memo = request.POST.get("game_memo", None)
-        GameId.objects.filter(game_id=gameid).update(game_id=game_id, game_name=game_name, comments=game_memo)
+        if game_memo == "没有备注":
+            GameId.objects.filter(game_id=gameid).update(game_id=game_id, game_name=game_name)
+        else:
+            GameId.objects.filter(game_id=gameid).update(game_id=game_id, game_name=game_name, comments=game_memo)
         message = "游戏ID(%s)=>(%s)编辑成功" % (gameid, game_id)
         return JsonResponse({"message": message, })
 

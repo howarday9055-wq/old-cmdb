@@ -4,6 +4,8 @@
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -18,7 +20,7 @@
 <section class="content">
     <div class="container">
         <div class="well">
-            <form class="form-horizontal check-form" role="form" action="{% url 'gpublish:section_update' publish.id %}" method="POST">
+            <form class="form-horizontal" data-url="{% url 'gpublish:section_update' publish.id %}" id="sec_publish_form">
                 <div class="form-group">
                     <label class="col-sm-2 control-label">发布项目</label>
                     <div class="col-sm-4">
@@ -49,7 +51,7 @@
 
                 <div class="form-group">
                     <div class="col-sm-offset-2 col-lg-4">
-                        <p><button type="submit" class="btn btn-primary btn-lg btn-block" name="deploy_upload">灰度发布</button></p>
+                        <p><button type="submit" class="btn btn-primary btn-lg btn-block" name="deploy_upload">线上灰度发布</button></p>
                     </div>
                 </div>
 
@@ -61,23 +63,48 @@
 {% endblock %}
 
 {% block script %}
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
 <script>
     $(document).ready(function () {
-        $(".check-form").submit(function(){
-            var project = $("[name=sec_project]").val();
-            var version = $("[name=sec_version]").val();
-            if(version){
-                var msg = confirm("确认发布 " + project + " 项目" + version + " 版本？")
-                // 当用户点击”确定“按钮时，返回true
-                // 当用户点击”取消”按钮时，返回false
-                if(msg==false) {
-                    return false    // 不提交
-                }
-//                if(!confirm("确认发布 " + project + " 项目" + version + " 版本？")){
-//                    return false
-//                }
+        $("#sec_publish_form").validate({
+            submitHandler: function(form){
+                var post_url = $(form).attr("data-url");
+                var project = $("[name=sec_project]").val();
+                var version = $("[name=sec_version]").val();
+                swal({
+                    title: "是否执行线上灰度发布？",
+                    html:
+                    '<p style="font-size:18px;">发布项目: <br><i>' + project + '</i></p>' +
+                    '<p style="font-size:18px;">发布版本: <br><i>' + version + '</i></p>',
+                    type: "warning",
+                    showCancelButton: true,
+                    showConfirmButton: true,
+                    focusConfirm: false,
+                    position: "top",
+                    confirmButtonText: '<h6 style="font-size:20px;">灰度发布</h6>',
+                    cancelButtonText: '<h6 style="font-size:20px;">取消发布</h6>'
+                }).then((result) => {
+                    if(result.value){
+                        $(form).attr({
+                            "action": post_url,
+                            "method": "POST"
+                        });
+                        form.submit();
+                    }
+                    else if(result.dismiss === swal.DismissReason.cancel){
+                        swal({
+                            title: "灰度发布取消",
+                            text: "",
+                            confirmButtonText: '<h6 style="font-size:20px;">确定</h6>',
+                            type: "info",
+                            position: "top"
+                        });
+                    }
+                });
             }
         });
+
     });
 </script>
 {% endblock %}

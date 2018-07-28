@@ -155,11 +155,15 @@ def update(request):
         d_notes = request.POST.get("DeployNotes", None)
 
         # 确保同一个项目版本号唯一性
-        exist_version_list = models.MarkRelease.objects.values_list("m_version").filter(m_project=d_project)
-        if len(exist_version_list) > 0 and d_version in exist_version_list[0][0]:
-            data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % d_version
-            url_publish_list = reverse("gpublish:list_publish", args=(d_project, ))
-            return render(request, "gpublish/update_result.html", locals())
+        exist_version_set = models.MarkRelease.objects.values_list("m_version").filter(m_project=d_project)
+        if len(exist_version_set) > 0:
+            exist_version_list = []
+            for ev in exist_version_set:
+                exist_version_list.append(ev[0])
+            if d_version in exist_version_list:
+                data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % d_version
+                url_publish_list = reverse("gpublish:list_publish", args=(d_project, ))
+                return render(request, "gpublish/update_result.html", locals())
 
         # 获取 git_url、 web_path
         git_url = Project.objects.values_list("git_url").filter(name=d_project)[0][0]
@@ -275,7 +279,7 @@ def test_review(request, version):
         return HttpResponseRedirect(reverse("gpublish:list_publish", args=(review_project, )))
 
 
-def get_review_data(request,version):
+def get_review_data(request, version):
     review_ins = models.TestRelease.objects.get(test_version__m_version__exact=version)
     test_user = review_ins.test_name
     test_time = review_ins.test_time.strftime("%Y-%m-%d %H:%M:%S")
@@ -441,6 +445,7 @@ def section_update(request, update_id):
         path_sec_update_file = os.path.join(sec_update_dir, sec_update_file)
         with open(path_sec_update_file, 'wb') as f:                        # encode("str")
             f.write(git_data["git_all_logs"].encode("utf-8"))              # 将字符串转换成bytes类型
+            f.write(rsync_result_list[0].encode("utf-8"))
             f.write(rsync_data.encode("utf-8"))                              # 将bytes类型转换成字符串类型
             f.write("\n".encode("utf-8"))
 
