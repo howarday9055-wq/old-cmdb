@@ -156,7 +156,7 @@
 <!-- 查看全量日志 -->
 <div style="display: none;" id="ViewAllLog">
     <div id="AllLogContent"></div>
-    <div class="btn btn-primary ShowAllAll" style="width:100%;font-size=15px;">查看全部</div>
+    <div class="btn btn-primary ShowAllAll" style="width:100%;font-size:15px;">查看全部</div>
 </div>
 
 {% endblock %}
@@ -235,6 +235,8 @@
                     var data = "错误提示:" + xhr.status + " " + xhr.statusText;
                     $("#ViewAllLog").text(data);
                 }
+            }).done(function () {
+                $("div.ShowAllAll").text("查看全部");
             });
         });
         $("#publish_table button.view-sec-logs").on('click', function() {
@@ -265,6 +267,8 @@
                     var data = "错误提示:" + xhr.status + " " + xhr.statusText;
                     $("#ViewSecLog").text(data);
                 }
+            }).done(function () {
+                $("div.ShowAllSec").text("查看全部");
             });
         });
         // 灰度日志查看全部/收起切换
