@@ -41,7 +41,7 @@
                 </div>
             </div>
             <div class="box-footer col-sm-10">
-                <button data-fancybox-close type="submit" class="btn btn-info form-control" style="height: 50px;font-size: 20px;">新增</button>
+                <button type="submit" class="btn btn-info form-control" style="height: 50px;font-size: 20px;">新增</button>
             </div>
         </form>
     </div>
@@ -70,7 +70,7 @@
                     data: $(form).serialize(),
                     success: function(result){
                         swal({
-                            title: "新增游戏ID",
+                            title: "新增游戏ID成功",
                             text: result['message'],
                             heightAuto: false,
                             type: "success",
@@ -84,11 +84,10 @@
                     },
                     error: function(xhr){
                         swal({
-                            title: "新增游戏ID",
+                            title: "新增游戏ID失败",
                             text: "错误提示：" + "[" + xhr.status + "]" + xhr.statusText,
                             type: "error",
-                            confirmButtonText: "确认",
-                            timer: 5000
+                            confirmButtonText: "确认"
                         })
                     }
                 });

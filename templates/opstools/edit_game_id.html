@@ -73,7 +73,7 @@ $(document).ready(function() {
                 data: $(form).serialize(),
                 success: function (result) {
                     swal({
-                        title: "编辑游戏ID",
+                        title: "更新游戏ID成功",
                         text: result['message'],
                         heightAuto: false,
                         type: "success",
@@ -87,7 +87,7 @@ $(document).ready(function() {
                 },
                 error: function (xhr) {
                     swal({
-                        title: "编辑游戏ID",
+                        title: "更新游戏ID失败",
                         text: "错误提示：" + "[" + xhr.status + "]" + xhr.statusText,
                         type: "error",
                         confirmButtonText: "确认",

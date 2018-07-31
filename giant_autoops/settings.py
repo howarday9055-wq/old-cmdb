@@ -180,6 +180,14 @@ LOGGING = {
             'maxBytes': 5 * 1024 * 1024,
             'backupCount': 5
         },
+        'common_apps': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'formatter': 'standard',
+            'filename': os.path.join(BASE_DIR, 'logs', 'common_apps.log'),
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 5
+        }
     },
     'loggers': {
         'django': {
@@ -194,6 +202,11 @@ LOGGING = {
         },
         'gpublish': {
             'handlers': ['gpublish'],
+            'level': 'DEBUG',
+            'propagate': True
+        },
+        'assets': {
+            'handlers': ['common_apps', ],
             'level': 'DEBUG',
             'propagate': True
         }

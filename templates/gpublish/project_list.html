@@ -6,7 +6,14 @@
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
-
+<style>
+    #project-table {
+        width: 100% !important;
+    }
+    div.dataTables_scrollHeadInner,table.table {
+        width: 100% !important;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -29,7 +36,7 @@
 
             <div class="box">
                 <div class="box-body">
-                    <table id="project-table" class="display table table-bordered table-hover" style="width:100%;">
+                    <table id="project-table" class="table table-bordered table-hover" style="width: 100% !important;">
                         <thead>
                         <tr>
                             <th class="text-center">序号</th>
@@ -90,7 +97,7 @@
             "searching": true,    <!-- 允许内容搜索 -->
             "ordering": true,     <!-- 允许排序 -->
             "info": true,         <!-- 显示信息 -->
-            "bAutoWidth": false,
+            "autoWidth": false,
             "language": {
                 "search": "搜索: ",
                 "lengthMenu": "显示 _MENU_ 条",

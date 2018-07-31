@@ -36,9 +36,9 @@ class Asset(models.Model):
     private_ip2 = models.GenericIPAddressField(verbose_name="内网IP_2", null=True, blank=True)
     private_ip3 = models.GenericIPAddressField(verbose_name="内网IP_3", null=True, blank=True)
 
-    cpu = models.CharField(max_length=64, verbose_name='CPU', null=True, blank=True)
-    memory = models.CharField(max_length=64, verbose_name='内存', null=True, blank=True)
-    disk = models.CharField(max_length=256, verbose_name="硬盘", null=True, blank=True)
+    cpu = models.IntegerField(verbose_name='CPU', null=True, blank=True)
+    memory = models.IntegerField(verbose_name='内存', null=True, blank=True)
+    disk = models.IntegerField(verbose_name="硬盘", null=True, blank=True)
     service_tags = models.ManyToManyField('Service', blank=True, verbose_name="服务标签")
     project_name = models.ManyToManyField('Project', blank=True, verbose_name="所属项目", default=None)
     memo = models.TextField(verbose_name="备注", null=True, blank=True)

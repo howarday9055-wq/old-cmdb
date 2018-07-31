@@ -18,7 +18,8 @@ class AssetAdmin(admin.ModelAdmin):
     )
     list_filter = ('asset_type', 'private_ip1', 'service_tags', )
     search_fields = ('hostname', 'private_ip1', 'project_name__name', 'idc__name')
-    filter_horizontal = ('project_name', 'service_tags',)
+    filter_horizontal = ('service_tags', )
+    filter_vertical = ("project_name", )
 
     # 展示多对多关系的内容"project_name.name"
     def show_project_name(self, obj):

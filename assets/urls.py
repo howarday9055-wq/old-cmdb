@@ -10,8 +10,8 @@ urlpatterns = [
     url(r'^detail/(?P<asset_id>[0-9]+)/$', views.detail, name="detail"),
     url(r'^$', views.index),
 
-    url(r'^add/', views.add, name="add"),
-    url(r'^edit/(?P<row_id>[0-9]+)/$', views.edit, name="edit"),
-    url(r'^delete/', views.delete, name="delete"),
+    url(r'^add_asset/', views.add_asset, name="add_asset"),
+    url(r'^edit_asset/(?P<pri_ip>\d{1,3}\S\d{1,3}\S\d{1,3}\S\d{1,3})/$', views.edit_asset, name="edit_asset"),
+    url(r'^delete_asset/(?P<pri_ip>\d{1,3}\S\d{1,3}\S\d{1,3}\S\d{1,3})/$', views.delete_asset, name="delete_asset"),
     url(r'^auto/addAssets/$', views.autoadd, name="autoadd"),
 ]

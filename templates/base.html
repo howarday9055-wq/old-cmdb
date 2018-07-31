@@ -22,7 +22,7 @@
     {% block css %}{% endblock %}
 
 </head>
-<body class="hold-transition skin-blue sidebar-mini fixed">
+<body class="skin-blue sidebar-mini fixed">
 <div class="wrapper">
 
     <header class="main-header">
@@ -30,12 +30,15 @@
         <!-- Logo -->
         <a href="#" class="logo">
             <span class="logo-mini"><b>G</b>OPS</span>
-            <span class="logo-lg">Giant AutoOps</span>
+            <span class="logo-lg"><b>Giant</b> AutoOps</span>
         </a>
         <!-- Header Navbar -->
         <nav class="navbar navbar-static-top">
             <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
                 <span class="sr-only">切换导航(Toggle navigation)</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
             </a>
             <!-- Navbar Right Menu -->
             <div class="navbar-custom-menu">
@@ -208,7 +211,7 @@
 </div>
 
 <!-- jQuery 2.2.3 -->
-<script src="{% static 'plugins/jQuery/jQuery-2.2.0.min.js' %}"></script>
+<script src="{% static 'plugins/jQuery/jquery.min.js' %}"></script>
 <!-- jQuery UI 1.11.4 -->
 <script src="{% static 'plugins/jQueryUI/jquery-ui.min.js' %}"></script>
 <!-- Resolve conflict in jquery-ui tooltip with Bootstrap tooltip -->

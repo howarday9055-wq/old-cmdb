@@ -3,10 +3,9 @@
 {% block title %}游戏ID列表{% endblock %}
 
 {% block css %}
-<!-- DataTables 1.10.7 -->
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
-<link rel="stylesheet" href="{% static 'plugins/semantic-ui/semantic.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
 <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
 <link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
@@ -18,6 +17,12 @@
         max-height: 80%;
         margin: 0;
         background: #191919;
+    }
+    #game-id-table {
+        width: 100% !important;
+    }
+    div.dataTables_scrollHeadInner,table.table {
+        width: 100% !important;
     }
 </style>
 {% endblock %}
@@ -41,12 +46,8 @@
         <div class="col-xs-12">
 
             <div class="box">
-                <div class="box-header">
-                    <h3 class="box-title">游戏ID列表</h3>
-                </div>
-
                 <div class="box-body">
-                    <table id="game-id-table" data-url="{% url 'opstools:get_game_data' %}" class="ui celled table" style="width:100%;">
+                    <table id="game-id-table" data-url="{% url 'opstools:get_game_data' %}" class="ui celled table" style="width: 100%;">
                         <thead>
                         <tr>
                             <th class="text-center">游戏ID</th>
@@ -174,7 +175,8 @@
                             swal({
                                 title: "删除成功",
                                 text: result['message'],
-                                type: "success"
+                                type: "success",
+                                confirmButtonText: "确认"
                             }).then((result) => {
                                 if(result.value){
                                     window.location.reload();
@@ -185,7 +187,8 @@
                             swal({
                                 title: "删除失败",
                                 text: "错误提示：" + "[" + xhr.status + "]" + xhr.statusText,
-                                type: "error"
+                                type: "error",
+                                confirmButtonText: "确认"
                             })
                         }
                     });

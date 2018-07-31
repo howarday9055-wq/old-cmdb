@@ -56,7 +56,7 @@ def add_game_id(request):
         for item in game_set:
             game_id_list.append(item[0])
         if int(game_id) in game_id_list:
-            message = "要添加的游戏ID(%s)已经存在" % game_id
+            message = "要新增的游戏ID(%s)已经存在" % game_id
             return JsonResponse({"message": message, })
         else:
             GameId.objects.get_or_create(game_id=game_id, game_name=game_name, comments=game_memo)
