@@ -3,6 +3,7 @@
 import json
 import shutil
 import os
+import sys
 from collections import namedtuple
 
 from ansible.parsing.dataloader import DataLoader
@@ -20,6 +21,7 @@ class ResultCallback(CallbackBase):
         super(ResultCallback, self).__init__()
 
     def v2_runner_on_ok(self, result, **kwargs):
+        print(result._result)
         rc = result._result.get('rc', 0)
         msg = result._result.get('msg', None)
         self._out_msg = result._result.get('stdout_lines', msg)
@@ -125,19 +127,20 @@ def run_task(host_list, task_list):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
-        print("Usage: python ansbile_python.py [hosts_list] [task_list]")
-        exit(1)
-    else:
-        if not isinstance(sys.argv[1], list) or not isinstance(sys.argv[2], list):
-            print("hosts_list or task_list must be list")
-            exit(2)
-        else:
-            hosts_list = sys.argv[1]
-            task_list = sys.argv[2]
+    # if len(sys.argv) < 3:
+    #     print("Usage: python ansbile_python.py [hosts_list] [task_list]")
+    #     exit(1)
+    # else:
+    #     if not isinstance(eval(sys.argv[1]), list) or not isinstance(eval(sys.argv[2]), list):
+    #         print(sys.argv[1])
+    #         print("hosts_list or task_list must be list")
+    #         exit(2)
+    #     else:
+    #         hosts_list = sys.argv[1]
+    #         task_list = sys.argv[2]
     # ntp_cron = {"action": {"module": "cron", "args": "name='ntp' minute=*/30 hour=* day=* month=* weekday=* job='/usr/sbin/ntpdate 10.20.49.210 10.20.9.100 && /sbin/hwclock -w'"}}
     # time_zone = {"action": {"module": "timezone", "args": "name='Asia/Shanghai'"}}
-    # echo_hostname = dict(action=dict(module='shell', args='hostname'))
+    echo_hostname = dict(action=dict(module='shell', args='hostname'))
     # yum_repo = {"action": {"module": "yum_repository", "args": "name=Giant-OS description=Giant file=giant baseurl=http://10.20.50.90:90/centos/6/os/$basearch/ gpgcheck=no enabled=yes"}}
     # get_version = {"action":{"module":"ansible_distribution_major_version"}}
     # task_list = [{"action": {"module": "shell", "args": "sleep 3 && hostname"}}]
@@ -158,8 +161,9 @@ if __name__ == '__main__':
     # web_exclude_dir = os.path.join(exclude_dir, project)
     # remote_web_dir = "/var/www/html/"
     # rsync_task = dict(action=dict(module='synchronize', args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=5 rsync_opts="--exclude-from=%s"' % (web_dir, remote_web_dir, web_exclude_dir)))
-    # task_list = [echo_hostname, ]
+    task_list = [echo_hostname, ]
     # task_list = [rsync_task, ]
-    # hosts_list = ['172.28.6.128, 172.28.6.129']
+    hosts_list = ['172.28.6.128, 172.28.6.129']
     result = run_task(hosts_list, task_list)
+    print(result)
 
