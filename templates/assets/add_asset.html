@@ -7,62 +7,77 @@
     <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/jquery-multi-select/css/multi-select.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/font-awesome/css/font-awesome.min.css' %}">
+    <style>
+        input.search-input{
+            box-sizing: border-box;
+            width: 80%;
+            margin-bottom: 5px;
+            height: auto;
+            margin-left: 18px;
+        }
+        #select-all,#deselect-all{
+            margin-left: 50px;
+            color: black;
+        }
+    </style>
 </head>
 <body>
-<div class="col-md-3">
+<div class="col-lg-12 col-md-12">
     <div class="box-header with-border">
         <h3 class="box-title">新增资产</h3>
     </div>
     <div class="box-body">
         <form class="form-horizontal" data-url="{% url 'assets:add_asset' %}" id="add_asset_form">
-            <div class="col-sm-6">
+            <div class="col-lg-6 col-md-12">
                 <div class="form-group">
-                    <lable for="asset_type" class="col-sm-4 control-label">资产类型</lable>
-                    <div class="col-sm-7">
+                    <lable for="asset_type" class="col-lg-2 col-md-4 control-label">资产类型</lable>
+                    <div class="col-lg-7 col-md-8">
                         <label class="control-label"> <input type="radio" name="asset_type" data-flag="icheck" class="square-green" value="pm"> 物理服务器
                         </label> &nbsp; <label class="control-label"> <input type="radio" name="asset_type" data-flag="icheck" class="square-green" value="vm"> 虚拟服务器
                         </label>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="hostname" class="col-sm-4 control-label">主机名</label>
-                    <div class="col-sm-7">
+                    <label for="hostname" class="col-lg-2 col-md-4 control-label">主机名</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="hostname" name="hostname" placeholder="主机名">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="sn" class="col-sm-4 control-label">序列号</label>
-                    <div class="col-sm-7">
+                    <label for="sn" class="col-lg-2 col-md-4 control-label">序列号</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="sn" name="sn" placeholder="序列号">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="os_type" class="col-sm-4 control-label">操作系统</label>
-                    <div class="col-sm-7">
+                    <label for="os_type" class="col-lg-2 col-md-4 control-label">操作系统</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="os_type" name="os_type" placeholder="操作系统">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="cpu" class="col-sm-4 control-label">CPU</label>
-                    <div class="col-sm-7">
+                    <label for="cpu" class="col-lg-2 col-md-4 control-label">CPU</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="cpu" name="cpu" placeholder="CPU">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="disk" class="col-sm-4 control-label">硬盘</label>
-                    <div class="col-sm-7">
+                    <label for="disk" class="col-lg-2 col-md-4 control-label">硬盘</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="disk" name="disk" placeholder="硬盘">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="memory" class="col-sm-4 control-label">内存</label>
-                    <div class="col-sm-7">
+                    <label for="memory" class="col-lg-2 col-md-4 control-label">内存</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="memory" name="memory" placeholder="内存">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="memory" class="col-sm-4 control-label">资产状态</label>
-                    <div class="col-sm-7">
+                    <label for="memory" class="col-lg-2 col-md-4 control-label">资产状态</label>
+                    <div class="col-lg-7 col-md-8">
                         <select class="form-control" id="status" name="status">
                             <option value="0">在线</option>
                             <option value="1">下线</option>
@@ -72,12 +87,9 @@
                         </select>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-sm-6">
                 <div class="form-group">
-                    <label for="idc" class="col-sm-4 control-label">所在机房</label>
-                    <div class="col-sm-7">
+                    <label for="idc" class="col-lg-2 col-md-4 control-label">所在机房</label>
+                    <div class="col-lg-7 col-md-8">
                         <select class="form-control" id="idc" name="idc">
                             <option value="北京机房">北京机房</option>
                             <option value="嘉定机房">嘉定机房</option>
@@ -88,42 +100,47 @@
                         </select>
                     </div>
                 </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12">
                 <div class="form-group">
-                    <label for="public_ip" class="col-sm-4 control-label">公网IP</label>
-                    <div class="col-sm-7">
+                    <label for="public_ip" class="col-lg-2 col-md-4 control-label">公网IP</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="public_ip" name="public_ip" placeholder="公网IP">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="private_ip1" class="col-sm-4 control-label">管理IP</label>
-                    <div class="col-sm-7">
+                    <label for="private_ip1" class="col-lg-2 col-md-4 control-label">管理IP</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="private_ip1" name="private_ip1" placeholder="管理IP">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="private_ip2" class="col-sm-4 control-label">内网IP2</label>
-                    <div class="col-sm-7">
+                    <label for="private_ip2" class="col-lg-2 col-md-4 control-label">内网IP2</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="private_ip2" name="private_ip2" placeholder="内网IP2">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="private_ip3" class="col-sm-4 control-label">内网IP3</label>
-                    <div class="col-sm-7">
+                    <label for="private_ip3" class="col-lg-2 col-md-4 control-label">内网IP3</label>
+                    <div class="col-lg-7 col-md-8">
                         <input type="text" class="form-control" id="private_ip3" name="private_ip3" placeholder="内网IP3">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="project_name" class="col-sm-4 control-label">所属项目</label>
-                    <div class="col-sm-7">
-                        <select class="form-control" name="project_name[]" id="project_name" size="7" multiple>
-                            {% for project in project_set %}
-                            <option value="{{ project.name }}">{{ project.name }} || {{ project.cn_name }}</option>
-                            {% endfor %}
-                        </select>
+                    <div>
+                        <label for="id_project_name" class="col-lg-2 col-md-4 control-label">所属项目</label>
+                        <div class="col-lg-7 col-md-8">
+                            <select name="project_name" id="id_project_name" multiple="multiple" class="form-control" data-value="{{ projects_str }}">
+                                {% for project in project_set %}
+                                <option value="{{ project.name }}">{{ project.name }} || {{ project.cn_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="box-footer col-sm-8" style="margin-left: 150px;">
+            <div class="box-footer col-lg-2 pull-right">
                 <button type="submit" class="btn btn-info form-control" style="height: 50px;font-size: 20px;">新增资产</button>
             </div>
         </form>
@@ -134,8 +151,43 @@
 <script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
 <script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-multi-select/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'plugins/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
 <script>
     $(document).ready(function () {
+        $("#id_project_name").multiSelect({
+            selectableHeader: "<label><i class='fa fa-search'></i></label>" +
+            "<input type='text' class='search-input' autocomplete='off' placeholder=' 过滤'>",
+            selectableFooter: "<a href='#' id='select-all'>全选 <i class='fa fa-arrow-right'></i></a>",
+            selectionFooter: "<a href='#' id='deselect-all'><i class='fa fa-arrow-left'> 撤销全选</i></a>",
+            afterInit: function(ms){
+              var that = this,
+                  $selectableSearch = that.$selectableUl.prev(),
+                  selectableSearchString = '#'+that.$container.attr('id')+' .ms-elem-selectable:not(.ms-selected)';
+              that.qs1 = $selectableSearch.quicksearch(selectableSearchString)
+              .on('keydown', function(e){
+                if (e.which === 40){
+                  that.$selectableUl.focus();
+                  return false;
+                }
+              });
+            },
+            afterSelect: function(){
+              this.qs1.cache();
+            },
+            afterDeselect: function(){
+              this.qs1.cache();
+            }
+        });
+        $("#select-all").click(function(){
+            $("#id_project_name").multiSelect('select_all');
+            return false;
+        });
+        $("#deselect-all").click(function(){
+            $("#id_project_name").multiSelect('deselect_all');
+            return false;
+        });
+
         $.validator.addMethod('IP4Checker', function(value, element) {
             return this.optional(element) || /^(([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))\.)(([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))\.){2}([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))$/.test(value);
     }, "请填写正确的IP地址。");

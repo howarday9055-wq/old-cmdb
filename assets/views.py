@@ -72,7 +72,7 @@ def add_asset(request):
         cpu = request.POST.get("cpu", "")
         memory = request.POST.get("memory", "")
         disk = request.POST.get("disk", "")
-        project_list = request.POST.getlist("project_name[]")
+        project_list = request.POST.getlist("project_name")
 
         # 数据修整
         os_release = re.search("centos", os_type, re.I).group() + " release " + \
@@ -128,7 +128,6 @@ def edit_asset(request, pri_ip):
         project_set = models.Project.objects.all()
         return render(request, "assets/edit_asset.html", locals())
     if request.method == "POST":
-        print(dir(request.POST))
         asset_type = request.POST.get("asset_type", "")
         hostname = request.POST.get("hostname", "")
         sn = request.POST.get("sn", "")
@@ -142,11 +141,18 @@ def edit_asset(request, pri_ip):
         cpu = request.POST.get("cpu", "")
         memory = request.POST.get("memory", "")
         disk = request.POST.get("disk", "")
-        project_list = request.POST.getlist("project_name[]")
+        project_list = request.POST.getlist("project_name")
 
         # 数据修整
-        os_release = re.search("centos", os_type, re.I).group() + " release " + \
-                     re.search("\d\S\d{1,2}", os_type).group()
+        if "centos" in os_type.lower():
+            os_release = re.search("centos", os_type, re.I).group() + " " + \
+                         re.search("\d\S\d{1,2}", os_type).group()
+        elif "red" in os_type.lower():
+            os_release = re.search("red hat", os_type, re.I).group() + " " + \
+                         re.search("\d\S\d{1,2}", os_type).group()
+
+        else:
+            os_release = os_type
 
         asset_edit = models.Asset.objects.filter(private_ip1=pri_ip)
         asset_edit.update(
@@ -166,6 +172,12 @@ def edit_asset(request, pri_ip):
         idc_ins = models.IDC.objects.get(name=idc)
         asset_edit[0].idc = idc_ins
         asset_edit[0].save()
+
+        # 移除旧项目
+        for pro_ins in asset_edit[0].project_name.all():
+            asset_edit[0].project_name.remove(pro_ins)
+
+        # 增加新项目
         for pro in project_list:
             pro_ins = models.Project.objects.get(name=pro)
             asset_edit[0].project_name.add(pro_ins)
