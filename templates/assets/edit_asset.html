@@ -170,27 +170,28 @@
         // 选中状态
         var select_status_obj = $("#status");
         var status = select_status_obj.attr("data-value");
-        select_status_obj.val(status).attr("selected", true);
+//        select_status_obj.val(status).attr("selected", true);
+        $("#status option[value='" + status + "']").prop("selected", true);
         // 选中机房
         var select_idc_obj = $("#idc");
         var idc_name = select_idc_obj.attr("data-value");
-        select_idc_obj.val(idc_name).attr("selected", true);
+        $("#idc option[value='" + idc_name + "']").prop("selected", true);
         // 选中所属项目
         var select_pro_obj = $("#id_project_name");
         var projects_str = select_pro_obj.attr("data-value");
         var projects_list = projects_str.split(",");
-        var options = select_pro_obj[0];
-        $.each(options, function(index, element){
-            $.each(projects_list, function(i, e){
-                if(element.value==e){
-                    options[index].remove();
-                    var option_element=$("<option></option>").val(e);
-                    option_element.attr("selected", "selected");
-                    option_element.text(element.innerText);
-                    select_pro_obj.append(option_element);
-                }
-            });
+//        console.log(projects_list);
+        $.each(projects_list, function (i, e) {
+            $("#id_project_name option[value='" + e + "']").prop("selected", "true");
         });
+//        var options = select_pro_obj[0].options;
+//        $.each(options, function(index, element){
+//            $.each(projects_list, function(i, e){
+//                if(element.value === e){
+//                    element.setAttribute("selected", "selected");
+//                }
+//            });
+//        });
 
         $("#id_project_name").multiSelect({
             selectableHeader: "<label><i class='fa fa-search'></i></label>" +
