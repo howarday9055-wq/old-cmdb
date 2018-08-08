@@ -21,7 +21,6 @@ class ResultCallback(CallbackBase):
         super(ResultCallback, self).__init__()
 
     def v2_runner_on_ok(self, result, **kwargs):
-        print(result._result)
         rc = result._result.get('rc', 0)
         msg = result._result.get('msg', None)
         self._out_msg = result._result.get('stdout_lines', msg)
@@ -123,7 +122,7 @@ def run_task(host_list, task_list):
     finally:
         if tqm is not None:
             tqm.cleanup()
-            shutil.rmtree(C.DEFAULT_LOCAL_TMP, True)
+        shutil.rmtree(C.DEFAULT_LOCAL_TMP, True)
 
 
 if __name__ == '__main__':
@@ -163,7 +162,7 @@ if __name__ == '__main__':
     # rsync_task = dict(action=dict(module='synchronize', args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=5 rsync_opts="--exclude-from=%s"' % (web_dir, remote_web_dir, web_exclude_dir)))
     task_list = [echo_hostname, ]
     # task_list = [rsync_task, ]
-    hosts_list = ['172.28.6.128, 172.28.6.129']
+    hosts_list = '172.28.6.128, 172.28.6.129'
     result = run_task(hosts_list, task_list)
     print(result)
 

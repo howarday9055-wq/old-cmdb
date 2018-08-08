@@ -24,6 +24,8 @@ urlpatterns = [
     url(r'^assets/', include('assets.urls')),
     url(r'^gpublish/', include('gpublish.urls')),
     url(r'^opstools/', include('opstools.urls')),
+    url(r'^new_assets/', include('new_assets.urls', namespace="new_assets")),
+    url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
     url(r'^login/', views.login),
     url(r'^logout/', views.logout),
     url(r'^$', views.index),

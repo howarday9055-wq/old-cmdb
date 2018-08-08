@@ -42,6 +42,7 @@ class Asset(models.Model):
     service_tags = models.ManyToManyField('Service', blank=True, verbose_name="服务标签")
     project_name = models.ManyToManyField('Project', blank=True, verbose_name="所属项目", default=None)
     memo = models.TextField(verbose_name="备注", null=True, blank=True)
+    owner = models.ForeignKey(User, related_name="assets", null=True, blank=True, on_delete=models.SET_NULL)
 
     def __str__(self):
         return "%s--%s--%s" % (self.sn, self.hostname, self.private_ip1)
