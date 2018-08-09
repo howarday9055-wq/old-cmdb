@@ -54,7 +54,7 @@ def insert_ip(all_ipv4=[]):
     return {
         "private_ip2": private_ip2,
         "private_ip3": private_ip3,
-        "public_ip": public_ip
+        "public_ip": ",".join(public_ip)
     }
 
 
@@ -122,7 +122,17 @@ def get_host_info(host_ip):
     host_info['status'] = status
     return host_info
 
+def get_all_host_info(hosts_ip):
+    hosts_info = dict()
+    for host_ip in hosts_ip:
+        host_info = get_host_info(host_ip)
+        hosts_info[host_ip] = host_info
+    return hosts_info
+
 
 if __name__ == "__main__":
-    ret_info = get_host_info("192.168.150.48")
+    hosts_list = ['172.30.101.210', '172.30.101.211', '172.30.101.22', '172.30.101.220', '172.30.101.221',
+                  '172.30.101.222', '172.30.101.223','172.30.101.224', '172.30.101.225', '172.30.101.226',
+                  '172.30.101.227', '172.30.101.228', '172.30.101.229', '172.30.101.23', '172.30.101.24']
+    ret_info = get_all_host_info(hosts_list)
     print(json.dumps(ret_info, indent=4))
