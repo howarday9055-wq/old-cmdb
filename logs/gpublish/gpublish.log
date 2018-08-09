@@ -1,0 +1,32 @@
+2018-08-09 16:23:20 [uWSGIWorker10Core0:140313752643712] [gpublish:204] [INFO] 发邮件通知lvchen@ztgame.com,shenbailing@ztgame.com,yuran@ztgame.com,YDPTJSZ@ztgame.com
+2018-08-09 16:23:20 [uWSGIWorker10Core0:140313752643712] [gpublish:205] [INFO] 测试审核
+        审核项目：PAY_BG
+        审核Git版本：1217b94e9aa46f357141b04ac
+        测试更新功能：更新内容：PAY_BG增加订单json日志
+
+版本：
+PAY_BG:
+版本：1217b94e9aa46f357141b04ace20d96e705a494e
+回滚：a1c7338247016c0e4b47b96cc7f8d0556a436a52
+
+灰度发布，及时看下日志是否到帐
+
+        请访问 cmdb.mobileztgame.com/gpublish/list_publish/PAY_BG/ 测试审核提交审核批注
+2018-08-09 16:23:20 [uWSGIWorker10Core0:140313752643712] [gpublish:208] [INFO] 发邮件通知测试负责人...成功
+2018-08-09 16:25:37 [uWSGIWorker7Core0:140313752643712] [gpublish:240] [INFO] 测试状态更改为已审核！
+2018-08-09 16:25:37 [uWSGIWorker7Core0:140313752643712] [gpublish:271] [INFO] 发邮件通知lixuesong@ztgame.com,longqiming@ztgame.com,wangjialong@ztgame.com,YDPTJSZ@ztgame.com
+2018-08-09 16:25:37 [uWSGIWorker7Core0:140313752643712] [gpublish:272] [INFO] 线上发布
+        发布项目：PAY_BG
+        发布Git版本：1217b94e9aa46f357141b04ac
+        更新功能：更新内容：PAY_BG增加订单json日志
+
+版本：
+PAY_BG:
+版本：1217b94e9aa46f357141b04ace20d96e705a494e
+回滚：a1c7338247016c0e4b47b96cc7f8d0556a436a52
+
+灰度发布，及时看下日志是否到帐
+
+        审核批注：测试通过
+        请访问 cmdb.mobileztgame.com/gpublish/list_publish/PAY_BG/ 线上发布执行发布任务
+2018-08-09 16:25:37 [uWSGIWorker7Core0:140313752643712] [gpublish:275] [INFO] 发邮件通知运维负责人...成功

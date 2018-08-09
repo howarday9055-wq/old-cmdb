@@ -12,8 +12,8 @@ sys.path.append("/home/frank/project/giant_autoops/lib/python3.6/site-packages/"
 import pymysql
 import json
 import os
-from .distinguish_ip import is_internal_ip
-from .mysql_cli import Mysql
+from distinguish_ip import is_internal_ip
+from mysql_cli import Mysql
 import re
 
 

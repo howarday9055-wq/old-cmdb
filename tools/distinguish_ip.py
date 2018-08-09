@@ -7,7 +7,7 @@
 172.16.0.0 - 172.31.255.255
 10.0.0.0 - 10.255.255.255
 """
-# from functools import reduce
+from functools import reduce
 
 def ip_into_int(ip):
     return reduce(lambda x, y: (x << 8) + y, map(int, ip.split('.')))
