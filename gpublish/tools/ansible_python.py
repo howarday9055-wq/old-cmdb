@@ -26,7 +26,7 @@ class ResultCallback(CallbackBase):
         self._out_msg = result._result.get('stdout_lines', msg)
         changed = result._result.get('changed', False)
         self.__out_put[result._host.name] = {
-            "result": self._out_msg,
+            "result": result._result,
             "rc": rc,
             "changed": changed,
             "failed": result.is_failed()
@@ -38,7 +38,7 @@ class ResultCallback(CallbackBase):
         self._out_msg = result._result.get('stderr_lines', msg)
         changed = result._result.get('changed', False)
         self.__out_put[result._host.name] = {
-            "result": self._out_msg,
+            "result": self.result._result,
             "rc": rc,
             "changed": changed,
             "failed": result.is_failed()
@@ -50,7 +50,7 @@ class ResultCallback(CallbackBase):
         self._out_msg = result._result.get('stderr_lines', msg)
         changed = result._result.get('changed', False)
         self.__out_put[result._host.name] = {
-            "result": self._out_msg,
+            "result": self.result._result,
             "rc": rc,
             "changed": changed,
             "failed": result.is_failed()
@@ -62,7 +62,7 @@ class ResultCallback(CallbackBase):
         self._out_msg = result._result.get('stderr_lines', msg)
         changed = result._result.get('changed', False)
         self.__out_put[result._host.name] = {
-            "result": self._out_msg,
+            "result": self.result._result,
             "rc": rc,
             "changed": changed,
             "failed": result.is_failed()
@@ -160,7 +160,8 @@ if __name__ == '__main__':
     # web_exclude_dir = os.path.join(exclude_dir, project)
     # remote_web_dir = "/var/www/html/"
     # rsync_task = dict(action=dict(module='synchronize', args='src=%s dest=%s delete=yes recursive=yes owner=yes group=yes perms=yes mode=push rsync_timeout=5 rsync_opts="--exclude-from=%s"' % (web_dir, remote_web_dir, web_exclude_dir)))
-    task_list = [echo_hostname, ]
+    facts = dict(action=dict(module="setup", args="filter=ansible_hostname"))
+    task_list = [facts, ]
     # task_list = [rsync_task, ]
     hosts_list = '172.28.6.128, 172.28.6.129'
     result = run_task(hosts_list, task_list)

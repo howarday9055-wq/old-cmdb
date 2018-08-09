@@ -40,26 +40,6 @@ class ResultCallback(CallbackBase):
             self.results_raw['unreachable'][host] = result._result
         return self.results_raw
 
-    def get_result2(self):
-        self.results_raw = dict(success=dict(), failed=dict(), unreachable=dict())
-        for host, result in self.host_ok.items():
-            self.results_raw['success'][host] = {
-                "result_host": result._host,
-                "result_result": result._result,
-                "result_task": result._task,
-                "result_task_fileds": result._task_fields,
-                "result_is_changed": result.is_changed,
-                "result.task_name": result.task_name
-            }
-
-        for host, result in self.host_failed.items():
-            self.results_raw['failed'][host] = result
-
-        for host, reuslt in self.host_unreachable.items():
-            self.results_raw['unreachable'][host] = result
-        return self.results_raw
-
-
 
 class AnsibleAPI(object):
     # 使用ansible api 执行ad-hoc、playbook
@@ -151,10 +131,9 @@ class AnsibleAPI(object):
                                     self.loader,
                                     self.options,
                                     self.passwords)
-        # playbook._tqm._stdout_callback = self.results_callback
+        playbook._tqm._stdout_callback = self.results_callback
         result = playbook.run()
-        # return (result, self.results_callback.get_result2())
-        # return result
+        return (result, self.results_callback.get_result())
 
 if __name__ == "__main__":
     import json

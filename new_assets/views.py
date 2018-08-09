@@ -31,10 +31,11 @@ class AssetList(generics.ListCreateAPIView):
 
 
 class AssetDetail(generics.RetrieveUpdateDestroyAPIView):
+    lookup_field = "private_ip1"
     queryset = Asset.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticatedOrReadOnly, IsOwnerOrReadOnly, )
-    authentication_classes = (CsrfExemptSessionAuthentication, authentication.BaseAuthentication)
+    authentication_classes = (CsrfExemptSessionAuthentication, authentication.BasicAuthentication)
 
 
 class UserList(generics.ListAPIView):
@@ -43,5 +44,6 @@ class UserList(generics.ListAPIView):
 
 
 class UserDetail(generics.RetrieveAPIView):
+    lookup_field = "pk"
     queryset = User.objects.all()
     serializer_class = UserSerializer

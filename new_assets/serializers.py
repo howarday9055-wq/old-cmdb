@@ -6,7 +6,7 @@ from new_assets import views
 
 class AssetSerializer(serializers.HyperlinkedModelSerializer):
     owner = serializers.ReadOnlyField(source="owner.username")
-    url = serializers.HyperlinkedIdentityField(view_name="new_assets:asset-detail")
+    url = serializers.HyperlinkedIdentityField(view_name="new_assets:asset-detail", lookup_field="private_ip1")
     class Meta:
         model = models.Asset
         fields = (
@@ -29,7 +29,7 @@ class AssetSerializer(serializers.HyperlinkedModelSerializer):
 
 
 class UserSerializer(serializers.HyperlinkedModelSerializer):
-    assets = serializers.HyperlinkedRelatedField(many=True, view_name="new_assets:asset-detail", read_only=True)
+    assets = serializers.HyperlinkedRelatedField(many=True, view_name="new_assets:asset-detail", read_only=True, lookup_field="private_ip1")
     url = serializers.HyperlinkedIdentityField(view_name="new_assets:user-detail")
 
     class Meta:

@@ -31,7 +31,8 @@ class Asset(models.Model):
     os_type = models.CharField(max_length=64, verbose_name="操作系统")
     idc = models.ForeignKey('IDC', verbose_name="所在机房", null=True, blank=True, on_delete=models.SET_NULL)
 
-    public_ip = models.GenericIPAddressField(verbose_name="公网IP", null=True, blank=True)
+    # public_ip = models.GenericIPAddressField(verbose_name="公网IP", null=True, blank=True)
+    public_ip = models.CharField(max_length=64, verbose_name="公网IP", null=True, blank=True)
     private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", unique=True)
     private_ip2 = models.GenericIPAddressField(verbose_name="内网IP_2", null=True, blank=True)
     private_ip3 = models.GenericIPAddressField(verbose_name="内网IP_3", null=True, blank=True)
