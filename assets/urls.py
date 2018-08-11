@@ -8,6 +8,7 @@ urlpatterns = [
     url(r'^alist/', views.alist, name="alist"),
     url(r'^dashboard/', views.dashboard, name="dashboard"),
     url(r'^detail/(?P<asset_id>[0-9]+)/$', views.detail, name="detail"),
+    url(r'^detail/(?P<pri_ip>\d{1,3}\S\d{1,3}\S\d{1,3}\S\d{1,3})/$', views.asset_detail, name="asset_detail"),
     url(r'^$', views.index),
 
     url(r'^add_asset/', views.add_asset, name="add_asset"),

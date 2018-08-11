@@ -45,8 +45,15 @@ def dashboard(request):
 
 @login_required
 def detail(request, asset_id):
+    # 弃用
     asset = get_object_or_404(models.Asset, pk=asset_id)
     return render(request, "assets/detail.html", locals())
+
+
+@login_required
+def asset_detail(request, pri_ip):
+    asset = get_object_or_404(models.Asset, private_ip1=pri_ip)
+    return render(request, "assets/asset_detail.html", locals())
 
 
 @login_required

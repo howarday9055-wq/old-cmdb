@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
 <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
 <link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/layui/css/layui.css' %}">
 <style>
     .fancybox-slide--iframe .fancybox-content {
         width: 1250px;
@@ -79,21 +80,34 @@
                             <td class="text-center">{{ asset.os_type }}</td>
                             <td class="text-center">{{ asset.idc|default:"-" }}</td>
                             <td class="text-center">{{ asset.public_ip }}</td>
-                            <td class="text-center">{{ asset.private_ip1 }}</td>
+                            <td class="text-center private-ip">{{ asset.private_ip1 }}</td>
                             <td class="text-center">{{ asset.cpu }} 核</td>
                             <td class="text-center">{{ asset.memory }}G</td>
                             <td class="text-center">{{ asset.disk }}G</td>
 
                             <td class="text-center">
-                                <a href="{% url 'assets:detail' asset.id %}">
-                                    <button class="btn btn-success">详情</button>
-                                </a>
+                                <button class="btn btn-success" id="show-asset-detail" data-url="{% url 'assets:asset_detail' asset.private_ip1 %}">详情</button>
                             </td>
                         </tr>
                         {% empty %}
                             <tr>没有数据！</tr>
                         {% endfor %}
                         </tbody>
+                        <tfoot>
+                        <tr>
+                            <th class="text-center">序号</th>
+                            <th class="text-center">主机名</th>
+                            <th class="text-center">所属项目</th>
+                            <th class="text-center">操作系统</th>
+                            <th class="text-center">所在机房</th>
+                            <th class="text-center">公网IP</th>
+                            <th class="text-center">内网IP</th>
+                            <th class="text-center">CPU核数</th>
+                            <th class="text-center">内存</th>
+                            <th class="text-center">硬盘</th>
+                            <th class="text-center">操作</th>
+                        </tr>
+                        </tfoot>
 
                     </table>
                 </div>  <!-- box-body -->
@@ -107,7 +121,32 @@
 {% block script %}
 <script src="{% static 'plugins/datatables/dataTables.select.min.js' %}"></script>
 <script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script src="{% static 'plugins/layui/layui.js' %}"></script>
 <!-- page script -->
+<script>
+    layui.use(['layer', 'form'], function () {
+        var layer = layui.layer,
+            form = layui.form;
+    });
+    $(document).ready(function () {
+        $("button#show-asset-detail").on("click", function () {
+            var pri_ip = $(this).closest("tr").find(".private-ip").text();
+            var get_url = $(this).attr("data-url");
+//            layui.use(['layer', 'form'], function () {
+//                var layer = layui.layer,
+//                    form = layui.form;
+                layer.open({
+                    type: 2,
+                    title: "资产详情",
+                    shadeClose: true,
+                    shade: 0.8,
+                    area: ['1200px', '90%'],
+                    content: get_url
+                });
+//            });
+        });
+    });
+</script>
 <script>
     $(document).ready(function () {
         var table = $('#assets_table').DataTable({
@@ -149,18 +188,31 @@
                 $(".edit_asset").removeAttr("disabled");
                 $(".del_asset").removeAttr("disabled");
                 // 编辑
-                var tr_obj = $("tbody tr.selected");
-                var pri_ip = table.row(tr_obj).data()[6];
-                $(".edit_asset").attr({
-                    "data-src": "/assets/edit_asset/" + pri_ip + "/",
-                    "data-type": "iframe"
-                });
+//                var tr_obj = $("tbody tr.selected");
+//                var pri_ip = table.row(tr_obj).data()[6];
+//                $(".edit_asset").attr({
+//                    "data-src": "/assets/edit_asset/" + pri_ip + "/",
+//                    "data-type": "iframe"
+//                });
             }
         });
-
         $('#assets_table_filter').append(' <button data-fancybox class="btn btn-primary add_asset fancybox">新增</button>');
-        $('#assets_table_filter').append(' <button data-fancybox class="btn btn-default edit_asset fancybox">编辑</button>');
+        $('#assets_table_filter').append(' <button class="btn btn-default edit_asset">编辑</button>');
         $('#assets_table_filter').append(' <button class="btn btn-default del_asset">删除</button>');
+
+        // 编辑
+        $("button.edit_asset").on('click', function () {
+            var tr_obj = $("tbody tr.selected");
+            var pri_ip = table.row(tr_obj).data()[6];
+            layer.open({
+                type: 2,
+                title: "资产编辑",
+                shadeClose: true,
+                shade: 0.8,
+                area: ['1200px', '70%'],
+                content: "/assets/edit_asset/" + pri_ip + "/"
+            });
+        });
 
         // 新增
         $(".add_asset").attr({
@@ -238,10 +290,8 @@
         // 编辑、删除未选中行不可点击
         $(".edit_asset").attr("disabled", "true");
         $(".del_asset").attr("disabled", "true");
-
     });
-
-
 </script>
+
 
 {% endblock %}

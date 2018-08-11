@@ -1,0 +1,131 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'adminlte/css/AdminLTE.min.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/font-awesome/css/font-awesome.min.css' %}">
+</head>
+<body>
+<section class="content">
+    <div class="box">
+        <div class="box-header with-border">
+            <h3 class="box-title"><strong class="btn btn-block btn-primary btn-lg">资产：{{ asset.private_ip1 }}</strong></h3>
+        </div>
+
+        <div class="box-body">
+            <h4><b>系统信息：</b></h4>
+            <table border="1" class="table table-responsive" style="border-left:3px solid deepskyblue;border-bottom:1px solid deepskyblue">
+                <thead>
+                    <tr>
+                        <th>资产类型</th>
+                        <th>主机名</th>
+                        <th>序列号</th>
+                        <th>操作系统</th>
+                        <th>CPU核数</th>
+                        <th>内存(GB)</th>
+                        <th>硬盘(GB)</th>
+                        <th>资产状态</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        {% if asset.asset_type == "pm" %}
+                                <td class="text-blue text-bold">{{ asset.get_asset_type_display }}</td>
+                            {% elif asset.asset_type == "vm" %}
+                                <td class="text-green text-bold">{{ asset.get_asset_type_display }}</td>
+                            {% endif %}
+                            <td>{{ asset.hostname }}</td>
+                            <td>{{ asset.sn }}</td>
+                            <td>{{ asset.os_type }}</td>
+                            <td>{{ asset.cpu }}</td>
+                            <td>{{ asset.memory }}</td>
+                            <td>{{ asset.disk }}</td>
+                            {% if asset.status == 0 %}
+                                <td><label class="label label-success">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 1 %}
+                                <td><label class="label label-warning">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 2 %}
+                                <td><label class="label label-default">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 3 %}
+                                <td><label class="label label-danger">{{ asset.get_status_display }}</label></td>
+                            {% elif asset.status == 4 %}
+                                <td><label class="label label-info">{{ asset.get_status_display }}</label></td>
+                            {% endif %}
+                    </tr>
+                </tbody>
+            </table>
+            <br />
+            <h4><b>网络信息：</b></h4>
+            <table border="1" class="table table-responsive" style="border-left:3px solid deepskyblue;border-bottom:1px solid deepskyblue">
+                <thead>
+                    <tr>
+                        <th>所在机房</th>
+                        <th>公网IP</th>
+                        <th>管理IP</th>
+                        <th>内网IP</th>
+                        <th>内网IP</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{{ asset.idc|default:"-" }}</td>
+                        <td>{{ asset.public_ip }}</td>
+                        <td>{{ asset.private_ip1 }}</td>
+                        <td>{{ asset.private_ip2 }}</td>
+                        <td>{{ asset.private_ip3 }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br />
+            <h4><b>配置信息：</b></h4>
+            <table border="1" class="table table-responsive" style="border-left:3px solid deepskyblue;border-bottom:1px solid deepskyblue">
+                <thead>
+                    <tr>
+                        <th>所在项目</th>
+                        <th>使用域名</th>
+                        <th>项目简介</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in asset.project_name.all %}     <!-- ManyToMany -->
+                        <tr>
+                            <td>
+                                <label class="label label-default">{{ project.name }}</label>
+                            </td>
+                            <td>
+                                <label class="label label-default">{{ project.domain_name }}:{{ project.port }}</label>
+                            </td>
+                            <td>
+                                <label class="label label-default">{{ project.cn_name }}</label>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <br />
+            <h4><b>服务管理：</b></h4>
+            <table border="1" class="table table-responsive" style="border-left:3px solid deepskyblue;border-bottom:1px solid deepskyblue">
+                <thead>
+                    <tr>
+                        <th>运行服务</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            {% for service_tag in asset.service_tags.all %}     <!-- ManyToMany -->
+                            <label class="label label-primary">{{ service_tag.name }}</label>
+                            {% empty %}
+                            -
+                            {% endfor %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
