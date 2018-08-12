@@ -1,0 +1,31 @@
+{% load staticfiles %}
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>异常主机</title>
+</head>
+<body>
+        <table border="0" cellspacing="10">
+            <thead>
+            <tr>
+                <th>资产IP</th>
+                <th>资产所在机房</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for asset in except_assets %}
+            <tr>
+                <td>{{ asset.private_ip1 }}</td>
+                <td>{{ asset.idc|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>没有数据！</tr>
+            {% endfor %}
+            </tbody>
+        </table>
+</body>
+</html>

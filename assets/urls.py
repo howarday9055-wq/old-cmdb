@@ -15,4 +15,5 @@ urlpatterns = [
     url(r'^edit_asset/(?P<pri_ip>\d{1,3}\S\d{1,3}\S\d{1,3}\S\d{1,3})/$', views.edit_asset, name="edit_asset"),
     url(r'^delete_asset/(?P<pri_ip>\d{1,3}\S\d{1,3}\S\d{1,3}\S\d{1,3})/$', views.delete_asset, name="delete_asset"),
     url(r'^auto/addAssets/$', views.autoadd, name="autoadd"),
+    url(r'^assets_exception_report/$', views.assets_exception_report),
 ]

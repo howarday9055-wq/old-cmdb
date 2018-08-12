@@ -7,8 +7,10 @@ from django.http import JsonResponse
 from django.http import HttpResponseRedirect
 from django.views.decorators.csrf import csrf_exempt
 import json
+from django.contrib.auth.models import User
 from assets import models
-# from assets import asset_handler
+from django.template import loader
+from gpublish.task import sendemail
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
 import re
@@ -236,3 +238,29 @@ def autoadd(request):
                 return HttpResponse(e)
         else:
             return HttpResponse("没有资产sn序列号，请检查数据！")
+
+
+def assets_exception_report(request):
+    except_assets = models.Asset.objects.filter(status=2)
+    except_assets_ip_raw = models.Asset.objects.values_list("private_ip1").filter(status=2)
+    except_assets_ip = []
+    for ip in except_assets_ip_raw:
+        except_assets_ip.append(ip[0])
+    subject = "连不上的资产主机"
+    message = "\n".join(except_assets_ip)
+    from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
+    recipient_list = []
+    users = User.objects.filter(groups__name="管理员")
+    users_email = users.values_list("email")
+    for email in users_email:
+        recipient_list.append(email[0])
+    html_message = loader.render_to_string("email/assets_exception.html", locals())
+
+    try:
+        logger.info("发邮件通知%s" % ','.join(recipient_list))
+        logger.info(message)
+        sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
+        logger.info("发邮件通知运维负责人...成功")
+    except Exception as e:
+        logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
+    return HttpResponse(message)

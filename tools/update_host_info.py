@@ -12,14 +12,21 @@ sys.path.append("/home/frank/project/giant_autoops/giant_autoops/")
 import json
 import os
 from tools import is_internal_ip
-from tools import Mysql
+from tools import Mysql, Logger
+from tools import render_template, sendemail
 import requests
 from requests.auth import HTTPBasicAuth
 from urllib.parse import urljoin
 
 
-def get_all_host_ip():
+logger = Logger("update_host", "/data/giant/logs/update_hosts.log")
+
+
+def get_hosts_ip(flag=None):
     # 获取入库资产IP
+    flags = [0, 1, 2, 3, 4]
+    assert flag in flags, "flag must be in %s" % flags
+    ip_list = []
     db_config = {
         "host": "127.0.0.1",
         "port": 3306,
@@ -28,10 +35,14 @@ def get_all_host_ip():
         "database": "giant_autoops"
     }
     db = Mysql(**db_config)
-    db.exe_sql("select private_ip1 from assets_asset")
-    ip_list = []
-    for ip in db.fetch_all():
-        ip_list.append(ip[0])
+    if flag is None:
+        db.exe_sql("select private_ip1 from assets_asset")
+        for ip in db.fetch_all():
+            ip_list.append(ip[0])
+    else:
+        db.exe_sql("select private_ip1 from assets_asset where status=%s" % flag)
+        for ip in db.fetch_all():
+            ip_list.append(ip[0])
     db.close()
     return ip_list
 
@@ -143,14 +154,18 @@ def requests_patch_host(host_ip):
         print("\033[1;36m更新资产[%s]信息\033[0m" % host_ip)
         print(data)
     else:
-        print("更新主机[%s]信息...失败，原因：%s" % (host_ip, e))
+        print("更新主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.status_code))
+        logger.error("更新主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.status_code))
 
 
 if __name__ == "__main__":
-    hosts_list = get_all_host_ip()
+    all_hosts = get_hosts_ip()
     # print(hosts_list)
     # ret_info = get_all_host_info(hosts_list)
     # print(ret_info)
     # ret_info = get_host_info("10.10.100.11")
     # print(json.dumps(ret_info, indent=4))
-    requests_patch_host("192.168.101.24")
+    for host in all_hosts:
+        requests_patch_host(host)
+    requests.get("http://cmdb.mobileztgame.com/assets/assets_exception_report/")
+
