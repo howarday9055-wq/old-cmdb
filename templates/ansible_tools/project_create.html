@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}新建项目{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/admin.css' %}">
+<link rel="stylesheet" href="{% static 'ansible_tools/css/ansible_tools.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <a href="{% url 'ansible_tools:projects_list' %}" class="custom-return"><i class="layui-icon layui-icon-return"></i> Projects</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'ansible_tools:projects_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+        <li class="active">Create project</li>
+    </ol>
+</div>
+
+<div class="content">
+    <div class="layui-fluid">
+        <div class="layui-card">
+            <div class="layui-card-header">New project</div>
+            <div class="layui-card-body" style="padding: 15px;">
+                <form class="layui-form" id="new-project-form" data-url="{% url 'ansible_tools:project_create' %}">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Name</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="project_name" placeholder="Project name" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Repository type</label>
+                            <div class="layui-input-inline">
+                                <select name="repository_type">
+                                    <option value></option>
+                                    <option value="0">GIT</option>
+                                    <option value="1" selected>MANUAL</option>
+                                    <option value="2">TAR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Update before execution</label>
+                            <div class="layui-input-inline">
+                                <input type="checkbox" name="if_update" lay-skin="switch" lay-text="ON|OFF">
+                            </div>
+                            <div class="help-block">If true, project will be updated before execution.</div>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item layui-form-text">
+                        <label class="layui-form-label">Notes</label>
+                        <div class="layui-input-block">
+                            <textarea name="notes" placeholder="Not required field, just for your notes" class="layui-textarea"></textarea>
+                        </div>
+                    </div>
+                    <div class="layui-form-item layui-layout-admin">
+                        <div class="layui-input-block">
+                            <div class="layui-footer" style="left: 220px;height: 80px;">
+                                <button class="layui-btn layui-btn-normal">Create</button>
+                                <button type="reset" class="layui-btn layui-btn-primary">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- layui-card -->
+    </div> <!-- layui-fluid -->
+</div> <!-- content -->
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
+<script>
+    layui.use('form', function () {
+        var form = layui.form;
+    });
+$(document).ready(function () {
+    $("#new-project-form").validate({
+        rules: {
+            project_name: "required",
+            repository_type: "required"
+        },
+        messages: {
+            project_name: "该字段不能为空",
+            repository_type: "该字段不能为空"
+        },
+        submitHandler: function(form){
+            var post_url = $(form).attr("data-url");
+            $(form).attr({
+                "action": post_url,
+                "method": "POST"
+            });
+            form.submit();
+        }
+    })
+});
+</script>
+{% endblock %}

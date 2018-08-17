@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
     <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
-    <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/layui/css/layui.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/jquery-multi-select/css/multi-select.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/font-awesome/css/font-awesome.min.css' %}">
     <style>
@@ -162,7 +162,7 @@
 <script src="{% static 'plugins/jQuery/jQuery-2.2.0.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
-<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script src="{% static 'plugins/layui/layui.js' %}"></script>
 <script src="{% static 'plugins/jquery-multi-select/js/jquery.multi-select.js' %}"></script>
 <script src="{% static 'plugins/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
 <script>
@@ -317,8 +317,9 @@
                             confirmButtonText: "确认",
                         }).then((result) => {
                             if(result.value){
-                                parent.jQuery.fancybox.getInstance().close();
-                                parent.window.location.reload();
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+//                                parent.window.location.reload();
                             }
                         })
                     },

@@ -25,6 +25,7 @@ class AssetList(generics.ListCreateAPIView):
     queryset = Asset.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticatedOrReadOnly, )
+    authentication_classes = (CsrfExemptSessionAuthentication, authentication.BasicAuthentication)
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)

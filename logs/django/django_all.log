@@ -1,0 +1,953 @@
+2018-08-16 18:54:52 [Thread-168:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 18:54:52 [Thread-168:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 18:54:52 [Thread-169:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 18:54:52 [Thread-170:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:54:54.989133'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:54:54.989133')
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 18:54:54 [Thread-171:140493455345408] [django.db.backends:91] [DEBUG] (0.000) UPDATE `projects_name` SET `name` = 'test_test', `repository_type` = 1, `if_update` = 0, `notes` = '', `owner_id` = 17 WHERE `projects_name`.`id` = 19; args=('test_test', 1, False, '', 17, 19)
+2018-08-16 18:54:55 [Thread-171:140493455345408] [django.server:124] [INFO] "POST /ansible_tools/project_edit/19/ HTTP/1.1" 200 35
+2018-08-16 18:54:55 [Thread-172:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/icon.png HTTP/1.1" 200 11493
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:54:57.670542'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:54:57.670542')
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 18:54:57 [Thread-173:140493455345408] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17408
+2018-08-16 18:54:57 [Thread-179:140493438560000] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 18:54:57 [Thread-175:140493480523520] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 18:54:57 [Thread-177:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 18:54:57 [Thread-176:140493463738112] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 18:54:57 [Thread-181:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 18:54:57 [Thread-178:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 18:54:57 [Thread-182:140493446952704] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 18:54:57 [Thread-184:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 18:54:57 [Thread-183:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 18:54:57 [Thread-174:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 18:54:58 [Thread-185:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 18:54:58 [Thread-186:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 18:54:58 [Thread-187:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 18:54:58 [Thread-180:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 18:54:58 [Thread-188:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 18:54:58 [Thread-191:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 18:54:58 [Thread-192:140493463738112] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 18:54:58 [Thread-190:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 18:54:58 [Thread-194:140493463738112] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 18:54:58 [Thread-195:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 18:54:59 [Thread-189:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 18:54:59 [Thread-197:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 18:54:59 [Thread-198:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 18:54:59 [Thread-196:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 18:54:59 [Thread-193:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 18:54:59 [Thread-199:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:54:59.420270'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:54:59.420270')
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 18:54:59 [Thread-201:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 18:54:59 [Thread-200:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 18:54:59 [Thread-202:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 18:54:59 [Thread-203:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 18:54:59 [Thread-204:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:59:32.515200'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:59:32.515200')
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 18:59:32 [Thread-205:140493480523520] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17444
+2018-08-16 18:59:32 [Thread-210:140493472130816] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 18:59:32 [Thread-207:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 18:59:32 [Thread-208:140493446952704] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 18:59:32 [Thread-211:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 18:59:32 [Thread-213:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 18:59:32 [Thread-206:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 18:59:32 [Thread-214:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 18:59:32 [Thread-209:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 18:59:32 [Thread-216:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 18:59:32 [Thread-215:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 18:59:32 [Thread-217:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 18:59:33 [Thread-218:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 18:59:33 [Thread-219:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 18:59:33 [Thread-220:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 18:59:33 [Thread-212:140493463738112] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 18:59:33 [Thread-221:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 18:59:33 [Thread-222:140493463738112] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 18:59:33 [Thread-223:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 18:59:33 [Thread-225:140493480523520] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 18:59:33 [Thread-224:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 18:59:33 [Thread-227:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 18:59:33 [Thread-228:140493472130816] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 18:59:34 [Thread-229:140493472130816] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 18:59:34 [Thread-226:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 18:59:34 [Thread-230:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 18:59:34 [Thread-231:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 18:59:34 [Thread-232:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 18:59:34 [Thread-233:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:59:34.299159'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:59:34.299159')
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 18:59:34 [Thread-234:140493455345408] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 18:59:34 [Thread-235:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 18:59:34 [Thread-236:140493438560000] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:59:42.176815'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:59:42.176815')
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 18:59:42 [Thread-237:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17444
+2018-08-16 18:59:42 [Thread-242:140493480523520] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 18:59:42 [Thread-239:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 18:59:42 [Thread-240:140493472130816] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 18:59:42 [Thread-243:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 18:59:42 [Thread-245:140493446952704] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 18:59:42 [Thread-246:140493446952704] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 18:59:42 [Thread-241:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 18:59:42 [Thread-238:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 18:59:42 [Thread-247:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 18:59:42 [Thread-248:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 18:59:42 [Thread-249:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 18:59:43 [Thread-250:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 18:59:43 [Thread-251:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 18:59:43 [Thread-252:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 18:59:43 [Thread-244:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 18:59:43 [Thread-253:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 18:59:43 [Thread-254:140493455345408] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 18:59:43 [Thread-255:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 18:59:43 [Thread-259:140493446952704] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 18:59:43 [Thread-258:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 18:59:43 [Thread-256:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 18:59:43 [Thread-260:140493446952704] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 18:59:43 [Thread-261:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 18:59:43 [Thread-262:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 18:59:43 [Thread-263:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 18:59:43 [Thread-257:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 18:59:43 [Thread-264:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 18:59:43 [Thread-265:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 18:59:43.979805'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 18:59:43.979805')
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 18:59:43 [Thread-266:140493455345408] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 18:59:44 [Thread-267:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 18:59:44 [Thread-268:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 19; args=(19,)
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:12:49.733129'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:12:49.733129')
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:12:49 [Thread-269:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/project_edit/19/ HTTP/1.1" 200 19120
+2018-08-16 19:12:49 [Thread-275:140493472130816] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:12:49 [Thread-271:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:12:49 [Thread-273:140493463738112] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:12:49 [Thread-274:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:12:49 [Thread-276:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:12:49 [Thread-277:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:12:49 [Thread-278:140493455345408] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:12:50 [Thread-272:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:12:50 [Thread-270:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:12:50 [Thread-279:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:12:50 [Thread-282:140493446952704] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:12:50 [Thread-281:140493438560000] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:12:50 [Thread-286:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:12:50 [Thread-283:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:12:50 [Thread-284:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:12:50 [Thread-285:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:12:50 [Thread-287:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:12:50 [Thread-288:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:12:50 [Thread-289:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:12:50 [Thread-290:140493438560000] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:12:50 [Thread-292:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:12:50 [Thread-291:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:12:50 [Thread-293:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:12:50 [Thread-280:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:12:50 [Thread-294:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:12:50.766046'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:12:50.766046')
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.db.backends:91] [DEBUG] (0.002) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:12:50 [Thread-295:140493455345408] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:12:50 [Thread-296:140493438560000] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:12:50 [Thread-297:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:12:52.861553'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:12:52.861553')
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:12:52 [Thread-298:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:12:52 [Thread-302:140493480523520] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:12:52 [Thread-300:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:12:52 [Thread-304:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:12:52 [Thread-303:140493463738112] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:12:53 [Thread-306:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:12:53 [Thread-307:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:12:53 [Thread-299:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:12:53 [Thread-308:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:12:53 [Thread-309:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:12:53 [Thread-301:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:12:53 [Thread-310:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:12:53 [Thread-311:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:12:53 [Thread-312:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:12:53 [Thread-313:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:12:54 [Thread-314:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:12:54 [Thread-315:140493472130816] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:12:54 [Thread-305:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:12:54 [Thread-316:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:12:54 [Thread-317:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:12:54 [Thread-319:140493472130816] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:12:54 [Thread-320:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:12:54 [Thread-321:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:12:54 [Thread-318:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:12:54 [Thread-323:140493463738112] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:12:54 [Thread-322:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:12:54 [Thread-324:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:12:54 [Thread-325:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:12:54 [Thread-326:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:12:54.612080'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:12:54.612080')
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:12:54 [Thread-327:140493455345408] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:12:54 [Thread-329:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:12:54 [Thread-328:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:13:45.774363'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:13:45.774363')
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:13:45 [Thread-330:140493455345408] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:13:45 [Thread-332:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:13:45 [Thread-335:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:13:45 [Thread-333:140493480523520] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:13:45 [Thread-338:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:13:45 [Thread-336:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:13:45 [Thread-339:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:13:45 [Thread-334:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:13:46 [Thread-340:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:13:46 [Thread-331:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:13:46 [Thread-341:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:13:46 [Thread-342:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:13:46 [Thread-343:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:13:46 [Thread-344:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:13:46 [Thread-337:140493446952704] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:13:46 [Thread-345:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:13:47 [Thread-346:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:13:47 [Thread-347:140493455345408] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:13:47 [Thread-348:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:13:47 [Thread-350:140493438560000] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:13:47 [Thread-352:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:13:47 [Thread-351:140493472130816] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2449
+2018-08-16 19:13:47 [Thread-349:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:13:47 [Thread-355:140493472130816] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:13:47 [Thread-353:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:13:47 [Thread-354:140493446952704] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:13:47 [Thread-356:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:13:47.534790'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:13:47.534790')
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:13:47 [Thread-357:140493438560000] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:14:35.240104'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:14:35.240104')
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:14:35 [Thread-358:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:14:35 [Thread-360:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:14:35 [Thread-361:140493472130816] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:14:35 [Thread-362:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:14:35 [Thread-363:140493480523520] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:14:35 [Thread-366:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:14:35 [Thread-367:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:14:35 [Thread-364:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:14:35 [Thread-368:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:14:35 [Thread-369:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:14:35 [Thread-370:140493463738112] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:14:35 [Thread-359:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:14:36 [Thread-371:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:14:36 [Thread-372:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:14:36 [Thread-373:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:14:36.382830'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:14:36.382830')
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:14:36 [Thread-377:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:14:36 [Thread-376:140493455345408] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:14:36 [Thread-374:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:14:36 [Thread-365:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:14:36 [Thread-375:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:14:36 [Thread-378:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:14:36 [Thread-380:140493438560000] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:14:36 [Thread-381:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:14:36 [Thread-383:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:14:36 [Thread-384:140493472130816] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:14:36 [Thread-386:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:14:36 [Thread-387:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:14:36 [Thread-389:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:14:36 [Thread-388:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:14:36 [Thread-382:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:14:36 [Thread-379:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:14:37 [Thread-390:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:14:37 [Thread-391:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:14:37 [Thread-392:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:14:37 [Thread-393:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:14:37 [Thread-385:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:14:37 [Thread-394:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:14:37 [Thread-395:140493472130816] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:14:37 [Thread-396:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:14:37 [Thread-399:140493455345408] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:14:37 [Thread-400:140493446952704] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2451
+2018-08-16 19:14:37 [Thread-397:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:14:37 [Thread-401:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:14:38 [Thread-403:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:14:38 [Thread-402:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:14:38 [Thread-398:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:14:38 [Thread-404:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:14:38 [Thread-405:140493463738112] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:14:38 [Thread-406:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:14:38.347611'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:14:38.347611')
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:14:38 [Thread-407:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:14:38 [Thread-408:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:14:38 [Thread-409:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:14:41 [Thread-410:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/icon.png HTTP/1.1" 200 11493
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:16:18.416520'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:16:18.416520')
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:16:18 [Thread-411:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:16:18 [Thread-416:140493472130816] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:16:18 [Thread-413:140493480523520] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:16:18 [Thread-414:140493446952704] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:16:18 [Thread-415:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:16:18 [Thread-419:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:16:18 [Thread-420:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:16:18 [Thread-417:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:16:18 [Thread-412:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:16:18 [Thread-422:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:16:18 [Thread-421:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:16:18 [Thread-423:140493463738112] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:16:19 [Thread-424:140493463738112] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:16:19 [Thread-425:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:16:19 [Thread-426:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:16:19 [Thread-418:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:16:19 [Thread-427:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:16:19 [Thread-428:140493480523520] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:16:19 [Thread-429:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:16:19 [Thread-431:140493438560000] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2451
+2018-08-16 19:16:19 [Thread-432:140493480523520] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:16:19 [Thread-434:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:16:19 [Thread-430:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:16:19 [Thread-436:140493455345408] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:16:20 [Thread-435:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:16:20 [Thread-433:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:16:20 [Thread-437:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:16:20 [Thread-438:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:16:20 [Thread-439:140493438560000] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:16:20.219164'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:16:20.219164')
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:16:20 [Thread-440:140493438560000] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:16:20 [Thread-441:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:16:20 [Thread-442:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:17.591773'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:17.591773')
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:17:17 [Thread-443:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17464
+2018-08-16 19:17:17 [Thread-444:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2451
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:17.853270'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:17.853270')
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:17:17 [Thread-445:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:17:17 [Thread-446:140493463738112] [django.server:124] [INFO] "GET /static/image/favicon.ico HTTP/1.1" 200 9662
+2018-08-16 19:17:21 [Thread-448:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/loading-1.gif HTTP/1.1" 200 701
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 19; args=(19,)
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:21.704592'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:21.704592')
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:21 [Thread-447:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/project_edit/19/ HTTP/1.1" 200 19120
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:21.804747'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:21.804747')
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:17:21 [Thread-449:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.db.backends:91] [DEBUG] (0.001) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 19; args=(19,)
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:50.821453'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:50.821453')
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:50 [Thread-450:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/project_edit/19/ HTTP/1.1" 200 19120
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:17:50.920916'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:17:50.920916')
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:17:50 [Thread-451:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:03.922292'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:03.922292')
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:19:03 [Thread-452:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17460
+2018-08-16 19:19:03 [Thread-453:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:04.108126'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:04.108126')
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:04 [Thread-454:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:04 [Thread-455:140493463738112] [django.server:124] [INFO] "GET /static/image/favicon.ico HTTP/1.1" 200 9662
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 19; args=(19,)
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:06.815948'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:06.815948')
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:06 [Thread-456:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/project_edit/19/ HTTP/1.1" 200 19120
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:06.922957'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:06.922957')
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:06 [Thread-457:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:08.651224'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:08.651224')
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:19:08 [Thread-458:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17460
+2018-08-16 19:19:08 [Thread-459:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 304 0
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:08.838574'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:08.838574')
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:08 [Thread-460:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 19; args=(19,)
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:10.647485'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:10.647485')
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:10 [Thread-461:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/project_edit/19/ HTTP/1.1" 200 19120
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:10.751339'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:10.751339')
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:10 [Thread-462:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:11.767737'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:11.767737')
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:19:11 [Thread-463:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 17460
+2018-08-16 19:19:11 [Thread-464:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 304 0
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:11.941703'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:11.941703')
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:11 [Thread-465:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:14 [Thread-466:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:14 [Thread-466:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:14 [Thread-466:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:14.842895'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:14.842895')
+2018-08-16 19:19:14 [Thread-466:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:14 [Thread-466:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/project_create/ HTTP/1.1" 200 18460
+2018-08-16 19:19:14 [Thread-472:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:19:14 [Thread-468:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:19:14 [Thread-469:140493455345408] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:19:14 [Thread-470:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:19:15 [Thread-473:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:19:15 [Thread-475:140493480523520] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:19:15 [Thread-474:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:19:15 [Thread-476:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:19:15 [Thread-471:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:19:15 [Thread-467:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:19:15 [Thread-481:140493446952704] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:19:15 [Thread-480:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:19:15 [Thread-482:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:19:15 [Thread-478:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:19:15 [Thread-485:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:19:15 [Thread-479:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:19:15 [Thread-484:140493455345408] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:19:15 [Thread-486:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:19:15 [Thread-487:140493455345408] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:19:15 [Thread-489:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:19:15 [Thread-488:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:19:15 [Thread-483:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:19:15 [Thread-490:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:19:15 [Thread-477:140493463738112] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:19:15 [Thread-491:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:15.870218'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:15.870218')
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:15 [Thread-492:140493463738112] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:15 [Thread-493:140493463738112] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:19:15 [Thread-494:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:25.505586'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:25.505586')
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `projects_name` (`name`, `repository_type`, `if_update`, `notes`, `create_dt`, `update_dt`, `owner_id`) VALUES ('install_nginx', 0, 1, '', '2018-08-16 19:19:25.512789', '2018-08-16 19:19:25.512817', 17); args=['install_nginx', 0, True, '', '2018-08-16 19:19:25.512789', '2018-08-16 19:19:25.512817', 17]
+2018-08-16 19:19:25 [Thread-495:140493463738112] [django.server:124] [INFO] "POST /ansible_tools/project_create/ HTTP/1.1" 302 0
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:25.556893'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:25.556893')
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:19:25 [Thread-496:140493463738112] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 18692
+2018-08-16 19:19:25 [Thread-502:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:19:25 [Thread-498:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:19:25 [Thread-499:140493438560000] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:19:25 [Thread-501:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:19:25 [Thread-504:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:19:25 [Thread-505:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:19:25 [Thread-506:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:19:25 [Thread-500:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:19:25 [Thread-507:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:19:25 [Thread-497:140493463738112] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:19:26 [Thread-508:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:19:26 [Thread-509:140493438560000] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:19:26 [Thread-510:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:19:26 [Thread-503:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:19:26 [Thread-511:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:19:26 [Thread-512:140493472130816] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:19:26 [Thread-514:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:19:26 [Thread-513:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:19:26 [Thread-517:140493438560000] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:19:26 [Thread-515:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:19:26 [Thread-518:140493480523520] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:19:26 [Thread-519:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:19:27 [Thread-521:140493438560000] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:19:27 [Thread-520:140493480523520] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:19:27 [Thread-516:140493463738112] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:19:27 [Thread-522:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:19:27 [Thread-523:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:19:27 [Thread-524:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:19:27.329096'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:19:27.329096')
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:19:27 [Thread-525:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:19:27 [Thread-526:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:19:27 [Thread-527:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:00.483103'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:00.483103')
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:21:00 [Thread-528:140493480523520] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 18932
+2018-08-16 19:21:00 [Thread-530:140493463738112] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:00 [Thread-534:140493463738112] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:00 [Thread-531:140493438560000] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:00 [Thread-532:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:00 [Thread-536:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:21:00 [Thread-537:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:21:00 [Thread-529:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:00 [Thread-539:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:00 [Thread-533:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:00 [Thread-538:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:00 [Thread-540:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:01 [Thread-541:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:01 [Thread-542:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:01 [Thread-535:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:21:01 [Thread-543:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:01 [Thread-544:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:01 [Thread-545:140493480523520] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:01 [Thread-547:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:01 [Thread-548:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:01 [Thread-549:140493438560000] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:01 [Thread-550:140493438560000] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:21:01 [Thread-551:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:01 [Thread-553:140493480523520] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:02 [Thread-546:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:21:02 [Thread-552:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:02 [Thread-554:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:02 [Thread-555:140493438560000] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:21:02 [Thread-556:140493438560000] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:02.254601'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:02.254601')
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:02 [Thread-557:140493438560000] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:02 [Thread-558:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:02 [Thread-559:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:06 [Thread-560:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:06 [Thread-560:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:06 [Thread-560:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:06.849431'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:06.849431')
+2018-08-16 19:21:06 [Thread-560:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:06 [Thread-560:140493472130816] [django.server:124] [INFO] "GET /ansible_tools/project_create/ HTTP/1.1" 200 18460
+2018-08-16 19:21:06 [Thread-566:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:06 [Thread-564:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:06 [Thread-562:140493438560000] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:06 [Thread-565:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:07 [Thread-563:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:07 [Thread-569:140493463738112] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:21:07 [Thread-568:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:07 [Thread-567:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:07 [Thread-570:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:07 [Thread-561:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:07 [Thread-573:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:07 [Thread-575:140493446952704] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:07 [Thread-576:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:07 [Thread-572:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:07 [Thread-578:140493438560000] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:07 [Thread-579:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:07 [Thread-574:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:07 [Thread-580:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:07 [Thread-577:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:07 [Thread-581:140493455345408] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:07 [Thread-582:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:21:07 [Thread-583:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:21:07 [Thread-584:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:07 [Thread-571:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:07 [Thread-585:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:07.887183'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:07.887183')
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:07 [Thread-586:140493472130816] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:07 [Thread-587:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:07 [Thread-588:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:14.422331'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:14.422331')
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.db.backends:91] [DEBUG] (0.000) INSERT INTO `projects_name` (`name`, `repository_type`, `if_update`, `notes`, `create_dt`, `update_dt`, `owner_id`) VALUES ('install_php', 2, 0, '', '2018-08-16 19:21:14.431069', '2018-08-16 19:21:14.431096', 17); args=['install_php', 2, False, '', '2018-08-16 19:21:14.431069', '2018-08-16 19:21:14.431096', 17]
+2018-08-16 19:21:14 [Thread-589:140493455345408] [django.server:124] [INFO] "POST /ansible_tools/project_create/ HTTP/1.1" 302 0
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:14.488901'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:14.488901')
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:21:14 [Thread-590:140493455345408] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 20281
+2018-08-16 19:21:14 [Thread-592:140493472130816] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:14 [Thread-596:140493472130816] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:14 [Thread-595:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:14 [Thread-593:140493463738112] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:14 [Thread-598:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:21:14 [Thread-599:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:21:14 [Thread-601:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:14 [Thread-600:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:14 [Thread-591:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:14 [Thread-594:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:15 [Thread-602:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:15 [Thread-603:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:15 [Thread-597:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:21:15 [Thread-604:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:15 [Thread-605:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:15 [Thread-606:140493480523520] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:15 [Thread-607:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:15 [Thread-608:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:15 [Thread-611:140493438560000] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:15 [Thread-612:140493438560000] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:21:15 [Thread-609:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:15 [Thread-613:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:15 [Thread-615:140493438560000] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:15 [Thread-614:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:16 [Thread-616:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:16 [Thread-610:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:21:16 [Thread-617:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:21:16 [Thread-618:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:16.280604'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:16.280604')
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:16 [Thread-619:140493472130816] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:16 [Thread-620:140493472130816] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:16 [Thread-621:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 20; args=(20,)
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:21.550139'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:21.550139')
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:21 [Thread-622:140493455345408] [django.server:124] [INFO] "GET /ansible_tools/project_edit/20/ HTTP/1.1" 200 19123
+2018-08-16 19:21:21 [Thread-628:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:21 [Thread-625:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:21 [Thread-624:140493472130816] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:21 [Thread-627:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:21 [Thread-630:140493463738112] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:21 [Thread-626:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:21 [Thread-631:140493480523520] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:21:21 [Thread-623:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:21 [Thread-629:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:21 [Thread-632:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:21 [Thread-636:140493463738112] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:21 [Thread-637:140493472130816] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:21 [Thread-633:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:22 [Thread-639:140493472130816] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:22 [Thread-640:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:22 [Thread-641:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:22 [Thread-638:140493480523520] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:22 [Thread-635:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:22 [Thread-642:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:22 [Thread-643:140493455345408] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:22 [Thread-645:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:21:22 [Thread-646:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:21:22 [Thread-644:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:22 [Thread-634:140493446952704] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:22 [Thread-647:140493446952704] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:22.569014'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:22.569014')
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:22 [Thread-648:140493446952704] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:22 [Thread-649:140493446952704] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:22 [Thread-650:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:25.480219'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:25.480219')
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.db.backends:91] [DEBUG] (0.000) UPDATE `projects_name` SET `name` = 'install_nginx', `repository_type` = 0, `if_update` = 0, `notes` = '', `owner_id` = 17 WHERE `projects_name`.`id` = 20; args=('install_nginx', 0, False, '', 17, 20)
+2018-08-16 19:21:25 [Thread-651:140493446952704] [django.server:124] [INFO] "POST /ansible_tools/project_edit/20/ HTTP/1.1" 200 35
+2018-08-16 19:21:25 [Thread-652:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/icon.png HTTP/1.1" 200 11493
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:27.839314'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:27.839314')
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.db.backends:91] [DEBUG] (0.001) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:21:27 [Thread-653:140493446952704] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 20280
+2018-08-16 19:21:27 [Thread-659:140493438560000] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:27 [Thread-655:140493455345408] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:27 [Thread-658:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:27 [Thread-657:140493472130816] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:27 [Thread-656:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:28 [Thread-661:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:21:28 [Thread-662:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:21:28 [Thread-654:140493446952704] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:28 [Thread-664:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:28 [Thread-663:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:28 [Thread-665:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:28 [Thread-666:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:28 [Thread-667:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:28 [Thread-660:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:21:29 [Thread-668:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:29 [Thread-669:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:29 [Thread-670:140493480523520] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:29 [Thread-671:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:29 [Thread-674:140493463738112] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:29 [Thread-676:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:29 [Thread-675:140493455345408] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:21:29 [Thread-673:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:29 [Thread-677:140493446952704] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:29 [Thread-678:140493455345408] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:29 [Thread-679:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:29 [Thread-672:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:21:29 [Thread-680:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:21:29 [Thread-681:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.db.backends:91] [DEBUG] (0.001) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:29.629533'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:29.629533')
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:29 [Thread-682:140493472130816] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:29 [Thread-683:140493472130816] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:29 [Thread-684:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 21; args=(21,)
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:35.938936'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:35.938936')
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.db.backends:91] [DEBUG] (0.001) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:35 [Thread-685:140493472130816] [django.server:124] [INFO] "GET /ansible_tools/project_edit/21/ HTTP/1.1" 200 19122
+2018-08-16 19:21:35 [Thread-691:140493438560000] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:35 [Thread-687:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:36 [Thread-689:140493463738112] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:36 [Thread-690:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:36 [Thread-692:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:36 [Thread-693:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:36 [Thread-694:140493480523520] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:21:36 [Thread-686:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:36 [Thread-688:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:36 [Thread-695:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:36 [Thread-698:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:36 [Thread-699:140493455345408] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:36 [Thread-697:140493446952704] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:36 [Thread-703:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:36 [Thread-701:140493472130816] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:36 [Thread-702:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:36 [Thread-704:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:36 [Thread-700:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:36 [Thread-705:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:36 [Thread-706:140493446952704] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:36 [Thread-708:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:21:36 [Thread-709:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:21:36 [Thread-707:140493446952704] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:36 [Thread-696:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:36 [Thread-710:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:36.972654'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:36.972654')
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:36 [Thread-711:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:36 [Thread-712:140493446952704] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:37 [Thread-713:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:39.575684'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:39.575684')
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.db.backends:91] [DEBUG] (0.000) UPDATE `projects_name` SET `name` = 'install_php', `repository_type` = 1, `if_update` = 0, `notes` = '', `owner_id` = 17 WHERE `projects_name`.`id` = 21; args=('install_php', 1, False, '', 17, 21)
+2018-08-16 19:21:39 [Thread-714:140493446952704] [django.server:124] [INFO] "POST /ansible_tools/project_edit/21/ HTTP/1.1" 200 35
+2018-08-16 19:21:39 [Thread-715:140493446952704] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/icon.png HTTP/1.1" 200 11493
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:41.887835'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:41.887835')
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:21:41 [Thread-716:140493446952704] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 20283
+2018-08-16 19:21:41 [Thread-721:140493463738112] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:41 [Thread-719:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:41 [Thread-718:140493480523520] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:42 [Thread-722:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:42 [Thread-724:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:21:42 [Thread-725:140493438560000] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:21:42 [Thread-720:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:42 [Thread-727:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:42 [Thread-726:140493472130816] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:42 [Thread-717:140493446952704] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:42 [Thread-728:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:42 [Thread-729:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:42 [Thread-730:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:43 [Thread-723:140493480523520] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:21:43 [Thread-731:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:43 [Thread-732:140493480523520] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:43 [Thread-733:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:43 [Thread-734:140493446952704] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:43 [Thread-737:140493446952704] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:43 [Thread-735:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:43 [Thread-738:140493438560000] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:21:43 [Thread-739:140493438560000] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:43 [Thread-741:140493446952704] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:43 [Thread-740:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:43 [Thread-742:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:43 [Thread-736:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:21:43 [Thread-743:140493472130816] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:21:43 [Thread-744:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:43.675490'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:43.675490')
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:43 [Thread-745:140493472130816] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:43 [Thread-746:140493472130816] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:43 [Thread-747:140493438560000] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name` WHERE `projects_name`.`id` = 20; args=(20,)
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:46.698243'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:46.698243')
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:46 [Thread-748:140493438560000] [django.server:124] [INFO] "GET /ansible_tools/project_edit/20/ HTTP/1.1" 200 19124
+2018-08-16 19:21:46 [Thread-754:140493455345408] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:46 [Thread-750:140493472130816] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:46 [Thread-753:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:46 [Thread-751:140493446952704] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:46 [Thread-755:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:46 [Thread-756:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:46 [Thread-757:140493455345408] [django.server:124] [INFO] "GET /static/ansible_tools/css/ansible_tools.css HTTP/1.1" 200 375
+2018-08-16 19:21:46 [Thread-758:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:47 [Thread-749:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:47 [Thread-752:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:47 [Thread-762:140493446952704] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:47 [Thread-763:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:47 [Thread-764:140493463738112] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:47 [Thread-760:140493438560000] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:47 [Thread-766:140493463738112] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:47 [Thread-761:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:47 [Thread-767:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:47 [Thread-769:140493463738112] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:47 [Thread-768:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:47 [Thread-770:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/jquery.validate.min.js HTTP/1.1" 200 23261
+2018-08-16 19:21:47 [Thread-771:140493455345408] [django.server:124] [INFO] "GET /static/plugins/jquery-validation/dist/localization/messages_zh.js HTTP/1.1" 200 1339
+2018-08-16 19:21:47 [Thread-765:140493438560000] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:47 [Thread-772:140493455345408] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:47 [Thread-759:140493480523520] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:47 [Thread-773:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:47.717194'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:47.717194')
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:47 [Thread-774:140493480523520] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:47 [Thread-775:140493480523520] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:47 [Thread-776:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:50.524277'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:50.524277')
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.db.backends:91] [DEBUG] (0.000) UPDATE `projects_name` SET `name` = 'install_nginx', `repository_type` = 1, `if_update` = 0, `notes` = '', `owner_id` = 17 WHERE `projects_name`.`id` = 20; args=('install_nginx', 1, False, '', 17, 20)
+2018-08-16 19:21:50 [Thread-777:140493480523520] [django.server:124] [INFO] "POST /ansible_tools/project_edit/20/ HTTP/1.1" 200 35
+2018-08-16 19:21:50 [Thread-778:140493480523520] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/icon.png HTTP/1.1" 200 11493
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:51.942324'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:51.942324')
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.db.backends:91] [DEBUG] (0.000) SELECT `projects_name`.`id`, `projects_name`.`name`, `projects_name`.`repository_type`, `projects_name`.`if_update`, `projects_name`.`notes`, `projects_name`.`create_dt`, `projects_name`.`update_dt`, `projects_name`.`owner_id` FROM `projects_name`; args=()
+2018-08-16 19:21:51 [Thread-779:140493480523520] [django.server:124] [INFO] "GET /ansible_tools/projects_list/ HTTP/1.1" 200 20286
+2018-08-16 19:21:51 [Thread-785:140493446952704] [django.server:124] [INFO] "GET /static/assets/custom.css HTTP/1.1" 200 1602
+2018-08-16 19:21:51 [Thread-781:140493455345408] [django.server:124] [INFO] "GET /static/plugins/font-awesome/css/font-awesome.min.css HTTP/1.1" 200 29062
+2018-08-16 19:21:52 [Thread-782:140493438560000] [django.server:124] [INFO] "GET /static/plugins/ionicons/css/ionicons.min.css HTTP/1.1" 200 51284
+2018-08-16 19:21:52 [Thread-784:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/css/skins/_all-skins.min.css HTTP/1.1" 200 40757
+2018-08-16 19:21:52 [Thread-787:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.semanticui.min.css HTTP/1.1" 200 2625
+2018-08-16 19:21:52 [Thread-788:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.css HTTP/1.1" 200 8829
+2018-08-16 19:21:52 [Thread-780:140493480523520] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 121260
+2018-08-16 19:21:52 [Thread-790:140493438560000] [django.server:124] [INFO] "GET /static/layui/css/admin.css HTTP/1.1" 200 21032
+2018-08-16 19:21:52 [Thread-789:140493472130816] [django.server:124] [INFO] "GET /static/layui/css/layui.css HTTP/1.1" 200 60771
+2018-08-16 19:21:52 [Thread-783:140493463738112] [django.server:124] [INFO] "GET /static/adminlte/css/AdminLTE.min.css HTTP/1.1" 200 89998
+2018-08-16 19:21:52 [Thread-791:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQuery/jquery.min.js HTTP/1.1" 200 85659
+2018-08-16 19:21:52 [Thread-792:140493472130816] [django.server:124] [INFO] "GET /static/plugins/jQueryUI/jquery-ui.min.js HTTP/1.1" 200 240427
+2018-08-16 19:21:52 [Thread-793:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 36868
+2018-08-16 19:21:53 [Thread-794:140493472130816] [django.server:124] [INFO] "GET /static/plugins/datatables/jquery.dataTables.min.js HTTP/1.1" 200 79881
+2018-08-16 19:21:53 [Thread-786:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.css HTTP/1.1" 200 623620
+2018-08-16 19:21:53 [Thread-795:140493455345408] [django.server:124] [INFO] "GET /static/plugins/datatables/dataTables.bootstrap.min.js HTTP/1.1" 200 2065
+2018-08-16 19:21:53 [Thread-796:140493455345408] [django.server:124] [INFO] "GET /static/plugins/slimScroll/jquery.slimscroll.min.js HTTP/1.1" 200 4724
+2018-08-16 19:21:53 [Thread-797:140493455345408] [django.server:124] [INFO] "GET /static/adminlte/js/app.min.js HTTP/1.1" 200 9774
+2018-08-16 19:21:53 [Thread-800:140493463738112] [django.server:124] [INFO] "GET /static/layui/layui.js HTTP/1.1" 200 6606
+2018-08-16 19:21:53 [Thread-801:140493438560000] [django.server:124] [INFO] "GET /static/ansible_tools/js/ansible_tools.js HTTP/1.1" 200 2017
+2018-08-16 19:21:53 [Thread-802:140493480523520] [django.server:124] [INFO] "GET /static/adminlte/img/user2-160x160.jpg HTTP/1.1" 200 7070
+2018-08-16 19:21:53 [Thread-799:140493472130816] [django.server:124] [INFO] "GET /static/adminlte/js/demo.js HTTP/1.1" 200 17319
+2018-08-16 19:21:53 [Thread-804:140493480523520] [django.server:124] [INFO] "GET /static/layui/font/iconfont.woff?v=230 HTTP/1.1" 200 26328
+2018-08-16 19:21:53 [Thread-803:140493472130816] [django.server:124] [INFO] "GET /static/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.6.3 HTTP/1.1" 200 71896
+2018-08-16 19:21:53 [Thread-805:140493472130816] [django.server:124] [INFO] "GET /static/bootstrap/css/bootstrap.min.css.map HTTP/1.1" 200 54416
+2018-08-16 19:21:53 [Thread-798:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/semantic.min.js HTTP/1.1" 200 274512
+2018-08-16 19:21:53 [Thread-806:140493455345408] [django.server:124] [INFO] "GET /static/plugins/semantic-ui/dist/themes/default/assets/fonts/icons.woff2 HTTP/1.1" 200 40148
+2018-08-16 19:21:53 [Thread-807:140493455345408] [django.server:124] [INFO] "GET /static/layui/lay/modules/layer.js HTTP/1.1" 200 22063
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT @@SQL_AUTO_IS_NULL; args=None
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT VERSION(); args=None
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `django_session`.`session_key`, `django_session`.`session_data`, `django_session`.`expire_date` FROM `django_session` WHERE (`django_session`.`session_key` = 'xhblcge36dtq9ieqdneq9it453aw4iar' AND `django_session`.`expire_date` > '2018-08-16 19:21:53.730038'); args=('xhblcge36dtq9ieqdneq9it453aw4iar', '2018-08-16 19:21:53.730038')
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`id` = 17; args=(17,)
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.db.backends:91] [DEBUG] (0.000) SELECT `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `auth_user` WHERE `auth_user`.`username` = 'dengchao'; args=('dengchao',)
+2018-08-16 19:21:53 [Thread-808:140493455345408] [django.server:124] [INFO] "GET /get_username/ HTTP/1.1" 200 50
+2018-08-16 19:21:53 [Thread-809:140493455345408] [django.server:124] [INFO] "GET /static/layui/css/modules/layer/default/layer.css?v=3.1.1 HTTP/1.1" 200 14425
+2018-08-16 19:21:53 [Thread-810:140493472130816] [django.server:124] [INFO] "GET /static/layui/lay/modules/form.js HTTP/1.1" 200 8866

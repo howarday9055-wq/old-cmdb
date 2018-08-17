@@ -71,6 +71,7 @@
     $(document).ready(function() {
         var url = $("#game-id-table").attr("data-url");
         $("#game-id-table").DataTable({
+            processing: true,
             "ajax": url,
             "columns": [
                 {"data": "game_id"},

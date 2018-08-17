@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'gpublish',
     'opstools',
     'rest_framework',
-    'new_assets.apps.NewAssetsConfig'
+    'new_assets.apps.NewAssetsConfig',
+    'ansible_tools.apps.AnsibleToolsConfig',
 ]
 
 REST_FRAMEWORK = {
@@ -129,7 +130,7 @@ USE_L10N = True
 
 USE_TZ = False
 
-
+# 静态文件配置
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.10/howto/static-files/
 
@@ -138,6 +139,7 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
+# 日志配置
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -188,6 +190,14 @@ LOGGING = {
             'filename': os.path.join(BASE_DIR, 'logs', 'common_apps.log'),
             'maxBytes': 5 * 1024 * 1024,
             'backupCount': 5
+        },
+        'ansible_tools': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'formatter': 'standard',
+            'filename': os.path.join(BASE_DIR, 'logs', 'ansible_tools', 'ansible_tools.log'),
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 5
         }
     },
     'loggers': {
@@ -210,6 +220,11 @@ LOGGING = {
             'handlers': ['common_apps', ],
             'level': 'DEBUG',
             'propagate': True
+        },
+        'ansible_tools': {
+            'handlers': ['ansible_tools', ],
+            'level': 'DEBUG',
+            'propagate': True
         }
     }
 }
@@ -222,9 +237,18 @@ EMAIL_HOST_USER = "ztgame@ztgame.com.cn"
 EMAIL_HOST_PASSWORD = "123456"
 EMAIL_TIMEOUT = 60
 
+# 异步配置
 # celery settings
 CELERY_BROKER_URL = "redis://localhost:6588/0"
 CELERY_RESULT_BACKEND = "redis://localhost:6588/0"
 # CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': '/data/giant/caches/django_cache',
+        'TIMEOUT': 300
+    }
+}

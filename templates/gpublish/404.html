@@ -1,31 +1,30 @@
 {% extends 'base.html' %}
 {% load staticfiles %}
-{% block title %}未找到页面{% endblock %}
+{% block title %}页面不存在{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/admin.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
 <style>
-    img.not_found {
-        display: block;
-        width: 50%;
-        height: auto;
-        margin: auto;
-    }
-    div.customs {
-        margin-top: 30px;
-        margin-left: 650px;
-    }
-    .h-page{
-        margin-left: 200px;
-        width: 100px;
+    div.layui-text span {
+        font-size: 100px;
+        line-height: 100px;
+        color: #009688;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<img class="not_found" src="{% static 'image/404.jpg' %}">
-<div class="customs">
-    <a href="{{ referer }}"><button class="btn btn-primary pre-page">返回上一页</button></a>
-    <a href="{% url 'assets:index' %}"><button class="btn btn-primary h-page">首页</button></a>
+<div class="layui-fluid">
+    <div class="layadmin-tips">
+        <i class="layui-icon" face>&#xe664;</i>
+        <div class="layui-text">
+            <h1>
+                <span class="layui-anim layui-anim-loop layui-anim-">4</span>
+                <span class="layui-anim layui-anim-loop layui-anim-rotate">0</span>
+                <span class="layui-anim layui-anim-loop layui-anim-">4</span>
+            </h1>
+        </div>
+    </div>
 </div>
 {% endblock %}

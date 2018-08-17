@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}新建项目{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/admin.css' %}">
+<link rel="stylesheet" href="{% static 'ansible_tools/css/ansible_tools.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <a href="{% url 'ansible_tools:projects_list' %}" class="custom-return"><i class="layui-icon layui-icon-return"></i> Projects</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'ansible_tools:projects_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+        <li class="active">Create project</li>
+    </ol>
+</div>
+
+<div class="content">
+    <div class="layui-fluid">
+        <div class="layui-card">
+            <div class="layui-card-header">New project</div>
+            <div class="layui-card-body" style="padding: 15px;">
+                <form class="layui-form" action="" data-url="{% url 'ansible_tools:project_create' %}">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Name</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="project_name" lay-verify="project_name" placeholder="Project name" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Repository type</label>
+                            <div class="layui-input-inline">
+                                <select name="repository_type" lay-verify="repository_type">
+                                    <option value></option>
+                                    <option value="0">GIT</option>
+                                    <option value="1" selected>MANUAL</option>
+                                    <option value="2">TAR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Update before execution</label>
+                            <div class="layui-input-inline">
+                                <input type="checkbox" name="if_update" lay-skin="switch" lay-text="ON|OFF">
+                            </div>
+                            <div class="help-block">If true, project will be updated before execution.</div>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item layui-form-text">
+                        <label class="layui-form-label">Notes</label>
+                        <div class="layui-input-block">
+                            <textarea name="notes" placeholder="Not required field, just for your notes" class="layui-textarea"></textarea>
+                        </div>
+                    </div>
+                    <div class="layui-form-item layui-layout-admin">
+                        <div class="layui-input-block">
+                            <div class="layui-footer" style="left: 220px;height: 80px;">
+                                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="new-project-create" data-href="{% url 'ansible_tools:projects_list' %}">Create</button>
+                                <button type="reset" class="layui-btn layui-btn-primary">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- layui-card -->
+    </div> <!-- layui-fluid -->
+</div> <!-- content -->
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
+<script>
+//Demo
+layui.use(['form', 'layer'], function(){
+    var form = layui.form,
+        layer = layui.layer;
+
+    // 验证
+    form.verify({
+        project_name: function(value){
+            if(! value){
+                return "该字段不能为空";
+            }
+        },
+        repository_type: function(value){
+            if(! value){
+                return "该字段不能为空";
+            }
+        }
+    });
+
+    //监听提交
+    form.on('submit(new-project-create)', function(data){
+        var url = $("form.layui-form").attr("data-url");
+        var href_url = $("button[lay-filter='new-project-create']").attr("data-href");
+//        layer.msg(JSON.stringify(data.field));
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: $("form").serialize(),
+            success: function(result){
+//                layer.alert(result['msg']);
+                layer.confirm(result['msg'], {icon: 1, title: "提示"}, function(index){
+                    window.location.href = href_url;
+                });
+            },
+            error: function(xhr){
+                layer.alert(xhr.statusText);
+            }
+        });
+        return false;
+    });
+});
+</script>
+{% endblock %}

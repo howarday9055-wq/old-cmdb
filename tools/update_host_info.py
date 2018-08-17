@@ -25,7 +25,6 @@ logger = Logger("update_host", "/data/giant/logs/update_hosts.log")
 def get_hosts_ip(flag=None):
     # 获取入库资产IP
     flags = [0, 1, 2, 3, 4]
-    assert flag in flags, "flag must be in %s" % flags
     ip_list = []
     db_config = {
         "host": "127.0.0.1",
@@ -40,6 +39,7 @@ def get_hosts_ip(flag=None):
         for ip in db.fetch_all():
             ip_list.append(ip[0])
     else:
+        assert flag in flags, "flag must be in %s" % flags
         db.exe_sql("select private_ip1 from assets_asset where status=%s" % flag)
         for ip in db.fetch_all():
             ip_list.append(ip[0])
@@ -155,8 +155,21 @@ def requests_patch_host(host_ip):
         print(data)
     else:
         print("更新主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.status_code))
-        logger.error("更新主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.status_code))
+        logger.error("更新主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.text))
 
+
+def request_post_host(host_ip):
+    base_url = "http://cmdb.mobileztgame.com/new_assets/list/"
+    auth = HTTPBasicAuth("dengchao", "idcfrank5")
+    data = get_host_info(host_ip)
+    ret_data = requests.post(base_url, data=data, auth=auth)
+    status_code = ret_data.status_code
+    if status_code == 200:
+        print("\033[1;36m新增资产[%s]信息\033[0m" % host_ip)
+        print(data)
+    else:
+        print("新增主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.status_code))
+        logger.error("新增主机[%s]信息...失败，原因：%s" % (host_ip, ret_data.text))
 
 if __name__ == "__main__":
     all_hosts = get_hosts_ip()

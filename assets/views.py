@@ -13,6 +13,7 @@ from django.template import loader
 from gpublish.task import sendemail
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import cache_page
 import re
 import logging
 
@@ -84,12 +85,24 @@ def add_asset(request):
         project_list = request.POST.getlist("project_name")
 
         # 数据修整
-        os_release = re.search("centos", os_type, re.I).group() + " release " + \
-                     re.search("\d\S\d{1,2}", os_type).group()
+        try:
+            if "centos" in os_type.lower():
+                os_release = re.search("centos", os_type, re.I).group() + " " + \
+                             re.search("\d\S\d{1,2}", os_type).group()
+            elif "red hat" in os_type.lower():
+                os_release = re.search("red hat", os_type, re.I).group() + " " + \
+                             re.search("\d\S\d{1,2}", os_type).group()
+
+            else:
+                os_release = os_type
+        except Exception as e:
+            logger.error("主机名修改指定格式出错, 原因：%s" % e)
 
         asset_set = models.Asset.objects.filter(private_ip1=private_ip1)
-        if asset_set:
-            message = "要新增的资产(序列号: %s\t管理IP: %s)已经存在" % (asset_set[0].sn, asset_set[0].private_ip1)
+        asset_set_1 = models.Asset.objects.filter(sn=sn)
+        if asset_set or asset_set_1:
+            message = "要新增的资产(序列号: %s\t或者管理IP: %s)已经存在" % (sn, private_ip1)
+            logger.warning(message)
             return JsonResponse({"message": message, "sn": sn, "ip": private_ip1})
         else:
             try:
@@ -153,15 +166,18 @@ def edit_asset(request, pri_ip):
         project_list = request.POST.getlist("project_name")
 
         # 数据修整
-        if "centos" in os_type.lower():
-            os_release = re.search("centos", os_type, re.I).group() + " " + \
-                         re.search("\d\S\d{1,2}", os_type).group()
-        elif "red" in os_type.lower():
-            os_release = re.search("red hat", os_type, re.I).group() + " " + \
-                         re.search("\d\S\d{1,2}", os_type).group()
+        try:
+            if "centos" in os_type.lower():
+                os_release = re.search("centos", os_type, re.I).group() + " " + \
+                             re.search("\d\S\d{1,2}", os_type).group()
+            elif "red hat" in os_type.lower():
+                os_release = re.search("red hat", os_type, re.I).group() + " " + \
+                             re.search("\d\S\d{1,2}", os_type).group()
 
-        else:
-            os_release = os_type
+            else:
+                os_release = os_type
+        except Exception as e:
+            logger.error("主机名修改指定格式出错, 原因：%s" % e)
 
         asset_edit = models.Asset.objects.filter(private_ip1=pri_ip)
         asset_edit.update(
@@ -250,7 +266,7 @@ def assets_exception_report(request):
     message = "\n".join(except_assets_ip)
     from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
     recipient_list = []
-    users = User.objects.filter(groups__name="管理员")
+    users = User.objects.filter(groups__name="运维")
     users_email = users.values_list("email")
     for email in users_email:
         recipient_list.append(email[0])

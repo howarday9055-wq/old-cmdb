@@ -33,7 +33,7 @@ class Asset(models.Model):
 
     # public_ip = models.GenericIPAddressField(verbose_name="公网IP", null=True, blank=True)
     public_ip = models.CharField(max_length=64, verbose_name="公网IP", null=True, blank=True)
-    private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", unique=True)
+    private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", unique=True)    # 唯一性
     private_ip2 = models.GenericIPAddressField(verbose_name="内网IP_2", null=True, blank=True)
     private_ip3 = models.GenericIPAddressField(verbose_name="内网IP_3", null=True, blank=True)
 
@@ -50,8 +50,8 @@ class Asset(models.Model):
 
     class Meta:
         db_table = "assets_asset"
-        verbose_name = "资产统计表"
-        verbose_name_plural = "资产统计表"
+        verbose_name = "资产库"
+        verbose_name_plural = "资产库"
         
         
 class IDC(models.Model):
@@ -78,8 +78,8 @@ class Service(models.Model):
 
     class Meta:
         db_table = "assets_service"
-        verbose_name = "服务标签名"
-        verbose_name_plural = "服务标签名"
+        verbose_name = "运行服务"
+        verbose_name_plural = "运行服务"
 
 
 class Project(models.Model):
@@ -104,5 +104,5 @@ class Project(models.Model):
 
     class Meta:
         db_table = "assets_project"
-        verbose_name = "项目名称"
-        verbose_name_plural = "项目名称"
+        verbose_name = "所属项目"
+        verbose_name_plural = "所属项目"

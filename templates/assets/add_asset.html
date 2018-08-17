@@ -278,8 +278,9 @@
                             confirmButtonText: "确认",
                         }).then((result) => {
                             if(result.value){
-                                parent.jQuery.fancybox.getInstance().close();
-                                parent.window.location.reload();
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+//                                parent.window.location.reload();
                             }
                         })
                     },

@@ -23,8 +23,8 @@ class MarkRelease(models.Model):
 
     class Meta:
         db_table = "release_markrelease"
-        verbose_name = "线上发布提交"
-        verbose_name_plural = "线上发布提交"
+        verbose_name = "线上发布提交记录"
+        verbose_name_plural = "线上发布提交记录"
 
 
 class TestRelease(models.Model):
