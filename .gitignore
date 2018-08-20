@@ -2,6 +2,7 @@
 logs/*
 !logs/django/django_all.log
 !logs/gpublish/gpublish.log
+!logs/ansible_tools/ansible_tools.log
 static/online_public_ip/*
 
 # Byte-compiled / optimized / DLL 文件

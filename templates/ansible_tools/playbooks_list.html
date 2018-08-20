@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}Playbook列表{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.semanticui.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/admin.css' %}">
+<style>
+    .content-header h1 {
+        margin: 0;
+        font-size: 25px;
+        padding-bottom: 8px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="content-header">
+    <div class="row">
+        <div class="col-xs-12">
+            <h1>Playbooks</h1>
+        </div>
+    </div>
+
+    <a href="{% url 'ansible_tools:playbook_create' %}" class="layui-btn layui-btn-normal">Create</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+        <li class="active">Playbooks list</li>
+    </ol>
+</div>
+
+<div class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <table id="playbooks_list" class="ui celled table layui-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th class="layui-hide">ID</th>
+                                <th style="width: 70%;">Name</th>
+                                <th style="width: 10%;">Type</th>
+                                <th style="width: 10%;">Labels</th>
+                                <th style="width: 10%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for playbook in playbooks_query_set %}
+                            <tr>
+                                <td class="layui-hide playbook_id">{{ playbook.id }}</td>
+                                <td><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" style="color: #72afd2;">{{ playbook.name }}</a></td>
+                                <td>Task</td>
+                                <td><label class="label label-primary">无</label></td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Actions <span class="caret"></span></button>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="#">Execute</a></li>
+                                            <li role="separator" class="divider"></li>
+                                            <li><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" id="PlaybookEdit">Update</a></li>
+                                            <li role="separator" class="divider"></li>
+                                            <li><a href="#" data-url="{% url 'ansible_tools:playbook_delete' playbook.id %}" id="PlaybookDelete">Delete</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>没有数据！</tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <div id="return_msg" style="display: none;">
+                        {% if messages %}
+                        <ul>
+                            {% for message in messages %}
+                            <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block script %}
+<!-- <script src="{% static 'plugins/datatables/dataTables.semanticui.min.js' %}"></script> -->
+<script src="{% static 'plugins/semantic-ui/dist/semantic.min.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'ansible_tools/js/playbooks_list.js' %}"></script>
+{% endblock %}

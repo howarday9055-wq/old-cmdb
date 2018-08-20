@@ -142,7 +142,3 @@ if __name__ == "__main__":
     extra_vars = {"hosts": "test_group"}
     result = a.run_playbook(playbook_path=[yml_path, ], extra_vars=extra_vars)
     print(result)
-
-
-
-        

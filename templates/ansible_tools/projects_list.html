@@ -66,7 +66,7 @@
                                         <ul class="dropdown-menu">
                                             <li><a href="{% url 'ansible_tools:project_edit' project.id %}" class="ProjectEdit">Update</a></li>
                                             <li role="separator" class="divider"></li>
-                                            <li><a data-url="{% url 'ansible_tools:project_delete' project.id %}" class="ProjectDelete">Delete</a></li>
+                                            <li><a href="#" data-url="{% url 'ansible_tools:project_delete' project.id %}" class="ProjectDelete">Delete</a></li>
                                         </ul>
                                     </div>
                                 </td>
@@ -76,6 +76,15 @@
                         {% endfor %}
                         </tbody>
                     </table>
+                    <div id="return_msg" style="display: none;">
+                        {% if messages %}
+                        <ul>
+                            {% for message in messages %}
+                            <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
@@ -88,5 +97,5 @@
 <!-- <script src="{% static 'plugins/datatables/dataTables.semanticui.min.js' %}"></script> -->
 <script src="{% static 'plugins/semantic-ui/dist/semantic.min.js' %}"></script>
 <script src="{% static 'layui/layui.js' %}"></script>
-<script src="{% static 'ansible_tools/js/ansible_tools.js' %}"></script>
+<script src="{% static 'ansible_tools/js/projects_list.js' %}"></script>
 {% endblock %}

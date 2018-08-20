@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}新建Playbook{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/admin.css' %}">
+<link rel="stylesheet" href="{% static 'ansible_tools/css/ansible_tools.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <a href="{% url 'ansible_tools:playbooks_list' %}" class="custom-return"><i class="layui-icon layui-icon-return"></i> Playbooks</a>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+        <li class="active">Create playbook</li>
+    </ol>
+</div>
+
+<div class="content">
+    <div class="layui-fluid">
+        <div class="layui-card">
+            <div class="layui-card-header">New playbook</div>
+            <div class="layui-card-body" style="padding: 15px;">
+                <form class="layui-form" id="new-playbook-form" data-url="{% url 'ansible_tools:playbook_create' %}">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Name</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="playbook_name" required lay-verify="required" placeholder="playbook name" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Project</label>
+                            <div class="layui-input-inline">
+                                <select name="project_name" required lay-verify="required" >
+                                    <option value=""></option>
+                                    {% for project in projects_set %}
+                                    <option value='{{ project.name }}'>{{ project.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Inventory source</label>
+                            <div class="layui-input-inline">
+                                <select name="inventory_source" required lay-verify="required" >
+                                    <option value=""></option>
+                                    <option value="0">From file in project dir</option>
+                                    <option value="1">From database</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="layui-inline">
+                            <label class="layui-form-label">Inventory file</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="inventory_file" required lay-verify="required" placeholder="inventory file" class="layui-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">Playbook</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="playbook" required lay-verify="required" placeholder="playbook file" class="layui-input">
+                        </div>
+                    </div>
+                    <!--<hr style="height: 3px;background-color: #00c0ef;">-->
+
+                    <div class="layui-form-item layui-form-text">
+                        <label class="layui-form-label">Extra vars</label>
+                        <div class="layui-input-block">
+                            <textarea name="extra_vars" placeholder="example: hosts=test_group,idc=bj" class="layui-textarea"></textarea>
+                        </div>
+                    </div>
+                    <div class="layui-form-item layui-layout-admin">
+                        <div class="layui-input-block">
+                            <div class="layui-footer" style="left: 220px;height: 80px;">
+                                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="create-playbook">Create</button>
+                                <button type="reset" class="layui-btn layui-btn-primary">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- layui-card -->
+    </div> <!-- layui-fluid -->
+</div> <!-- content -->
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
+<!--<script src="{% static 'ansible_tools/js/playbook_create.js' %}"></script>-->
+<script>
+    layui.use('form', function () {
+        var form = layui.form;
+
+        form.on('submit(create-playbook)', function (data) {
+            var post_url = $("#new-playbook-form").attr("data-url");
+            $("#new-playbook-form").attr({
+                action: post_url,
+                method: "POST"
+            });
+            $("#new-playbook-form").submit();
+            return false;
+        });
+    });
+</script>
+{% endblock %}

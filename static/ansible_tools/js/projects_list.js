@@ -37,21 +37,31 @@
         var project_id = $(this).closest("tr").find(".project_id").text();
         var url = $(this).attr("data-url");
         layer.confirm("确定删除此项？", {
-            btn: ["确认", "取消"]
+            btn: ["确认", "取消"], title: "提示"
         }, function(index){
             $.ajax({
                 url: url,
                 type: "GET",
                 success: function(result){
-                    layer.msg(result['msg'] + " " + "请手动刷新页面", {icon: 1, time: 3000});
-                    // layer.confirm(result['msg'], {icon: 1, title: "提示"}, function(){
-                    //     setTimeout(window.location.reload(),)
-                    // });
+                    // layer.msg(result['msg'] + " " + " 请手动刷新页面", {icon: 1, time: 3000});
+                    layer.confirm(result['msg'], {icon: 1, title: "提示"}, function(){
+                        window.location.reload();
+                    });
                 }
             });
             // window.location.reload();
         }, function(index){
             layer.msg("已取消", {icon: 0, time: 2000});
         });
+    });
+
+    layui.use('layer', function(){
+        var message = $("#return_msg").text();
+        if (message.search("成功") != -1){
+            layer.msg(message, {icon: 1});
+        }
+        else if (message.search("失败") != -1){
+           layer.confirm(message, {icon: 2, title: "出错提示"});
+        }
     });
 })(jQuery);
