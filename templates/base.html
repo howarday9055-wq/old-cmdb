@@ -234,6 +234,43 @@
                         </li>
                     </ul>
                 </li>
+
+                <li class="treeview dns-switch">
+                    <a href="#" target="_blank">
+                        <i class="fa fa-diamond" aria-hidden="true"></i> <span>DNS切换</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-down pull-right"></i>
+                        </span>
+                    </a>
+                     <ul class="treeview-menu menu-close" style="display:none;">
+                        <li>
+                            <a href="#">
+                                <i class="fa fa-circle"></i> <span>ALiyun</span>
+                            </a>
+                            <ul class="treeview-menu menu-close" style="display:none;">
+                                <li>
+                                    <a href="{% url 'opstools:switch_dns_idc_ali' %}">机房切换</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'opstools:switch_dns_line_ali' %}">线路切换</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fa fa-circle"></i> <span>DNSPod</span>
+                            </a>
+                            <ul class="treeview-menu menu-close" style="display:none;">
+                                <li>
+                                    <a href="{% url 'opstools:switch_dns_idc_pod' %}">机房切换</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'opstools:switch_dns_line_pod' %}">线路切换</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
             </ul>
         </section>
     </aside>
@@ -275,7 +312,7 @@
 <script>
     $(document).ready(function () {
 
-        $("li.publish-system,li.ansible-tools").mousedown(function () {
+        $("li.publish-system").mousedown(function () {
             var obj = $(".publish-system ul.treeview-menu").css("display");
             if (obj === "none") {
                 $(".publish-system span>i").removeClass("fa fa-angle-down pull-right");
@@ -287,7 +324,7 @@
             }
         });
 
-           $("li.ansible-tools").mousedown(function () {
+        $("li.ansible-tools").mousedown(function () {
             var obj = $(".ansible-tools ul.treeview-menu").css("display");
             if (obj === "none") {
                 $(".ansible-tools span>i").removeClass("fa fa-angle-down pull-right");
@@ -296,6 +333,18 @@
             else if (obj == "block") {
                 $(".ansible-tools span>i").removeClass("fa fa-angle-left pull-right");
                 $(".ansible-tools span>i").addClass("fa fa-angle-down pull-right");
+            }
+        });
+
+        $("li.dns-switch").mousedown(function () {
+            var obj = $(".dns-switch ul.treeview-menu").css("display");
+            if (obj === "none") {
+                $(".dns-switch span>i").removeClass("fa fa-angle-down pull-right");
+                $(".dns-switch span>i").addClass("fa fa-angle-left pull-right");
+            }
+            else if (obj == "block") {
+                $(".dns-switch span>i").removeClass("fa fa-angle-left pull-right");
+                $(".dns-switch span>i").addClass("fa fa-angle-down pull-right");
             }
         });
 

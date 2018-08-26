@@ -1,0 +1,57 @@
+{% load staticfiles %}
+<html class="pixel-ratio-1 watch-active-state">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>{% block title %}GOPS移动端{% endblock %}</title>
+    <!-- Path to Framework7 Library CSS, Material Theme -->
+    <link rel="stylesheet" href="{% static 'framework7/css/framework7.min.css' %}">
+    <!-- Path to your custom app styles-->
+    <link rel="stylesheet" href="{% static 'framework7/css/my-app.css' %}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+<!-- App root element -->
+<div id="app">
+    <!-- Statusbar overlay -->
+    <div class="statusbar"></div>
+
+    <!-- Your main view, should have "view-main" class -->
+    <div class="view view-main">
+        <!-- Initial Page, "data-name" contains page name -->
+        <div data-name="home" class="page">
+
+            <!-- Top Navbar -->
+            <div class="navbar">
+                <div class="navbar-inner">
+                    <div class="title">{% block navbar-title %}GOPS移动首页{% endblock %}</div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-inner">
+                    <!-- Toolbar links -->
+                    <a href="{% url 'assets:index' %}" class="link">首页</a>
+                    <a href="{% url 'gpublish:project_list' %}" class="link">发布记录</a>
+                </div>
+            </div>
+
+            <!-- Scrollable page content -->
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'plugins/jQuery/jquery.min.js' %}"></script>
+<!-- Path to Framework7 Library JS-->
+<script type="text/javascript" src="{% static 'framework7/js/framework7.min.js' %}"></script>
+<!-- Path to your app js-->
+<script type="text/javascript" src="{% static 'framework7/js/my-app.js' %}"></script>
+{% block script %}{% endblock %}
+</body>
+</html>

@@ -1,5 +1,6 @@
 from django.db import models
-
+from assets.models import IDC
+from django.contrib.auth.models import User
 # Create your models here.
 
 
@@ -15,3 +16,73 @@ class GameId(models.Model):
         db_table = "opstools_gameid"
         verbose_name = "游戏ID表"
         verbose_name_plural = "游戏ID表"
+
+
+class AliDNSPod(models.Model):
+    idc_choices = (
+        ("bj", "北京机房"),
+        ("jd", "嘉定机房"),
+        ("yp", "杨浦机房"),
+        ("ga", "国安机房"),
+        ("zr", "真如机房"),
+        ("sj", "松江机房")
+    )
+    line_choices = (
+        ("default", "默认"),
+        ("telecom", "电信"),
+        ("unicom", "联通"),
+        ("mobile", "移动"),
+        ("oversea", "海外"),
+        ("edu", "教育网")
+    )
+
+    rr_name = models.CharField(max_length=64, verbose_name="记录名称")
+    record_id = models.CharField(max_length=32, verbose_name="记录ID")
+    idc = models.CharField(choices=idc_choices, max_length=32, verbose_name="机房")
+    line = models.CharField(choices=line_choices, max_length=64, verbose_name="线路")
+    record_type = models.CharField(max_length=32, verbose_name="记录类型", default="A")
+    co = models.CharField(max_length=64, verbose_name="运营商")
+    status = models.CharField(max_length=8, verbose_name="解析状态")
+    ttl = models.IntegerField(verbose_name="生效时间", default=10)
+    value = models.GenericIPAddressField(verbose_name="记录值")
+    platform = models.CharField(max_length=8, verbose_name="域名解析平台", default="aliyun")
+    update_dt = models.DateTimeField(verbose_name="更新时间", auto_now=True)
+
+    def __str__(self):
+        return "%s-%s-%s-%s-%s" % (self.rr_name, self.value ,self.idc, self.line, self.co)
+
+    class Meta:
+        db_table = "ali_dns_pod"
+        verbose_name = "AliDNSPod"
+        verbose_name_plural = "AliDNSPod"
+
+
+class OperatorLog(models.Model):
+    rr_name = models.CharField(max_length=64, verbose_name="记录名称")
+    value = models.GenericIPAddressField(verbose_name="记录值")
+    line = models.CharField(max_length=64, verbose_name="记录线路")
+    idc = models.CharField(max_length=64, verbose_name="记录机房")
+    log_content = models.TextField(verbose_name="操作了什么")
+    created_dt = models.DateTimeField(verbose_name="操作时间", auto_now_add=True)
+    operator = models.ForeignKey(User, verbose_name="操作者")
+
+    def __str__(self):
+        return self.log_content
+
+    class Meta:
+        db_table = "operator_log"
+        verbose_name = "DNS记录操作日志"
+        verbose_name_plural = "DNS记录操作日志"
+
+
+
+
+
+
+
+
+
+
+
+
+

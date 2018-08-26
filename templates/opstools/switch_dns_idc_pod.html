@@ -1,0 +1,24 @@
+{% extends 'mobile_base.html' %}
+{% load staticfiles %}
+{% block title %}DNS机房切换{% endblock %}
+{% block navbar-title %}DNS机房切换|dnspod{% endblock %}
+{% block content %}
+
+{% for key, value in pod_record_info_idc.items %}
+<div class="block-title {{ value.class_css }}" data-url="{% url 'opstools:switch_dns_idc_pod' %}">{{ value.desc }}</div>
+<div class="list simple-list">
+    <ul>
+        {% for record in value.records %}
+        <li>
+            <span data-idc-line="{{ record.idc_line }}" data-value="{{ record.value }}">{{ record.name_cn }}</span>
+            <label class="toggle toggle-init {{ record.class_color }}">
+                <input type="checkbox" class="{{ value.class_css }}" {{ record.checked }}>
+                <span class="toggle-icon"></span>
+            </label>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+{% endblock %}
