@@ -5,6 +5,7 @@
 {% block css %}
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
 <style>
     #project-table {
@@ -36,7 +37,7 @@
 
             <div class="box">
                 <div class="box-body">
-                    <table id="project-table" class="table table-bordered table-hover" style="width: 100% !important;">
+                    <table id="project-table" class="ui celled table" style="width: 100% !important;">
                         <thead>
                         <tr>
                             <th class="text-center">序号</th>

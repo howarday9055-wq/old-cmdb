@@ -6,6 +6,7 @@
 <!-- DataTables 1.10.7 -->
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
 <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
@@ -43,7 +44,7 @@
 
             <div class="box">
                 <div class="box-body">
-                    <table id="publish_table" class="display table table-bordered table-hover" style="width:100% !important;">
+                    <table id="publish_table" class="ui celled table" style="width:100% !important;">
                         <thead>
                         <tr>
                             <th class="text-center">审核详情</th>
