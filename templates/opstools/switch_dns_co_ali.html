@@ -1,0 +1,28 @@
+{% extends 'mobile_base.html' %}
+{% load staticfiles %}
+{% block title %}Aliyun线路切换{% endblock %}
+{% block navbar-title %}Aliyun|线路切换{% endblock %}
+{% block content %}
+
+{% for key, value in ali_records.items %}
+<div class="block-title {{ value.css_class_select }}" data-url="{% url 'opstools:switch_dns_ali' 'co' %}">{{ value.desc }}</div>
+<div class="list simple-list">
+    <ul>
+        {% for co_key, co_value in value.co_dict.items %}
+        <li>
+            <span data-co="{{ co_key }}" class="{{ value.css_class_select }}">{{ co_value.name_cn }}</span>
+            <label class="toggle toggle-init {{ value.css_class_color }}">
+                <input type="checkbox" class="{{ value.css_class_select }}" {{ co_value.checked }}>
+                <span class="toggle-icon"></span>
+            </label>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+{% endblock %}
+
+{% block script %}
+<script type="text/javascript" src="{% static 'framework7/js/switch_dns_co.js' %}"></script>
+{% endblock %}

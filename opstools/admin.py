@@ -53,12 +53,12 @@ class OperatorLogAdmin(admin.ModelAdmin):
     )
 
     def show_target(self, obj):
-        return "{} | {} | {} | {}".format(obj.rr_name, obj.value, obj.idc, obj.line)
+        return "{} | {} | {}".format(obj.rr_name, obj.idc, obj.co)
 
     def show_operator(self, obj):
         return obj.operator.first_name
 
-    show_target.short_description = "操作对象"
+    show_target.short_description = "域名 | 机房 | 运营商"
     show_operator.short_description = "执行者"
 
 

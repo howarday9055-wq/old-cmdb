@@ -34,16 +34,14 @@ var projects = ['pay-sdk', 'passport-api-sdk', 'passport-sdk', 'channel-sdk', 'p
     'login-test', 'beacon-ztgame'];
 $.each(projects, function (index, element) {
     $$("input." + element).on('click change', function () {
-        var idc_line = $$(this).parent().siblings("span").attr("data-idc-line");
-        var value = $$(this).parent().siblings("span").attr("data-value");
+        var idc = $$(this).parent().siblings("span").attr("data-idc");
         var project = $$("div." + element).text();
         var status = $$(this).prop("checked");
         var post_url = $$("div." + element).attr("data-url");
         var data = {
-            idc_line: idc_line,
+            idc: idc,
             project: project,
             status: status,
-            value: value,
             url: post_url,
         }
         app.request.post(post_url, data, function (result) {
@@ -51,11 +49,11 @@ $.each(projects, function (index, element) {
                 if (result.return_code == 1) {
                     if (!status) {
                         console.log("false");
-                        $$("span[data-idc-line='" + idc_line + "'][data-value='" + value + "']").next().children("input." + element).prop("checked", true);
+                        $$("span[data-idc='" + idc + "']." + element).next().children("input." + element).prop("checked", true);
                     }
                     else {
                         console.log("true");
-                        $$("span[data-idc-line='" + idc_line + "'][data-value='" + value + "']").next().children("input." + element).prop("checked", false);
+                        $$("span[data-idc='" + idc + "']." + element).next().children("input." + element).prop("checked", false);
                     }
                 }
             });

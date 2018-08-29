@@ -249,10 +249,10 @@
                             </a>
                             <ul class="treeview-menu menu-close" style="display:none;">
                                 <li>
-                                    <a href="{% url 'opstools:switch_dns_idc_ali' %}">机房切换</a>
+                                    <a href="{% url 'opstools:switch_dns_ali' 'idc' %}">机房切换</a>
                                 </li>
                                 <li>
-                                    <a href="{% url 'opstools:switch_dns_line_ali' %}">线路切换</a>
+                                    <a href="{% url 'opstools:switch_dns_ali' 'co' %}">线路切换</a>
                                 </li>
                             </ul>
                         </li>
@@ -262,10 +262,10 @@
                             </a>
                             <ul class="treeview-menu menu-close" style="display:none;">
                                 <li>
-                                    <a href="{% url 'opstools:switch_dns_idc_pod' %}">机房切换</a>
+                                    <a href="{% url 'opstools:switch_dns_pod' 'idc' %}">机房切换</a>
                                 </li>
                                 <li>
-                                    <a href="{% url 'opstools:switch_dns_line_pod' %}">线路切换</a>
+                                    <a href="{% url 'opstools:switch_dns_pod' 'co' %}">线路切换</a>
                                 </li>
                             </ul>
                         </li>

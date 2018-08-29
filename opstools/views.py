@@ -10,8 +10,9 @@ from django.contrib.auth.decorators import login_required
 import json
 from opstools.dnssdk.dnspod import *
 from opstools.dnssdk.alidns import *
-from opstools.dnssdk.ali_records_info import ali_record_info_idc, ali_record_info_line
-from opstools.dnssdk.pod_records_info import pod_record_info_idc, pod_record_info_line
+from opstools.dnssdk.records.ali_records import ali_records
+from opstools.dnssdk.records.pod_records import pod_records
+from opstools.dnssdk.records.ali_records_line import ali_records_line
 import string
 import random
 import datetime
@@ -19,6 +20,7 @@ import redis
 import logging
 from opstools.models import *
 from django.contrib.auth.models import User
+from tools import allow_user_list
 
 logger = logging.getLogger("assets")
 
@@ -133,6 +135,7 @@ def _save_model(request, model_db, log_content, **kwargs):
         ins = model_db(
             rr_name=kwargs.get("rr_name"),
             idc=kwargs.get("idc"),
+            co=kwargs.get("co"),
             line=kwargs.get("line"),
             value=kwargs.get("value"),
             log_content=log_content,
@@ -141,12 +144,12 @@ def _save_model(request, model_db, log_content, **kwargs):
         ins.save()
         return_data = {
             "ret_code": 10,
-            "msg": "操作dns日志记录成功"
+            "msg": "dns操作日志记录成功"
         }
     except Exception as e:
         return_data = {
             "ret_code": 11,
-            "msg": "操作dns日志记录失败，原因：%s" % e
+            "msg": "dns操作日志记录失败，原因：%s" % e
         }
     return return_data
 
@@ -170,9 +173,29 @@ class Redis_Cli(object):
 
 
 @login_required
-def switch_dns_idc_ali(request):
+def switch_dns_ali(request, flag):
+    """阿里云(万网)平台DNS根据(机房、运营商)快速切换"""
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+
+    # GET请求
     if request.method == "GET":
-        for rr in ali_record_info_idc.keys():
+        print(flag)
+        if flag not in ["idc", "co"]:
+            return HttpResponse("请求URL错误")
+
+        flag_dict = ""
+        if flag == "idc":
+            flag_dict = "idc_dict"
+        elif flag == "co":
+            flag_dict = "co_dict"
+
+        # 清空checked_list列表
+        for k, v in ali_records.items():
+            for ik, iv in v[flag_dict].items():
+                iv["checked_list"] = []
+
+        for rr in ali_records.keys():
             # 从万网获取子域名所有记录
             sub_domain_records = describe_sub_domain_records(rr)['DomainRecords']['Record']
             for record in sub_domain_records:
@@ -182,11 +205,12 @@ def switch_dns_idc_ali(request):
                 status = record["Status"].capitalize()
                 ttl = record["TTL"]
 
-                for local_record in ali_record_info_idc[rr]['records']:
-                    # 和本地记录匹配并做相应更新
+                for local_record in ali_records[rr]['records']:
+                    # 和本地记录匹配并做相应更新(line和value确定一条记录)
                     if local_record["line"] == line and local_record["value"] == value:
-                        idc = local_record["idc"]
-                        co = local_record["co"]
+                        # idc = local_record["idc"]
+                        # co = local_record["co"]
+                        flag_data = local_record[flag]
                         # 更新或创建 ali_record_info_idc 字典
                         local_record["status"] = status
                         checked = "checked" if status == "Enable" else ""
@@ -194,6 +218,9 @@ def switch_dns_idc_ali(request):
                         local_record["record_id"] = record_id
                         local_record["ttl"] = ttl
 
+                        ali_records[rr][flag_dict][flag_data]["checked_list"].append(checked)
+                        # logger.warning("{}=={}".format(rr, idc))
+                        # logger.warning(ali_records[rr]["idc_dict"][idc]["checked_list"])
                         # 更新或创建 AliDNSPod
                         try:
                             ins = AliDNSPod.objects.update_or_create(
@@ -216,113 +243,162 @@ def switch_dns_idc_ali(request):
                                 logger.info("(%s, %s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, idc, line, co))
                         except Exception as e:
                             logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
+
+            # 机房中所有记录只要有一条记录，checkbox即显示为打开
+            # 运营商所有记录只要有一条记录，checkbox即显示为打开
+            for key, value in ali_records[rr][flag_dict].items():
+                if len(value["checked_list"]) == 1:
+                    ali_records[rr][flag_dict][key]["checked"] = value["checked_list"][0]
+                else:
+                    if "checked" in value["checked_list"]:
+                        ali_records[rr][flag_dict][key]["checked"] = "checked"
+                    else:
+                        ali_records[rr][flag_dict][key]["checked"] = ""
+
         # ali_record_info_idc写入redis
         try:
             r = Redis_Cli()
-            r.dump_json("ali_record_info_idc", ali_record_info_idc)
-            logger.info("数据[ali_record_info_idc]写入redis成功")
+            r.dump_json("ali_records", ali_records)
+            logger.info("数据[ali_records]写入redis成功")
         except Exception as e:
-            logger.error("数据[ali_record_info_idc]写入redis失败，原因：%s" % e)
+            logger.error("数据[ali_records]写入redis失败，原因：%s" % e)
 
         # ali_record_info_idc写入文件
-        fn = "ali_record_info_idc.json"
-        _dump_file(ali_record_info_idc, fn)
+        fn = "ali_records.json"
+        _dump_file(ali_records, fn)
 
-        return render(request, "opstools/switch_dns_idc_ali.html", {"ali_record_info_idc": ali_record_info_idc})
+        return render(request, "opstools/switch_dns_%s_ali.html" % flag, {"ali_records": ali_records})
 
+    # POST请求
     if request.method == "POST":
-        idc_line = request.POST.get("idc_line", None)
+        if flag not in ["idc", "co"]:
+            return_data = {
+                'return_code': 1,
+                'msg': "POST请求URL错误"
+            }
+            return JsonResponse(return_data)
+
+        if flag == "idc":
+            flag_dict = "idc_dict"
+        elif flag == "co":
+            flag_dict = "co_dict"
+
+        post_flag = request.POST.get(flag, None)
         project = request.POST.get("project", None)
         status = request.POST.get("status", None)
-        value = request.POST.get("value", None)
+
+        if status == "true":
+            status = "ENABLE".capitalize()
+        elif status == "false":
+            status = "DISABLE".capitalize()
 
         ##
-        if not idc_line or not project or not status or not value:
+        if not post_flag or not project or not status:
             return_data = {
                 "return_code": 1,
                 "msg": "POST提交数据失败",
                 "data": {
-                    "idc_line": idc_line,
+                    flag: post_flag,
                     "project": project,
                     "status": status,
-                    "value": value
                 }
             }
             logger.error(return_data)
             return JsonResponse(return_data)
         else:
             rr_name = project.split("|")[0].strip().lower()
-            idc = idc_line.split("_")[0]
-            line = idc_line.split("_")[1]
-
-            # 至少保证有一条默认(default)记录属于ENABLE状态
-            enable_count = 0
-            records = describe_sub_domain_records(rr_name)['DomainRecords']['Record']
-            for record in records:
-                if record["Status"].lower() == "enable" and record["Line"].lower() == "default":
-                    enable_count += 1
-            if "default" in idc_line and enable_count <= 1 and status == "false":
-                return_data = {
-                    "return_code": 1,
-                    "msg": "%s 只剩一条默认解析记录处于ENABLE状态，禁止关闭！" % rr_name
-                }
-
-                # 记录操作日志
-                log_content = "执行关闭，返回：%s" % return_data["msg"]
-                result = _save_model(request, OperatorLog, log_content, rr_name=rr_name, idc=idc, line=line,
-                                     value=value)
-                logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
-                return JsonResponse(return_data)
-
-            if status == "true":
-                status = "ENABLE".capitalize()
-            elif status == "false":
-                status = "DISABLE".capitalize()
 
             # 获取redis缓存数据
             r = Redis_Cli()
-            redis_data = r.load_json("ali_record_info_idc")
+            redis_data = r.load_json("ali_records")
             msg = "更改成%s状态没有成功" % status
             if not redis_data or not isinstance(redis_data, dict):
-                logger.error("获取Redis(ali_record_info_idc)缓存数据出错了")
+                logger.error("获取Redis(ali_records)缓存数据出错了")
                 logger.error(redis_data)
 
                 # 获取本地缓存数据
-                with open("/data/giant/switch_dns/ali_record_info_idc.json", 'r') as f:
+                with open("/data/giant/switch_dns/ali_records.json", 'r') as f:
                     local_data = json.load(f)
 
-                record_id = ""
-                for local_record in local_data[rr_name]['records']:
-                    if local_record["idc"] == idc \
-                            and local_record["line"] == line \
-                            and local_record["value"] == value:
-                        record_id = local_record["record_id"]
-                        logger.info("local->record_id: %s" % record_id)
-                confirm_status = describe_domain_record_info(record_id)['Status']
-                if status == confirm_status.capitalize():
-                    msg = "记录%s(%s)已经是【%s】状态" % (rr_name, idc_line, confirm_status)
-                    logger.warning(msg)
-                elif confirm_status != "":
-                    set_result = set_domain_record_status(record_id, status)
-                    msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name, idc_line, set_result["Status"])
-                    logger.info(msg)
+                    # 至少保证有一条默认(default)记录的机房属于ENABLE状态
+                    enable_count = 0
+                    records = describe_sub_domain_records(rr_name)['DomainRecords']['Record']
+                    for record in records:
+                        if record["Status"].lower() == "enable" and record["Line"].lower() == "default":
+                            enable_count += 1
+
+                    record_id = []
+                    line = []
+                    for local_record in local_data[rr_name]['records']:
+                        if local_record[flag] == post_flag:
+                            record_id.append(local_record["record_id"])
+                            line.append(local_record["line"])
+                    if "default" in line and enable_count <= 1 and status == "Disable":
+                        return_data = {
+                            "return_code": 1,
+                            "msg": "%s 只剩一条默认解析记录处于ENABLE状态，禁止关闭！" % rr_name
+                        }
+                        # 记录操作日志
+                        log_content = "执行Disable操作，返回：%s" % return_data["msg"]
+                        log_dict = {"rr_name": rr_name, flag: post_flag}
+                        result = _save_model(request, OperatorLog, log_content, **log_dict)
+                        logger.info(return_data['msg'] + "=>>%s" % post_flag)
+                        logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
+                        return JsonResponse(return_data)
+                    for record in record_id:
+                        confirm_status = describe_domain_record_info(record)['Status']
+                        if status == confirm_status.capitalize():
+                            msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
+                                                         ali_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                         confirm_status)
+                            logger.warning(msg)
+                        elif confirm_status != "":
+                            set_result = set_domain_record_status(record, status)
+                            msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name,
+                                                           ali_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                           set_result["Status"])
+                            logger.info(msg)
 
             else:
-                record_id = ""
+                # 至少保证有一条默认(default)记录的机房属于ENABLE状态
+                enable_count = 0
+                records = describe_sub_domain_records(rr_name)['DomainRecords']['Record']
+                for record in records:
+                    if record["Status"].lower() == "enable" and record["Line"].lower() == "default":
+                        enable_count += 1
+
+                record_id = []
+                line = []
                 for redis_record in redis_data[rr_name]["records"]:
-                    if redis_record["idc"] == idc \
-                            and redis_record["line"] == line \
-                            and redis_record["value"] == value:
-                        record_id = redis_record["record_id"]
-                        logger.info("redis->record_id: %s" % record_id)
-                confirm_status = describe_domain_record_info(record_id)['Status']
-                if status == confirm_status.capitalize():
-                    msg = "记录%s(%s)已经是【%s】状态" % (rr_name, idc_line, confirm_status)
-                    logger.warning(msg)
-                elif confirm_status != "":
-                    set_result = set_domain_record_status(record_id, status)
-                    msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name, idc_line, set_result["Status"])
-                    logger.info(msg)
+                    if redis_record[flag] == post_flag:
+                        record_id.append(redis_record["record_id"])
+                        line.append(redis_record["line"])
+
+                if "default" in line and enable_count <= 1 and status == "Disable":
+                    return_data = {
+                        "return_code": 1,
+                        "msg": "%s 只剩一条默认解析记录处于ENABLE状态，禁止关闭！" % rr_name
+                    }
+                    # 记录操作日志
+                    log_content = "执行Disable操作，返回：%s" % return_data["msg"]
+                    log_dict = {"rr_name": rr_name, flag: post_flag}
+                    result = _save_model(request, OperatorLog, log_content, **log_dict)
+                    logger.info(return_data['msg'] + "=>>%s" % post_flag)
+                    logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
+                    return JsonResponse(return_data)
+                for record in record_id:
+                    confirm_status = describe_domain_record_info(record)['Status']
+                    if status == confirm_status.capitalize():
+                        msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
+                                                     ali_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                     confirm_status)
+                        logger.warning(msg)
+                    elif confirm_status != "":
+                        set_result = set_domain_record_status(record, status)
+                        msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name,
+                                                       ali_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                       set_result["Status"])
+                        logger.info(msg)
 
             return_data = {
                 "return_code": 0,
@@ -331,20 +407,19 @@ def switch_dns_idc_ali(request):
 
             # 记录操作日志
             log_content = "执行%s操作，返回：%s" % (status, return_data["msg"])
-            result = _save_model(request, OperatorLog, log_content, rr_name=rr_name, idc=idc, line=line,
-                                 value=value)
+            log_dict = {"rr_name": rr_name, flag: post_flag}
+            result = _save_model(request, OperatorLog, log_content, **log_dict)
             logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
 
             return JsonResponse(return_data)
 
 
 @login_required
-def switch_dns_line_ali(request):
-    pass
+def switch_dns_pod(request, flag):
+    """腾讯云(DNSPod)平台DNS根据(机房、运营商)快速切换"""
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
 
-
-@login_required
-def switch_dns_idc_pod(request):
     domain_name = "hmjz2.com"
     line_choices = {
         "默认": "default",
@@ -358,10 +433,23 @@ def switch_dns_idc_pod(request):
         "1": "Enable",
         "0": "Disable"
     }
-
     if request.method == "GET":
-        for rr in pod_record_info_idc.keys():
-            # 从DNSPod获取子域名所有记录
+        if flag not in ["idc", "co"]:
+            return HttpResponse("请求URL错误")
+
+        flag_dict = ""
+        if flag == "idc":
+            flag_dict = "idc_dict"
+        elif flag == "co":
+            flag_dict = "co_dict"
+
+        # 清空checked_list列表
+        for k, v in pod_records.items():
+            for ik, iv in v[flag_dict].items():
+                iv["checked_list"] = []
+
+        for rr in pod_records.keys():
+            # 从万网获取子域名所有记录
             rl = RecordList(domain=domain_name, length=500, sub_domain=rr, record_type="A")
             sub_domain_records = rl()["records"]
             for record in sub_domain_records:
@@ -371,11 +459,12 @@ def switch_dns_idc_pod(request):
                 status = status_choices[record["enabled"]]
                 ttl = record["ttl"]
 
-                for local_record in pod_record_info_idc[rr]['records']:
-                    # 和本地记录匹配并做相应更新
+                for local_record in pod_records[rr]['records']:
+                    # 和本地记录匹配并做相应更新(line和value确定一条记录)
                     if local_record["line"] == line and local_record["value"] == value:
-                        idc = local_record["idc"]
-                        co = local_record["co"]
+                        # idc = local_record["idc"]
+                        # co = local_record["co"]
+                        flag_data = local_record[flag]
                         # 更新或创建 pod_record_info_idc 字典
                         local_record["status"] = status
                         checked = "checked" if status == "Enable" else ""
@@ -383,152 +472,200 @@ def switch_dns_idc_pod(request):
                         local_record["record_id"] = record_id
                         local_record["ttl"] = ttl
 
-                        # 更新或创建 AliDNSPod
-                        try:
-                            ins = AliDNSPod.objects.update_or_create(
-                                rr_name=rr, line=line, value=value,
-                                defaults={
-                                    "rr_name": rr,
-                                    "record_id": record_id,
-                                    "idc": idc,
-                                    "line": line,
-                                    "value": value,
-                                    "status": status,
-                                    "ttl": ttl,
-                                    "co": co,
-                                    "platform": "dnspod"
-                                }
-                            )
-                            if ins[1]:
-                                logger.info("(%s, %s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, idc, line, co))
-                            else:
-                                logger.info("(%s, %s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, idc, line, co))
-                        except Exception as e:
-                            logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
-        # pod_record_info_idc写入redis
+                        pod_records[rr][flag_dict][flag_data]["checked_list"].append(checked)
+                        # logger.warning("{}=={}".format(rr, idc))
+                        # logger.warning(pod_records[rr]["idc_dict"][idc]["checked_list"])
+                    # 更新或创建 AliDNSPod
+                    try:
+                        ins = AliDNSPod.objects.update_or_create(
+                            rr_name=rr, line=line, value=value,
+                            defaults={
+                                "rr_name": rr,
+                                "record_id": record_id,
+                                "idc": idc,
+                                "line": line,
+                                "value": value,
+                                "status": status,
+                                "ttl": ttl,
+                                "co": co,
+                                "platform": "aliyun"
+                            }
+                        )
+                        if ins[1]:
+                            logger.info("(%s, %s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, idc, line, co))
+                        else:
+                            logger.info("(%s, %s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, idc, line, co))
+                    except Exception as e:
+                        logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
+
+            # 机房中所有记录只要有一条记录，checkbox即显示为打开
+            # 运营商所有记录只要有一条记录，checkbox即显示为打开
+            for key, value in pod_records[rr][flag_dict].items():
+                if len(value["checked_list"]) == 1:
+                    pod_records[rr][flag_dict][key]["checked"] = value["checked_list"][0]
+                else:
+                    if "checked" in value["checked_list"]:
+                        pod_records[rr][flag_dict][key]["checked"] = "checked"
+                    else:
+                        pod_records[rr][flag_dict][key]["checked"] = ""
+
+        # ali_record_info_idc写入redis
         try:
             r = Redis_Cli()
-            r.dump_json("pod_record_info_idc", pod_record_info_idc)
-            logger.info("数据[pod_record_info_idc]写入redis成功")
+            r.dump_json("pod_records", pod_records)
+            logger.info("数据[pod_records]写入redis成功")
         except Exception as e:
-            logger.error("数据[pod_record_info_idc]写入redis失败，原因：%s" % e)
-        # pod_record_info_idc写入文件
-        fn = "pod_record_info_idc.json"
-        _dump_file(pod_record_info_idc, fn)
+            logger.error("数据[pod_records]写入redis失败，原因：%s" % e)
 
-        return render(request, "opstools/switch_dns_idc_pod.html", {"pod_record_info_idc": pod_record_info_idc})
+        # ali_record_info_idc写入文件
+        fn = "pod_records.json"
+        _dump_file(pod_records, fn)
+
+        return render(request, "opstools/switch_dns_%s_pod.html" % flag, {"pod_records": pod_records})
 
     if request.method == "POST":
-        if request.method == "POST":
-            idc_line = request.POST.get("idc_line", None)
-            project = request.POST.get("project", None)
-            status = request.POST.get("status", None)
-            value = request.POST.get("value", None)
+        if flag not in ["idc", "co"]:
+            return_data = {
+                'return_code': 1,
+                'msg': "POST请求参数错误"
+            }
+            return JsonResponse(return_data)
 
-            ##
-            if not idc_line or not project or not status or not value:
-                return_data = {
-                    "return_code": 1,
-                    "msg": "POST提交数据失败",
-                    "data": {
-                        "idc_line": idc_line,
-                        "project": project,
-                        "status": status,
-                        "value": value
-                    }
+        if flag == "idc":
+            flag_dict = "idc_dict"
+        elif flag == "co":
+            flag_dict = "co_dict"
+
+        post_flag = request.POST.get(flag, None)
+        project = request.POST.get("project", None)
+        status = request.POST.get("status", None)
+
+        if status == "true":
+            status = "ENABLE".capitalize()
+        elif status == "false":
+            status = "DISABLE".capitalize()
+
+        ##
+        if not post_flag or not project or not status:
+            return_data = {
+                "return_code": 1,
+                "msg": "POST提交数据失败",
+                "data": {
+                    flag: post_flag,
+                    "project": project,
+                    "status": status,
                 }
-                logger.error(return_data)
-                return JsonResponse(return_data)
+            }
+            logger.error(return_data)
+            return JsonResponse(return_data)
+        else:
+            rr_name = project.split("|")[0].strip().lower()
+
+            # 获取redis缓存数据
+            r = Redis_Cli()
+            redis_data = r.load_json("pod_records")
+            msg = "更改成%s状态没有成功" % status
+            if not redis_data or not isinstance(redis_data, dict):
+                logger.error("获取Redis(pod_records)缓存数据出错了")
+                logger.error(redis_data)
+
+                # 获取本地缓存数据
+                with open("/data/giant/switch_dns/pod_records.json", 'r') as f:
+                    local_data = json.load(f)
+
+                    # 至少保证有一条默认(default)记录的机房属于ENABLE状态
+                    enable_count = 0
+                    rl = RecordList(domain=domain_name, length=500, sub_domain=rr_name, record_type="A")
+                    records = rl()["records"]
+                    for record in records:
+                        if status_choices[record["enabled"]] == "Enable" and line_choices[record["line"]] == "default":
+                            enable_count += 1
+
+                    record_id = []
+                    line = []
+                    for local_record in local_data[rr_name]['records']:
+                        if local_record[flag] == post_flag:
+                            record_id.append(local_record["record_id"])
+                            line.append(local_record["line"])
+                    if "default" in line and enable_count <= 1 and status == "Disable":
+                        return_data = {
+                            "return_code": 1,
+                            "msg": "%s 只剩一条默认解析记录处于ENABLE状态，禁止关闭！" % rr_name
+                        }
+                        # 记录操作日志
+                        log_content = "执行Disable操作，返回：%s" % return_data["msg"]
+                        log_dict = {"rr_name": rr_name, flag: post_flag}
+                        result = _save_model(request, OperatorLog, log_content, **log_dict)
+                        logger.info(return_data['msg'] + "=>>%s" % post_flag)
+                        logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
+                        return JsonResponse(return_data)
+                    for record in record_id:
+                        record_info = RecordInfo(record, domain="hmjz2.com")()
+                        confirm_status = status_choices[record_info["record"]["enabled"]]
+                        if status == confirm_status.capitalize():
+                            msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
+                                                         pod_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                         confirm_status)
+                            logger.warning(msg)
+                        elif confirm_status != "":
+                            set_result = RecordStatus(record_id=record, status=status.lower(), domain=domain_name)()
+                            msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name,
+                                                           pod_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                           set_result["record"]["status"].capitalize())
+                            logger.info(msg)
+
             else:
-                rr_name = project.split("|")[0].strip().lower()
-                idc = idc_line.split("_")[0]
-                line = idc_line.split("_")[1]
-                # 至少保证有一条默认(default)记录属于ENABLE状态
+                # 至少保证有一条默认(default)记录的机房属于ENABLE状态
                 enable_count = 0
                 rl = RecordList(domain=domain_name, length=500, sub_domain=rr_name, record_type="A")
                 records = rl()["records"]
                 for record in records:
                     if status_choices[record["enabled"]] == "Enable" and line_choices[record["line"]] == "default":
                         enable_count += 1
-                print(enable_count)
-                if "default" in idc_line and enable_count <= 1 and status == "false":
+
+                record_id = []
+                line = []
+                for redis_record in redis_data[rr_name]["records"]:
+                    if redis_record[flag] == post_flag:
+                        record_id.append(redis_record["record_id"])
+                        line.append(redis_record["line"])
+
+                if "default" in line and enable_count <= 1 and status == "Disable":
                     return_data = {
                         "return_code": 1,
                         "msg": "%s 只剩一条默认解析记录处于ENABLE状态，禁止关闭！" % rr_name
                     }
                     # 记录操作日志
-                    log_content = "执行关闭，返回：%s" % return_data["msg"]
-                    result = _save_model(request, OperatorLog, log_content, rr_name=rr_name, idc=idc, line=line,
-                                         value=value)
+                    log_content = "执行Disable操作，返回：%s" % return_data["msg"]
+                    log_dict = {"rr_name": rr_name, flag: post_flag}
+                    result = _save_model(request, OperatorLog, log_content, **log_dict)
+                    logger.info(return_data['msg'])
                     logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
                     return JsonResponse(return_data)
-
-                if status == "true":
-                    status = "ENABLE".capitalize()
-                elif status == "false":
-                    status = "DISABLE".capitalize()
-
-                    # 获取redis缓存数据
-                r = Redis_Cli()
-                redis_data = r.load_json("pod_record_info_idc")
-                msg = "更改成%s状态没有成功" % status
-                if not redis_data or not isinstance(redis_data, dict):
-                    logger.error("获取Redis(ali_record_info_idc)缓存数据出错了")
-                    logger.error(redis_data)
-
-                    # 获取本地缓存数据
-                    with open("/data/giant/switch_dns/pod_record_info_idc.json", 'r') as f:
-                        local_data = json.load(f)
-
-                    record_id = ""
-                    for local_record in local_data[rr_name]['records']:
-                        if local_record["idc"] == idc \
-                                and local_record["line"] == line \
-                                and local_record["value"] == value:
-                            record_id = local_record["record_id"]
-                            logger.info("local->record_id: %s" % record_id)
-                    record_info = RecordInfo(record_id, domain="hmjz2.com")()
+                for record in record_id:
+                    record_info = RecordInfo(record, domain="hmjz2.com")()
                     confirm_status = status_choices[record_info["record"]["enabled"]]
                     if status == confirm_status.capitalize():
-                        msg = "记录%s(%s)已经是【%s】状态" % (rr_name, idc_line, confirm_status)
+                        msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
+                                                     pod_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                     confirm_status)
                         logger.warning(msg)
                     elif confirm_status != "":
-                        set_result = RecordStatus(record_id=record_id, status=status.lower(), domain=domain_name)()
-                        msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name, idc_line, set_result["record"]["status"].capitalize())
+                        set_result = RecordStatus(record_id=record, status=status.lower(), domain=domain_name)()
+                        msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name,
+                                                       pod_records[rr_name][flag_dict][post_flag]['name_cn'],
+                                                       set_result["record"]["status"].capitalize())
                         logger.info(msg)
 
-                else:
-                    record_id = ""
-                    for redis_record in redis_data[rr_name]["records"]:
-                        if redis_record["idc"] == idc \
-                                and redis_record["line"] == line \
-                                and redis_record["value"] == value:
-                            record_id = redis_record["record_id"]
-                            logger.info("redis->record_id: %s" % record_id)
-                    record_info = RecordInfo(record_id, domain="hmjz2.com")()
-                    confirm_status = status_choices[record_info["record"]["enabled"]]
-                    if status == confirm_status.capitalize():
-                        msg = "记录%s(%s)已经是【%s】状态" % (rr_name, idc_line, confirm_status)
-                        logger.warning(msg)
-                    elif confirm_status != "":
-                        set_result = RecordStatus(record_id=record_id, status=status.lower(), domain=domain_name)()
-                        msg = "记录%s(%s)成功设置为【%s】状态" % (rr_name, idc_line, set_result["record"]["status"].capitalize())
-                        logger.info(msg)
+            return_data = {
+                "return_code": 0,
+                "msg": msg
+            }
 
-                return_data = {
-                    "return_code": 0,
-                    "msg": msg
-                }
+            # 记录操作日志
+            log_content = "执行%s操作，返回：%s" % (status, return_data["msg"])
+            log_dict = {"rr_name": rr_name, flag: post_flag}
+            result = _save_model(request, OperatorLog, log_content, **log_dict)
+            logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
 
-                # 记录操作日志
-                log_content = "执行%s操作，返回：%s" % (status, return_data["msg"])
-                result = _save_model(request, OperatorLog, log_content, rr_name=rr_name, idc=idc, line=line,
-                                     value=value)
-                logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
-
-                return JsonResponse(return_data)
-
-
-@login_required
-def switch_dns_line_pod(request):
-    pass
+            return JsonResponse(return_data)

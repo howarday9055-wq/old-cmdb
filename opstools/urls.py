@@ -17,8 +17,6 @@ urlpatterns = [
     url(r'^del_game_id/(?P<gameid>[0-9]*)/$', views.del_game_id, name="del_game_id"),
 
     url(r'^mobile/$', views.mobile_index, name="mobile_index"),
-    url(r'^mobile/ali/switch_dns_idc/$', views.switch_dns_idc_ali, name="switch_dns_idc_ali"),
-    url(r'^mobile/ali/switch_dns_line/$', views.switch_dns_line_ali, name="switch_dns_line_ali"),
-    url(r'^mobile/dnspod/switch_dns_idc/$', views.switch_dns_idc_pod, name="switch_dns_idc_pod"),
-    url(r'^mobile/dnspod/switch_dns_line/$', views.switch_dns_line_pod, name="switch_dns_line_pod"),
+    url(r'^mobile/ali/switch_dns/(?P<flag>\w+)/$', views.switch_dns_ali, name="switch_dns_ali"),
+    url(r'^mobile/dnspod/switch_dns/(?P<flag>\w+)/$', views.switch_dns_pod, name="switch_dns_pod"),
 ]

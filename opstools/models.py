@@ -28,6 +28,7 @@ class AliDNSPod(models.Model):
         ("sj", "松江机房")
     )
     line_choices = (
+        ("other", "未选"),
         ("default", "默认"),
         ("telecom", "电信"),
         ("unicom", "联通"),
@@ -39,12 +40,12 @@ class AliDNSPod(models.Model):
     rr_name = models.CharField(max_length=64, verbose_name="记录名称")
     record_id = models.CharField(max_length=32, verbose_name="记录ID")
     idc = models.CharField(choices=idc_choices, max_length=32, verbose_name="机房")
-    line = models.CharField(choices=line_choices, max_length=64, verbose_name="线路")
+    line = models.CharField(choices=line_choices, max_length=64, verbose_name="线路", default="other")
     record_type = models.CharField(max_length=32, verbose_name="记录类型", default="A")
     co = models.CharField(max_length=64, verbose_name="运营商")
     status = models.CharField(max_length=8, verbose_name="解析状态")
     ttl = models.IntegerField(verbose_name="生效时间", default=10)
-    value = models.GenericIPAddressField(verbose_name="记录值")
+    value = models.GenericIPAddressField(verbose_name="记录值", blank=True, null=True)
     platform = models.CharField(max_length=8, verbose_name="域名解析平台", default="aliyun")
     update_dt = models.DateTimeField(verbose_name="更新时间", auto_now=True)
 
@@ -59,9 +60,10 @@ class AliDNSPod(models.Model):
 
 class OperatorLog(models.Model):
     rr_name = models.CharField(max_length=64, verbose_name="记录名称")
-    value = models.GenericIPAddressField(verbose_name="记录值")
-    line = models.CharField(max_length=64, verbose_name="记录线路")
-    idc = models.CharField(max_length=64, verbose_name="记录机房")
+    value = models.GenericIPAddressField(verbose_name="记录值", blank=True, null=True)
+    line = models.CharField(max_length=64, verbose_name="记录线路", blank=True, null=True)
+    idc = models.CharField(max_length=64, verbose_name="记录机房", blank=True, null=True)
+    co = models.CharField(max_length=64, verbose_name="记录运营商", blank=True, null=True)
     log_content = models.TextField(verbose_name="操作了什么")
     created_dt = models.DateTimeField(verbose_name="操作时间", auto_now_add=True)
     operator = models.ForeignKey(User, verbose_name="操作者")

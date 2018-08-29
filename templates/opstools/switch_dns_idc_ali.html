@@ -1,18 +1,22 @@
 {% extends 'mobile_base.html' %}
 {% load staticfiles %}
-{% block title %}DNS机房切换{% endblock %}
-{% block navbar-title %}DNS机房切换|aliyun{% endblock %}
+{% block title %}Aliyun机房切换{% endblock %}
+{% block navbar-title %}Aliyun|机房切换{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'framework7/css/my-app.css' %}">
+{% endblock %}
+
 {% block content %}
 
-{% for key, value in ali_record_info_idc.items %}
-<div class="block-title {{ value.class_css }}" data-url="{% url 'opstools:switch_dns_idc_ali' %}">{{ value.desc }}</div>
+{% for key, value in ali_records.items %}
+<div class="block-title {{ value.css_class_select }}" data-url="{% url 'opstools:switch_dns_ali' 'idc' %}">{{ value.desc }}</div>
 <div class="list simple-list">
     <ul>
-        {% for record in value.records %}
+        {% for idc_key, idc_value in value.idc_dict.items %}
         <li>
-            <span data-idc-line="{{ record.idc_line }}" data-value="{{ record.value }}">{{ record.name_cn }}</span>
-            <label class="toggle toggle-init {{ record.class_color }}">
-                <input type="checkbox" class="{{ value.class_css }}" {{ record.checked }}>
+            <span data-idc="{{ idc_key }}" class="{{ value.css_class_select }}">{{ idc_value.name_cn }}</span>
+            <label class="toggle toggle-init {{ value.css_class_color }}">
+                <input type="checkbox" class="{{ value.css_class_select }}" {{ idc_value.checked }}>
                 <span class="toggle-icon"></span>
             </label>
         </li>
@@ -21,4 +25,8 @@
 </div>
 {% endfor %}
 
+{% endblock %}
+
+{% block script %}
+<script type="text/javascript" src="{% static 'framework7/js/switch_dns_idc.js' %}"></script>
 {% endblock %}

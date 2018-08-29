@@ -78,8 +78,8 @@ class Service(models.Model):
 
     class Meta:
         db_table = "assets_service"
-        verbose_name = "运行服务"
-        verbose_name_plural = "运行服务"
+        verbose_name = "服务"
+        verbose_name_plural = "服务"
 
 
 class Project(models.Model):
@@ -104,5 +104,5 @@ class Project(models.Model):
 
     class Meta:
         db_table = "assets_project"
-        verbose_name = "所属项目"
-        verbose_name_plural = "所属项目"
+        verbose_name = "项目库"
+        verbose_name_plural = "项目库"

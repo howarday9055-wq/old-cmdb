@@ -84,15 +84,18 @@ def get_asset_type(flag):
 
 def get_disk_size(devices):
     # 获取磁盘大小
-    disk_sum = 0
+    disk_tb = 0
+    disk_gb = 0
+    disk_mb = 0
     for key in devices:
         disk_size = devices[key]['size']
         if disk_size.split()[-1] == "TB":
-            disk_sum = (disk_sum + float(disk_size.split()[0])) * 1024
+            disk_tb = (float(disk_size.split()[0])) * 1024
         elif disk_size.split()[-1] == "GB":
-            disk_sum = disk_sum + float(disk_size.split()[0])
+            disk_gb = float(disk_size.split()[0])
         elif disk_size.split()[-1] == "MB":
-            disk_sum = disk_sum
+            disk_mb = (float(disk_size.split()[0])) / 1024
+    disk_sum = disk_tb + disk_gb + disk_mb
     return {"disk": int(disk_sum)}
 
 
