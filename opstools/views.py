@@ -12,7 +12,6 @@ from opstools.dnssdk.dnspod import *
 from opstools.dnssdk.alidns import *
 from opstools.dnssdk.records.ali_records import ali_records
 from opstools.dnssdk.records.pod_records import pod_records
-from opstools.dnssdk.records.ali_records_line import ali_records_line
 import string
 import random
 import datetime
@@ -134,8 +133,8 @@ def _save_model(request, model_db, log_content, **kwargs):
     try:
         ins = model_db(
             rr_name=kwargs.get("rr_name"),
-            idc=kwargs.get("idc"),
-            co=kwargs.get("co"),
+            idc=kwargs.get("idc", None),
+            co=kwargs.get("co", None),
             line=kwargs.get("line"),
             value=kwargs.get("value"),
             log_content=log_content,
@@ -228,19 +227,18 @@ def switch_dns_ali(request, flag):
                                 defaults={
                                     "rr_name": rr,
                                     "record_id": record_id,
-                                    "idc": idc,
+                                    "%s" % flag: flag_data,
                                     "line": line,
                                     "value": value,
                                     "status": status,
                                     "ttl": ttl,
-                                    "co": co,
                                     "platform": "aliyun"
                                 }
                             )
                             if ins[1]:
-                                logger.info("(%s, %s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, idc, line, co))
+                                logger.info("(%s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, flag_data, line))
                             else:
-                                logger.info("(%s, %s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, idc, line, co))
+                                logger.info("(%s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, flag_data, line))
                         except Exception as e:
                             logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
 
@@ -475,28 +473,27 @@ def switch_dns_pod(request, flag):
                         pod_records[rr][flag_dict][flag_data]["checked_list"].append(checked)
                         # logger.warning("{}=={}".format(rr, idc))
                         # logger.warning(pod_records[rr]["idc_dict"][idc]["checked_list"])
-                    # 更新或创建 AliDNSPod
-                    try:
-                        ins = AliDNSPod.objects.update_or_create(
-                            rr_name=rr, line=line, value=value,
-                            defaults={
-                                "rr_name": rr,
-                                "record_id": record_id,
-                                "idc": idc,
-                                "line": line,
-                                "value": value,
-                                "status": status,
-                                "ttl": ttl,
-                                "co": co,
-                                "platform": "aliyun"
-                            }
-                        )
-                        if ins[1]:
-                            logger.info("(%s, %s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, idc, line, co))
-                        else:
-                            logger.info("(%s, %s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, idc, line, co))
-                    except Exception as e:
-                        logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
+                        # 更新或创建 AliDNSPod
+                        try:
+                            ins = AliDNSPod.objects.update_or_create(
+                                rr_name=rr, line=line, value=value,
+                                defaults={
+                                    "rr_name": rr,
+                                    "record_id": record_id,
+                                    "%s" % flag: flag_data,
+                                    "line": line,
+                                    "value": value,
+                                    "status": status,
+                                    "ttl": ttl,
+                                    "platform": "aliyun"
+                                }
+                            )
+                            if ins[1]:
+                                logger.info("(%s, %s, %s, %s)，创建AliDNSPod成功" % (rr, value, flag_data, line))
+                            else:
+                                logger.info("(%s, %s, %s, %s)，更新AliDNSPod成功" % (rr, value, flag_data, line))
+                        except Exception as e:
+                            logger.error("更新或创建AliDNSPod失败，原因：%s" % e)
 
             # 机房中所有记录只要有一条记录，checkbox即显示为打开
             # 运营商所有记录只要有一条记录，checkbox即显示为打开

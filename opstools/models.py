@@ -39,10 +39,10 @@ class AliDNSPod(models.Model):
 
     rr_name = models.CharField(max_length=64, verbose_name="记录名称")
     record_id = models.CharField(max_length=32, verbose_name="记录ID")
-    idc = models.CharField(choices=idc_choices, max_length=32, verbose_name="机房")
+    idc = models.CharField(choices=idc_choices, max_length=32, verbose_name="机房", blank=True, null=True)
     line = models.CharField(choices=line_choices, max_length=64, verbose_name="线路", default="other")
     record_type = models.CharField(max_length=32, verbose_name="记录类型", default="A")
-    co = models.CharField(max_length=64, verbose_name="运营商")
+    co = models.CharField(max_length=64, verbose_name="运营商", blank=True, null=True)
     status = models.CharField(max_length=8, verbose_name="解析状态")
     ttl = models.IntegerField(verbose_name="生效时间", default=10)
     value = models.GenericIPAddressField(verbose_name="记录值", blank=True, null=True)
