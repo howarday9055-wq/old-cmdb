@@ -18,3 +18,7 @@ button[type=submit] {
     font-size: 20px;
     border-radius: 3px;
 }
+body.login-page {
+    background: url('http://cmdb.mobileztgame.com/static/image/background05.jpg') no-repeat fixed;
+    background-size: cover;
+}
