@@ -680,12 +680,13 @@ def show_game_daily_report(request, dt):
     with open(fp_payment_sum, 'r') as fp:
         payment_sum_dict = json.load(fp)
     payment_sum_dict.pop('x-date')
-    print(payment_sum_dict)
 
     # 充值金额
-    payment_sum_url = "/static/echarts/data/payment_line_%s.json" % dt
+    # payment_sum_url = "/static/echarts/data/payment_line_%s.json" % dt
+    payment_sum_url = "/report/payment_line_%s.json" % dt
     # 在线人数
-    online_player_url = "/static/echarts/data/online_player_%s.json" % dt
+    # online_player_url = "/static/echarts/data/online_player_%s.json" % dt
+    online_player_url = "/report/online_player_%s.json" % dt
 
     # 每日发布版本统计
     publish_records = []
