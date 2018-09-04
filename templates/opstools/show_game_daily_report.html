@@ -15,34 +15,68 @@
 <body>
 <div class="container">
     <div class="row">
-        <div class="col-sm-12">
-            <table id="game-payment-table" class="ui celled table" style="width: 83%;">
+        <div class="col-sm-6">
+            <table border="1" style="width: 350px;">
                 <thead>
-                    <tr>
-                        <th class="center aligned">Game_Name</th>
-                        <th class="center aligned">IOS_Count</th>
-                        <th class="center aligned">IOS_Sum</th>
-                        <th class="center aligned">IOS_Avg</th>
-                        <th class="center aligned">Android_Count</th>
-                        <th class="center aligned">Android_Sum</th>
-                        <th class="center aligned">Android_Avg</th>
-                        <th class="center aligned">Both_Count</th>
-                        <th class="center aligned">Both_Sum</th>
-                    </tr>
+                <tr>
+                    <th>Game_Name</th>
+                    <th>IOS_Count</th>
+                    <th>IOS_Sum</th>
+                    <th>IOS_Avg</th>
+                </tr>
                 </thead>
                 <tbody>
                 {% for key, value in payment_sum_dict.items %}
-                    <tr>
-                        <td class="center aligned">{{ key }}</td>
-                        <td class="center aligned">{{ value.IOS.count|last }}</td>
-                        <td class="center aligned">{{ value.IOS.sum|last }}</td>
-                        <td class="center aligned">{{ value.IOS.avg|last }}</td>
-                        <td class="center aligned">{{ value.android.count|last}}</td>
-                        <td class="center aligned">{{ value.android.sum|last }}</td>
-                        <td class="center aligned">{{ value.android.avg|last }}</td>
-                        <td class="center aligned">{{ value.all.count|last }}</td>
-                        <td class="center aligned">{{ value.all.sum|last }}</td>
-                    </tr>
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value.IOS.count|last }}</td>
+                    <td>{{ value.IOS.sum|last }}</td>
+                    <td>{{ value.IOS.avg|last }}</td>
+                </tr>
+                {% empty %}
+                <tr>没有数据！</tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <table border="1" style="width: 350px;">
+                <thead>
+                <tr>
+                    <th>Game_Name</th>
+                    <th>Android_Count</th>
+                    <th>Android_Sum</th>
+                    <th>Android_Avg</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for key, value in payment_sum_dict.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value.android.count|last }}</td>
+                    <td>{{ value.android.sum|last }}</td>
+                    <td>{{ value.android.avg|last }}</td>
+                </tr>
+                {% empty %}
+                <tr>没有数据！</tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <table border="1" style="width: 350px;">
+                <thead>
+                <tr>
+                    <th>Game_Name</th>
+                    <th>Both_Count</th>
+                    <th>Both_Sum</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for key, value in payment_sum_dict.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value.all.count|last }}</td>
+                    <td>{{ value.all.sum|last }}</td>
+                </tr>
+                {% empty %}
+                <tr>没有数据！</tr>
                 {% endfor %}
                 </tbody>
             </table>
@@ -74,23 +108,23 @@
     </div>
     <br>
     <div class="row">
-        <div class="col-sm-12">
-            <table id="publish-record-table" class="ui celled table" style="width: 83%;">
+        <div class="col-sm-6">
+            <table border="1" style="width: 350px;">
                 <thead>
                     <tr>
-                        <th class="center aligned">发布项目</th>
-                        <th class="center aligned">项目简介</th>
-                        <th class="center aligned">发布人(或提交者)</th>
-                        <th class="center aligned">发布时间</th>
+                        <th>发布项目</th>
+                        <th>项目简介</th>
+                        <th>发布人(或提交者)</th>
+                        <th>发布时间</th>
                     </tr>
                 </thead>
                 <tbody>
                 {% for publish in publish_records %}
                     <tr>
-                        <td class="center aligned">{{ publish.project }}</td>
-                        <td class="center aligned">{{ publish.cn_name }}</td>
-                        <td class="center aligned">{{ publish.publisher }}</td>
-                        <td class="center aligned">{{ publish.publish_time }}</td>
+                        <td>{{ publish.project }}</td>
+                        <td>{{ publish.cn_name }}</td>
+                        <td>{{ publish.publisher }}</td>
+                        <td>{{ publish.publish_time }}</td>
                     </tr>
                 {% empty %}
                     <tr>没有数据！</tr>
