@@ -7,3 +7,9 @@ tr th,tr td {
     text-align: center;
     width: 80px;
 }
+
+.row h3 {
+    text-align: center;
+    padding: 5px 0;
+    
+}

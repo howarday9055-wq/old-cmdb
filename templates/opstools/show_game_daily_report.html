@@ -15,6 +15,11 @@
 <body>
 <div class="container">
     <div class="row">
+        <div class="col-sm-12 col-xs-12">
+            <h3>游戏昨日充值数据</h3>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-sm-6">
             <table border="1" style="width: 350px;">
                 <thead>
@@ -82,7 +87,11 @@
             </table>
         </div>
     </div>
-    <br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12">
+            <h3>游戏一周充值数据趋势图</h3>
+        </div>
+    </div>
     <div class="row payment-sum" data-url="{{ payment_sum_url }}">
         <div class="col-sm-6">
             <div id="qiuqiu-sum" style="width: 350px;height: 300px;"></div>
@@ -100,13 +109,21 @@
             <div id="jielan-sum" style="width: 350px;height: 300px;"></div>
         </div>
     </div>
-    <br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12">
+            <h3>游戏一周最高在线人数</h3>
+        </div>
+    </div>
     <div class="row">
         <div class="col-sm-6">
             <div id="online-player" style="width: 350px;height: 300px;" data-url="{{ online_player_url }}"></div>
         </div>
     </div>
-    <br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12">
+            <h3>昨日发布项目</h3>
+        </div>
+    </div>
     <div class="row">
         <div class="col-sm-6">
             <table border="1" style="width: 350px;">
@@ -114,7 +131,7 @@
                     <tr>
                         <th>发布项目</th>
                         <th>项目简介</th>
-                        <th>发布人(或提交者)</th>
+                        <th>发布人</th>
                         <th>发布时间</th>
                     </tr>
                 </thead>
@@ -126,13 +143,12 @@
                         <td>{{ publish.publisher }}</td>
                         <td>{{ publish.publish_time }}</td>
                     </tr>
-                {% empty %}
-                    <tr>没有数据！</tr>
                 {% endfor %}
                 </tbody>
             </table>
         </div>
     </div>
+    <br>
 </div>
 </body>
 <script src="{% static 'echarts/js/echarts.min.js' %}"></script>

@@ -682,17 +682,16 @@ def show_game_daily_report(request, dt):
     payment_sum_dict.pop('x-date')
 
     # 充值金额
-    # payment_sum_url = "/static/echarts/data/payment_line_%s.json" % dt
-    payment_sum_url = "/report/payment_line_%s.json" % dt
+    payment_sum_url = "/static/echarts/data/payment_line_%s.json" % dt
+    # payment_sum_url = "/report/payment_line_%s.json" % dt
     # 在线人数
-    # online_player_url = "/static/echarts/data/online_player_%s.json" % dt
-    online_player_url = "/report/online_player_%s.json" % dt
+    online_player_url = "/static/echarts/data/online_player_%s.json" % dt
+    # online_player_url = "/report/online_player_%s.json" % dt
 
-    # 每日发布版本统计
+    # 昨日发布版本统计
     publish_records = []
-    project_set = MarkRelease.objects.filter(finish_time__date=datetime.date(int(dt[0:4]),
-                                                                             int(dt[4:6]),
-                                                                             int(dt[-2:])))
+    yesterday = datetime.datetime(int(dt[0:4]), int(dt[4:6]), int(dt[-2:])) - datetime.timedelta(days=1)
+    project_set = MarkRelease.objects.filter(finish_time__date=yesterday.date())
     for project in project_set:
         pro_name = project.m_project
         pro_cn_name = Project.objects.get(name=pro_name).cn_name

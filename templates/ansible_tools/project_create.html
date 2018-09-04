@@ -10,7 +10,9 @@
 
 {% block content %}
 <div class="content-header">
-    <a href="{% url 'ansible_tools:projects_list' %}" class="custom-return"><i class="layui-icon layui-icon-return"></i> Projects</a>
+    <a href="{% url 'ansible_tools:projects_list' %}" class="custom-return layui-btn layui-btn-primary">
+        <i class="layui-icon layui-icon-return"></i> Projects
+    </a>
     <ol class="breadcrumb">
         <li><a href="{% url 'ansible_tools:projects_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
         <li class="active">Create project</li>
