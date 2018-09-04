@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse, JsonResponse
+from django.views.decorators.clickjacking import xframe_options_exempt
 from django.shortcuts import redirect
 from django.urls import reverse
 from rest_framework import viewsets
@@ -17,8 +18,11 @@ import random
 import datetime
 import redis
 import logging
+import os
 from opstools.models import *
 from django.contrib.auth.models import User
+from gpublish.models import MarkRelease
+from assets.models import Project
 from tools import allow_user_list
 
 logger = logging.getLogger("assets")
@@ -666,3 +670,41 @@ def switch_dns_pod(request, flag):
             logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
 
             return JsonResponse(return_data)
+
+
+@xframe_options_exempt
+def show_game_daily_report(request, dt):
+    # today = datetime.datetime.now().strftime("%Y%m%d")
+    base_dir = "/data/report/"
+    fp_payment_sum = os.path.join(base_dir, "payment_line_%s.json" % dt)
+    with open(fp_payment_sum, 'r') as fp:
+        payment_sum_dict = json.load(fp)
+    payment_sum_dict.pop('x-date')
+
+    # 充值金额
+    payment_sum_url = "http://222.73.155.135:500/static/echarts/data/payment_line_%s.json" % dt
+    # 在线人数
+    online_player_url = "http://222.73.155.135:500/static/echarts/data/online_player_%s.json" % dt
+
+    # 每日发布版本统计
+    publish_records = []
+    project_set = MarkRelease.objects.filter(finish_time__date=datetime.date(int(dt[0:4]),
+                                                                             int(dt[4:6]),
+                                                                             int(dt[-2:])))
+    print(project_set)
+    for project in project_set:
+        pro_name = project.m_project
+        pro_cn_name = Project.objects.get(name=pro_name).cn_name
+        sec_publisher = project.sec_publisher
+        full_publisher = project.full_publisher
+        if not sec_publisher and not full_publisher:
+            continue
+        publisher = full_publisher if full_publisher else sec_publisher
+        publish_records.append({
+            'project': pro_name,
+            'cn_name': pro_cn_name,
+            'publish_time': project.finish_time,
+            'publisher': publisher
+        })
+    print(publish_records)
+    return render(request, "opstools/show_game_daily_report.html", locals())

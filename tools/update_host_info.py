@@ -106,8 +106,8 @@ def get_host_info(host_ip):
     # 封装数据
     data_path = os.path.join(base_path, host_ip)
     host_info = dict()
-    fp = open(data_path, 'r')
-    content = json.load(fp)
+    with open(data_path, 'r') as fp:
+        content = json.load(fp)
     # 判断主机是否连通
     if content.get("unreachable", False):
         status = 2
@@ -182,6 +182,7 @@ if __name__ == "__main__":
     # ret_info = get_host_info("10.10.100.11")
     # print(json.dumps(ret_info, indent=4))
     for host in all_hosts:
+        print("\033[31m%s\033[0m" % host)
         requests_patch_host(host)
     requests.get("http://cmdb.mobileztgame.com/assets/assets_exception_report/")
 

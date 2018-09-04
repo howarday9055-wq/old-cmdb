@@ -85,6 +85,14 @@ pod_records = {
             "tencent": {
                 "name_cn": "腾讯BGP",
                 "checked_list": []
+            },
+            "aliyun": {
+                "name_cn": "阿里BGP",
+                "checked_list": []
+            },
+            "jinshan": {
+                "name_cn": "金山BGP",
+                "checked_list": []
             }
         },
         "records": [
@@ -99,12 +107,32 @@ pod_records = {
                 "checked": "checked",
             },
             {
+                "name_cn": "嘉定机房-默认-阿里BGP",
+                "idc_line": "jd_default",
+                "idc": "jd",
+                "line": "default",
+                "co": co_choices[1],
+                "value": "101.132.95.167",
+                "status": "Enable",
+                "checked": "checked",
+            },
+            {
                 "name_cn": "杨浦机房-电信-腾讯BGP",
                 "idc_line": "yp_telecom",
                 "idc": "yp",
                 "line": "telecom",
                 "co": co_choices[2],
                 "value": "115.159.252.247",
+                "status": "Enable",
+                "checked": "checked",
+            },
+            {
+                "name_cn": "杨浦机房-默认-金山BGP",
+                "idc_line": "yp_default",
+                "idc": "yp",
+                "line": "default",
+                "co": co_choices[4],
+                "value": "120.92.189.189",
                 "status": "Enable",
                 "checked": "checked",
             }

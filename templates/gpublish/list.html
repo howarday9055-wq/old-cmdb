@@ -47,36 +47,36 @@
                     <table id="publish_table" class="ui celled table" style="width:100% !important;">
                         <thead>
                         <tr>
-                            <th class="text-center">审核详情</th>
-                            <th class="text-center">发布项目</th>
-                            <th class="text-center">发布版本</th>
-                            <th class="text-center">提交时间</th>
-                            <th class="text-center">提交者</th>
-                            <th class="text-center">是否测试</th>
-                            <th class="text-center">是否灰度</th>
-                            <th class="text-center">灰度发布者</th>
-                            <th class="text-center">是否发布</th>
-                            <th class="text-center">全量发布者</th>
-                            <td class="text-center">操作</td>
+                            <th class="center aligned">审核详情</th>
+                            <th class="center aligned">发布项目</th>
+                            <th class="center aligned">发布版本</th>
+                            <th class="center aligned">提交时间</th>
+                            <th class="center aligned">提交者</th>
+                            <th class="center aligned">是否测试</th>
+                            <th class="center aligned">是否灰度</th>
+                            <th class="center aligned">灰度发布者</th>
+                            <th class="center aligned">是否发布</th>
+                            <th class="center aligned">全量发布者</th>
+                            <td class="center aligned">操作</td>
                         </tr>
                         </thead>
                         <tbody>
                         {% for publish in publishs %}
                         <tr id="release_list">
-                            <!--<td class="text-center">{{ forloop.counter }}</td>-->
-                            <td class="text-center details-control"></td>
-                            <td class="text-center publish-project">{{ publish.m_project }}</td>
-                            <td class="text-center publish-version">{{ publish.m_version }}</td>
-                            <td class="text-center post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
-                            <td class="text-center">{{ publish.author | title }}</td>
+                            <!--<td class="center aligned">{{ forloop.counter }}</td>-->
+                            <td class="center aligned details-control"></td>
+                            <td class="center aligned publish-project">{{ publish.m_project }}</td>
+                            <td class="center aligned publish-version">{{ publish.m_version }}</td>
+                            <td class="center aligned post-time">{{ publish.m_time|date:"Y-m-d H:i:s" }}</td>
+                            <td class="center aligned">{{ publish.author | title }}</td>
                             <td class="if-test">{{ publish.if_test }}</td>
 
                             {% if not publish.if_test %}
-                            <td class="text-green text-bold text-center if-section">否</td>
-                            <td class="text-center">无</td>
-                            <td class="text-green text-bold text-center if-online">否</td>
-                            <td class="text-center">无</td>
-                            <td class="text-center">
+                            <td class="text-green text-bold center aligned if-section">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="text-green text-bold center aligned if-online">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="center aligned">
                                 <a href="{% url 'gpublish:test_review' publish.m_version %}">
                                     <button class="btn btn-warning">测试审核</button>
                                 </a>
@@ -91,11 +91,11 @@
                             </td>
                             {% else %}
                             {% if not publish.if_section %}
-                            <td class="text-green text-bold text-center if-section">否</td>
-                            <td class="text-center">无</td>
-                            <td class="text-green text-bold text-center if-online">否</td>
-                            <td class="text-center">无</td>
-                            <td class="text-center">
+                            <td class="text-green text-bold center aligned if-section">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="text-green text-bold center aligned if-online">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="center aligned">
                                 <span>
                                     <button class="btn btn-primary">审核通过</button>
                                 </span>
@@ -109,11 +109,11 @@
                                 </a>
                             </td>
                             {% elif publish.if_section and not publish.if_online %}
-                            <td class="text-gray text-bold text-center if-section">是</td>
-                            <td class="text-center">{{ publish.sec_publisher|title }}</td>
-                            <td class="text-green text-bold text-center if-online">否</td>
-                            <td class="text-center">无</td>
-                            <td class="text-center">
+                            <td class="text-gray text-bold center aligned if-section">是</td>
+                            <td class="center aligned">{{ publish.sec_publisher|title }}</td>
+                            <td class="text-green text-bold center aligned if-online">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="center aligned">
                                 <span>
                                     <button class="btn btn-primary">审核通过</button>
                                 </span>
@@ -127,11 +127,11 @@
                                 </a>
                             </td>
                             {% elif publish.if_section and publish.if_online %}
-                            <td class="text-gray text-bold text-center if-section">是</td>
-                            <td class="text-center">{{ publish.sec_publisher|title }}</td>
-                            <td class="text-gray text-bold text-center if-online">是</td>
-                            <td class="text-center">{{ publish.full_publisher|title }}</td>
-                            <td class="text-center">
+                            <td class="text-gray text-bold center aligned if-section">是</td>
+                            <td class="center aligned">{{ publish.sec_publisher|title }}</td>
+                            <td class="text-gray text-bold center aligned if-online">是</td>
+                            <td class="center aligned">{{ publish.full_publisher|title }}</td>
+                            <td class="center aligned">
                                 <a href="{% url 'gpublish:do_update' publish.id %}">
                                     <button class="btn btn-primary">全量回滚</button>
                                 </a>
@@ -205,11 +205,11 @@
     $(document).ready(function () {
         $(".if-test").each(function() {
             if($(this).text() == "True") {
-                $(this).addClass("text-center text-gray text-bold");
+                $(this).addClass("center aligned text-gray text-bold");
                 $(this).text("是");
             }
             else if($(this).text() == "False") {
-                $(this).addClass("text-center text-green text-bold");
+                $(this).addClass("center aligned text-green text-bold");
                 $(this).text("否");
             }
         });

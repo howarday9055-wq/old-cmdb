@@ -40,27 +40,27 @@
                     <table id="project-table" class="ui celled table" style="width: 100% !important;">
                         <thead>
                         <tr>
-                            <th class="text-center">序号</th>
-                            <th class="text-center">项目名称</th>
-                            <th class="text-center">项目简介</th>
-                            <th class="text-center">项目使用域名</th>
-                            <th class="text-center">灰度机器</th>
-                            <th class="text-center">测试机器</th>
-                            <th class="text-center">运维负责人</th>
-                            <td class="text-center">操作</td>
+                            <th class="center aligned">序号</th>
+                            <th class="center aligned">项目名称</th>
+                            <th class="center aligned">项目简介</th>
+                            <th class="center aligned">项目使用域名</th>
+                            <th class="center aligned">灰度机器</th>
+                            <th class="center aligned">测试机器</th>
+                            <th class="center aligned">运维负责人</th>
+                            <td class="center aligned">操作</td>
                         </tr>
                         </thead>
                         <tbody>
                         {% for project in pro_infos %}
                         <tr id="project-list">
-                            <td class="text-center">{{ forloop.counter }}</td>
-                            <td class="text-center project-name"><label class="label label-primary">{{ project.name }}</label></td>
-                            <td class="text-center">{{ project.cn_name }}</td>
-                            <td class="text-center">{{ project.domain_name }}:{{ project.port }}</td>
-                            <td class="text-center"><textarea readonly>{{ project.section_ip }}</textarea></td>
-                            <td class="text-center">{{ project.test_ip }}</td>
-                            <td class="text-center">{{ project.comment }}</td>
-                            <td class="text-center">
+                            <td class="center aligned">{{ forloop.counter }}</td>
+                            <td class="center aligned project-name"><label class="label label-primary">{{ project.name }}</label></td>
+                            <td class="center aligned">{{ project.cn_name }}</td>
+                            <td class="center aligned">{{ project.domain_name }}:{{ project.port }}</td>
+                            <td class="center aligned"><textarea readonly>{{ project.section_ip }}</textarea></td>
+                            <td class="center aligned">{{ project.test_ip }}</td>
+                            <td class="center aligned">{{ project.comment }}</td>
+                            <td class="center aligned">
                                 <a href="{% url 'gpublish:list_publish' project.name %}">
                                     <button class="btn btn-primary publish-history">发布记录</button>
                                 </a>

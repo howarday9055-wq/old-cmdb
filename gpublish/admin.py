@@ -13,7 +13,8 @@ class MarkReleaseAdmin(admin.ModelAdmin):
                     'if_section',
                     'sec_publisher',
                     'if_online',
-                    'full_publisher')
+                    'full_publisher',
+                    'finish_time')
     search_fields = ('m_project', 'm_version')
 
 

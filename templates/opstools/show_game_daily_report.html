@@ -1,0 +1,109 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>游戏充值报表</title>
+    <link rel="stylesheet" href="{% static 'bootstrap_4.1.3/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'echarts/css/payment.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <table id="game-payment-table" class="ui celled table" style="width: 83%;">
+                <thead>
+                    <tr>
+                        <th class="center aligned">Game_Name</th>
+                        <th class="center aligned">IOS_Count</th>
+                        <th class="center aligned">IOS_Sum</th>
+                        <th class="center aligned">IOS_Avg</th>
+                        <th class="center aligned">Android_Count</th>
+                        <th class="center aligned">Android_Sum</th>
+                        <th class="center aligned">Android_Avg</th>
+                        <th class="center aligned">Both_Count</th>
+                        <th class="center aligned">Both_Sum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for key, value in payment_sum_dict.items %}
+                    <tr>
+                        <td class="center aligned">{{ key }}</td>
+                        <td class="center aligned">{{ value.IOS.count|last }}</td>
+                        <td class="center aligned">{{ value.IOS.sum|last }}</td>
+                        <td class="center aligned">{{ value.IOS.avg|last }}</td>
+                        <td class="center aligned">{{ value.android.count|last}}</td>
+                        <td class="center aligned">{{ value.android.sum|last }}</td>
+                        <td class="center aligned">{{ value.android.avg|last }}</td>
+                        <td class="center aligned">{{ value.all.count|last }}</td>
+                        <td class="center aligned">{{ value.all.sum|last }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br>
+    <div class="row payment-sum" data-url="{{ payment_sum_url }}">
+        <div class="col-sm-6">
+            <div id="qiuqiu-sum" style="width: 350px;height: 300px;"></div>
+        </div>
+        <div class="col-sm-6">
+            <div id="xiaobing-sum" style="width: 350px;height: 300px;"></div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-6">
+            <div id="mzt2-sum" style="width: 350px;height: 300px;"></div>
+        </div>
+        <div class="col-sm-6">
+            <div id="jielan-sum" style="width: 350px;height: 300px;"></div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-6">
+            <div id="online-player" style="width: 350px;height: 300px;" data-url="{{ online_player_url }}"></div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <table id="publish-record-table" class="ui celled table" style="width: 83%;">
+                <thead>
+                    <tr>
+                        <th class="center aligned">发布项目</th>
+                        <th class="center aligned">项目简介</th>
+                        <th class="center aligned">发布人(或提交者)</th>
+                        <th class="center aligned">发布时间</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for publish in publish_records %}
+                    <tr>
+                        <td class="center aligned">{{ publish.project }}</td>
+                        <td class="center aligned">{{ publish.cn_name }}</td>
+                        <td class="center aligned">{{ publish.publisher }}</td>
+                        <td class="center aligned">{{ publish.publish_time }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>没有数据！</tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+<script src="{% static 'echarts/js/echarts.min.js' %}"></script>
+<script src="{% static 'echarts/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'echarts/js/main.js' %}"></script>
+<script src="{% static 'bootstrap_4.1.3/popper.min.js' %}"></script>
+<script src="{% static 'bootstrap_4.1.3/js/bootstrap.min.js' %}"></script>
+</html>

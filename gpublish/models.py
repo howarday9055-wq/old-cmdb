@@ -17,6 +17,7 @@ class MarkRelease(models.Model):
     author = models.CharField(max_length=64, verbose_name="提交人", blank=True, null=True)
     sec_publisher = models.CharField(max_length=64, verbose_name="灰度发布人", blank=True, null=True)
     full_publisher = models.CharField(max_length=64, verbose_name="全量发布人", blank=True, null=True)
+    finish_time = models.DateTimeField(verbose_name="结束时间", auto_now=True)
 
     def __str__(self):
         return "%s--%s--%s" % (self.m_project, self.m_version, self.m_time)

@@ -19,4 +19,6 @@ urlpatterns = [
     url(r'^mobile/$', views.mobile_index, name="mobile_index"),
     url(r'^mobile/ali/switch_dns/(?P<flag>\w+)/$', views.switch_dns_ali, name="switch_dns_ali"),
     url(r'^mobile/dnspod/switch_dns/(?P<flag>\w+)/$', views.switch_dns_pod, name="switch_dns_pod"),
+
+    url(r'^show_game_daily_report/(?P<dt>\d{8})/$', views.show_game_daily_report, name="show_game_daily_report"),
 ]
