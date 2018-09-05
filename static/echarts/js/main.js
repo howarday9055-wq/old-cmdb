@@ -5,6 +5,9 @@ var jielanSum = echarts.init($("#jielan-sum")[0]);
 
 var onlinePlayer = echarts.init($("#online-player")[0]);
 
+var riskControlPass = echarts.init($("#risk-control-pass")[0], 'macarons');
+var riskControlHold = echarts.init($("#risk-control-hold")[0], 'macarons');
+
 var option = {
     title: {
         textStyle: {
@@ -121,7 +124,7 @@ $.ajax({
     success: function(result){
         onlinePlayer.setOption({
             title: {
-            text: "在线人数"
+                text: "在线人数"
             },
             legend: {
                 orient: 'horizontal',
@@ -168,3 +171,100 @@ $.ajax({
         alert(xhr.statusText);
     }
 })
+
+var risk_control_url = $("div#risk-control-pass").attr("data-url");
+console.log(risk_control_url);
+var riskControlOption = {
+    title: {
+        show: false
+    },
+    grid: {
+        top: 200
+    },
+    tooltip: {
+        trigger: 'item',
+        formatter: '{b}: {c} ({d}%)'
+    },
+    legend: {
+        show: false,
+        orient: 'vertical',
+        left: 'right',
+        data: ['街机三国', '圣斗士星矢', '征程', '征途二手游', '街头篮球', '大主宰']
+    },
+    series: [
+        {
+            type: 'pie',
+            radius: '55%',
+            avoidLabelOverlap: true,
+            label: {
+                normal: {
+                    show: true,
+                    position: 'outside',
+                    formatter: '{b}\n{d}%'
+                },
+                emphasis: {
+                    show: true,
+                    textStyle: {
+                        fontSize: '12',
+                        fontWeight: 'bold'
+                    }
+                }
+            },
+            labelLine: {
+                normal: {
+                    show: true
+                }
+            },
+            data: []
+        }
+    ]
+};
+riskControlPass.setOption(riskControlOption);
+riskControlHold.setOption(riskControlOption);
+
+$.ajax({
+    url: risk_control_url,
+    method: 'GET',
+    dataType: 'json',
+    success: function(result){
+        riskControlPass.setOption({
+            title: {
+                text: "订单\n放行量"
+            },
+            series: [
+                {
+                    name: '风控游戏\n订单放行量',
+                    data: [
+                        {value: result["街机三国"]["pass"], name: "街机三国"},
+                        {value: result["圣斗士星矢"]["pass"], name: "圣斗士星矢"},
+                        {value: result["征程"]["n_pass"], name: "征程"},
+                        {value: result["征途二手游"]["pass"], name: "征途二手游"},
+                        {value: result["街头篮球"]["pass"], name: "街头篮球"},
+                        {value: result["大主宰"]["pass"], name: "大主宰"}
+                    ]
+                }
+            ]
+        });
+        riskControlHold.setOption({
+            title: {
+                text: "订单\n拦截量"
+            },
+            series: [
+                {
+                    name: '风控游戏\n订单拦截量',
+                    data: [
+                        {value: result["街机三国"]["n_pass"], name: "街机三国"},
+                        {value: result["圣斗士星矢"]["n_pass"], name: "圣斗士星矢"},
+                        {value: result["征程"]["n_pass"], name: "征程"},
+                        {value: result["征途二手游"]["n_pass"], name: "征途二手游"},
+                        {value: result["街头篮球"]["n_pass"], name: "街头篮球"},
+                        {value: result["大主宰"]["n_pass"], name: "大主宰"}
+                    ]
+                }
+            ]
+        });
+    },
+    error: function (xhr) {
+        alert(xhr.statusText);
+    }
+});
