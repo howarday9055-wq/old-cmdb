@@ -702,7 +702,7 @@ def show_game_daily_report(request, dt):
         pro_cn_name = Project.objects.get(name=pro_name).cn_name
         sec_publisher = project.sec_publisher
         full_publisher = project.full_publisher
-        logs = project.logs
+        notes = project.m_notes
         if not sec_publisher and not full_publisher:
             continue
         publisher = full_publisher if full_publisher else sec_publisher
@@ -711,6 +711,6 @@ def show_game_daily_report(request, dt):
             'cn_name': pro_cn_name,
             'publish_time': project.finish_time,
             'publisher': publisher,
-            'logs': logs
+            'notes': notes
         })
     return render(request, "opstools/show_game_daily_report.html", locals())
