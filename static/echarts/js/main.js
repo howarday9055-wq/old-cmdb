@@ -5,8 +5,8 @@ var jielanSum = echarts.init($("#jielan-sum")[0]);
 
 var onlinePlayer = echarts.init($("#online-player")[0]);
 
-var riskControlPass = echarts.init($("#risk-control-pass")[0], 'macarons');
-var riskControlHold = echarts.init($("#risk-control-hold")[0], 'macarons');
+var riskControlPass = echarts.init($("#risk-control-pass")[0]);
+var riskControlHold = echarts.init($("#risk-control-hold")[0]);
 
 var option = {
     title: {
