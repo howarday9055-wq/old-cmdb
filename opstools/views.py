@@ -674,7 +674,7 @@ def switch_dns_pod(request, flag):
 
 @xframe_options_exempt
 def show_game_daily_report(request, dt):
-    # today = datetime.datetime.now().strftime("%Y%m%d")
+    # 游戏昨日充值数据
     base_dir = "/data/report/"
     fp_payment_sum = os.path.join(base_dir, "payment_line_%s.json" % dt)
     with open(fp_payment_sum, 'r') as fp:

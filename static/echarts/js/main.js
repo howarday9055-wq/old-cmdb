@@ -2,6 +2,7 @@ var qiuqiuSum = echarts.init($("#qiuqiu-sum")[0]);
 var xiaobingSum = echarts.init($("#xiaobing-sum")[0]);
 var mzt2Sum = echarts.init($("#mzt2-sum")[0]);
 var jielanSum = echarts.init($("#jielan-sum")[0]);
+var yyzySum = echarts.init($("#yyzy-sum")[0]);
 
 var onlinePlayer = echarts.init($("#online-player")[0]);
 
@@ -52,6 +53,7 @@ qiuqiuSum.setOption(option);
 xiaobingSum.setOption(option);
 mzt2Sum.setOption(option);
 jielanSum.setOption(option);
+yyzySum.setOption(option);
 // 游戏一天在线人数
 onlinePlayer.setOption(option);
 
@@ -109,6 +111,9 @@ $.ajax({
 
         // 街篮
         set_option_sum(jielanSum, result, "街篮");
+
+        // 月圆之夜
+        set_option_sum(yyzySum, result, "月圆之夜");
     },
     error: function (xhr) {
         alert(xhr.statusText);
