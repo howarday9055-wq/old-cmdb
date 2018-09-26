@@ -10,6 +10,7 @@ from ansible.executor.playbook_executor import PlaybookExecutor
 from ansible.plugins.callback import CallbackBase
 import ansible.constants as C
 import shutil
+from ansible.plugins.callback.default import CallbackModule as DefaultCallback
 
 
 class ResultCallback(CallbackBase):
@@ -29,7 +30,7 @@ class ResultCallback(CallbackBase):
         self.host_unreachable[result._host.get_name()] = result
 
     def get_result(self):
-        self.results_raw = dict(success=dict(),failed=dict(), unreachable=dict())
+        self.results_raw = dict(success=dict(), failed=dict(), unreachable=dict())
         for host, result in self.host_ok.items():
             self.results_raw['success'][host] = result._result
 
@@ -94,8 +95,7 @@ class AnsibleAPI(object):
         self.inventory = InventoryManager(self.loader, sources=sources)
         self.variable = VariableManager(loader=self.loader, inventory=self.inventory)
         self.passwords = dict()
-        self.results_callback = ResultCallback()
-
+        self.results_callback = DefaultCallback()
 
     def run_adhoc(self, host_list, task_list):
         play_source = dict(
@@ -120,8 +120,7 @@ class AnsibleAPI(object):
             if tqm is not None:
                 tqm.cleanup()
             shutil.rmtree(C.DEFAULT_LOCAL_TMP, True)
-        return (result, self.results_callback.get_result2())
-
+        return (result, self.results_callback.get_result())
 
     def run_playbook(self, playbook_path=[], extra_vars={}):
         self.variable.extra_vars = extra_vars
@@ -133,12 +132,14 @@ class AnsibleAPI(object):
                                     self.passwords)
         playbook._tqm._stdout_callback = self.results_callback
         result = playbook.run()
-        return (result, self.results_callback.get_result())
+        # return json.dumps((result, self.results_callback))
+        return (result, self.results_callback)
 
 if __name__ == "__main__":
     import json
-    a = AnsibleAPI(sources=["/usr/local/ansible_playbook/hosts"])
-    yml_path = "/usr/local/ansible_playbook/test_server.yml"
-    extra_vars = {"hosts": "test_group"}
+
+    a = AnsibleAPI(sources=["/opt/ansible/playbook/hosts/test.hosts"])
+    yml_path = "/opt/ansible/playbook/test_server.yml"
+    extra_vars = {"hosts": "test_server"}
     result = a.run_playbook(playbook_path=[yml_path, ], extra_vars=extra_vars)
     print(result)

@@ -46,7 +46,7 @@ class Asset(models.Model):
     owner = models.ForeignKey(User, related_name="assets", null=True, blank=True, on_delete=models.SET_NULL)
 
     def __str__(self):
-        return "%s--%s--%s" % (self.sn, self.hostname, self.private_ip1)
+        return self.private_ip1
 
     class Meta:
         db_table = "assets_asset"

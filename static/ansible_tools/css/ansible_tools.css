@@ -16,3 +16,22 @@ html,body {
     overflow: auto !important;
     margin: 0 !important;
 }
+
+#link-name {
+    color: rgb(68,126,155);
+    font-size: 16px;
+    position: absolute;
+    /*生成绝对定位的元素，相对于static定位以外的第一个父元素进行定位*/
+    padding-top: 5px;
+}
+
+div.dataTables_filter label {
+    position: absolute;
+    right: 95px;
+}
+
+#return-text pre {
+    padding-left: 10px;
+    background-color: black;
+    color: white;
+}

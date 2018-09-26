@@ -706,11 +706,12 @@ def show_game_daily_report(request, dt):
         if not sec_publisher and not full_publisher:
             continue
         publisher = full_publisher if full_publisher else sec_publisher
+        executor = User.objects.get(username=publisher).first_name
         publish_records.append({
             'project': pro_name,
             'cn_name': pro_cn_name,
             'publish_time': project.finish_time,
-            'publisher': publisher,
+            'publisher': executor,
             'notes': notes
         })
     return render(request, "opstools/show_game_daily_report.html", locals())

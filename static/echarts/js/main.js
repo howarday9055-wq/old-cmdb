@@ -189,7 +189,7 @@ var riskControlOption = {
         show: false,
         orient: 'vertical',
         left: 'right',
-        data: ['街机三国', '圣斗士星矢', '征程', '征途二手游', '街头篮球', '大主宰']
+        data: []
     },
     series: [
         {
@@ -227,39 +227,38 @@ $.ajax({
     method: 'GET',
     dataType: 'json',
     success: function(result){
+        var pass_list = [],
+            no_pass_list = [];
+        var games_list = Object.keys(result);
+        for (var i=0; i<games_list.length; i++){
+            pass_list.push({value: result[games_list[i]]['pass'], name: games_list[i]});
+            no_pass_list.push({value: result[games_list[i]]['n_pass'], name: games_list[i]});
+        }
         riskControlPass.setOption({
+            legend: {
+                data: games_list
+            },
             title: {
                 text: "订单\n放行量"
             },
             series: [
                 {
                     name: '风控游戏\n订单放行量',
-                    data: [
-                        {value: result["街机三国"]["pass"], name: "街机三国"},
-                        {value: result["圣斗士星矢"]["pass"], name: "圣斗士星矢"},
-                        {value: result["征程"]["n_pass"], name: "征程"},
-                        {value: result["征途二手游"]["pass"], name: "征途二手游"},
-                        {value: result["街头篮球"]["pass"], name: "街头篮球"},
-                        {value: result["大主宰"]["pass"], name: "大主宰"}
-                    ]
+                    data: pass_list
                 }
             ]
         });
         riskControlHold.setOption({
+            legend: {
+                data: games_list
+            },
             title: {
                 text: "订单\n拦截量"
             },
             series: [
                 {
                     name: '风控游戏\n订单拦截量',
-                    data: [
-                        {value: result["街机三国"]["n_pass"], name: "街机三国"},
-                        {value: result["圣斗士星矢"]["n_pass"], name: "圣斗士星矢"},
-                        {value: result["征程"]["n_pass"], name: "征程"},
-                        {value: result["征途二手游"]["n_pass"], name: "征途二手游"},
-                        {value: result["街头篮球"]["n_pass"], name: "街头篮球"},
-                        {value: result["大主宰"]["n_pass"], name: "大主宰"}
-                    ]
+                    data: no_pass_list
                 }
             ]
         });

@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'new_assets.apps.NewAssetsConfig',
     'ansible_tools.apps.AnsibleToolsConfig',
+    'tools',
+    'data_lib',
 ]
 
 REST_FRAMEWORK = {
@@ -175,6 +177,14 @@ LOGGING = {
             'level': 'ERROR',
             'class': 'django.utils.log.AdminEmailHandler',
         },
+        'database': {
+            'level': 'DEBUG',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'formatter': 'standard',
+            'filename': os.path.join(BASE_DIR, 'logs', 'database.log'),
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 5
+        },
         'gpublish': {
             'level': 'INFO',
             'class': 'logging.handlers.RotatingFileHandler',
@@ -210,6 +220,11 @@ LOGGING = {
             'handlers': ['console', 'default', 'mail_admins'],
             'level': 'DEBUG',
             'propagate': False
+        },
+        'database': {
+            'handlers': ['database'],
+            'level': 'DEBUG',
+            'propagate': True
         },
         'gpublish': {
             'handlers': ['gpublish'],
