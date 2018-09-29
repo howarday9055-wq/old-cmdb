@@ -714,4 +714,103 @@ def show_game_daily_report(request, dt):
             'publisher': executor,
             'notes': notes
         })
+
+    # ELK监控日报
+    base_dir = "/data/report"
+    nodes_data_fn = "es_nodes_data_" + dt + ".json"
+    cluster_info_fn = "es_cluster_info_" + dt + ".json"
+    indices_data_fn = "es_indices_data_" + dt + ".json"
+    nodes_data = load_json_file(os.path.join(base_dir, nodes_data_fn))
+    cluster_info = load_json_file(os.path.join(base_dir, cluster_info_fn))
+    indices_data = load_json_file(os.path.join(base_dir, indices_data_fn))
+    # 将键值中的点符号转换成下划线
+    new_nodes_data = convert_dot(nodes_data)
+
+    # 截取前20
+    indices_data = indices_data[0:10]
+    new_indices_data = convert_dot(indices_data)
+
+    new_cluster_info = dict()
+    # 节点数
+    new_cluster_info['nodes'] = cluster_info['nodes']['count']['total']
+    # 索引数
+    new_cluster_info['indices'] = format(cluster_info['indices']['count'], ",")
+    # 文档数(以千为单位)
+    docs_count = cluster_info['indices']['docs']['count'] / 1000
+    new_cluster_info['docs'] = format(round(docs_count), ',')
+    # 存储大小
+    disk_total_in_terabytes = cluster_info['nodes']['fs']['total_in_bytes'] / 1024 ** 4
+    disk_avail_in_terabytes = cluster_info['nodes']['fs']['available_in_bytes'] / 1024 ** 4
+    new_cluster_info['disk_total'] = round(disk_total_in_terabytes, 1)
+    new_cluster_info['disk_avail'] = round(disk_avail_in_terabytes, 1)
+    new_cluster_info['disk_used'] = round(disk_total_in_terabytes, 1) - round(disk_avail_in_terabytes, 1)
+
     return render(request, "opstools/show_game_daily_report.html", locals())
+
+
+def load_json_file(fp):
+    with open(fp, 'r') as f:
+        content = json.load(f)
+    return content
+
+
+def convert_dot(data):
+    # 将字典键值中的点符号转换成下划线
+    new_data = []
+    assert isinstance(data, list), "%s not list type" % data
+    for item in data:
+        assert isinstance(item, dict), "%s not dict type" % item
+        tmp_dict = {}
+        for k,v in item.items():
+            if k == "docs.count":
+                tmp_dict[k.replace(".", "_")] = format(int(v), ",")
+            elif 'disk' in k or 'size' in k:
+                tmp_dict[k.replace(".", "_")] = v.upper()
+            else:
+                tmp_dict[k.replace(".", "_")] = v
+        new_data.append(tmp_dict)
+    return new_data
+
+
+@xframe_options_exempt
+def show_elk_daily_report(request, dt):
+    base_dir = "/data/report"
+    nodes_data_fn = "es_nodes_data_" + dt + ".json"
+    cluster_info_fn = "es_cluster_info_" + dt + ".json"
+    indices_data_fn = "es_indices_data_" + dt + ".json"
+    nodes_data = load_json_file(os.path.join(base_dir, nodes_data_fn))
+    cluster_info = load_json_file(os.path.join(base_dir, cluster_info_fn))
+    indices_data = load_json_file(os.path.join(base_dir, indices_data_fn))
+    # 将键值中的点符号转换成下划线
+    new_nodes_data = convert_dot(nodes_data)
+
+    # 截取前20
+    indices_data = indices_data[0:10]
+    new_indices_data = convert_dot(indices_data)
+
+    new_cluster_info = dict()
+    # 节点数
+    new_cluster_info['nodes'] = cluster_info['nodes']['count']['total']
+    # 索引数
+    new_cluster_info['indices'] = format(cluster_info['indices']['count'], ",")
+    # 文档数(以千为单位)
+    docs_count = cluster_info['indices']['docs']['count'] / 1000
+    new_cluster_info['docs'] = format(round(docs_count), ',')
+    # 存储大小
+    disk_total_in_terabytes = cluster_info['nodes']['fs']['total_in_bytes'] / 1024**4
+    disk_avail_in_terabytes = cluster_info['nodes']['fs']['available_in_bytes'] / 1024**4
+    new_cluster_info['disk_total'] = round(disk_total_in_terabytes, 1)
+    new_cluster_info['disk_avail'] = round(disk_avail_in_terabytes, 1)
+    new_cluster_info['disk_used'] = round(disk_total_in_terabytes, 1) - round(disk_avail_in_terabytes, 1)
+    return render(request, "opstools/show_elk_daily_report.html", locals())
+
+
+def get_elk_data(request):
+    # 每天定时请求生成原始数据
+    if request.method == "GET":
+        # 获取原始数据
+        from opstools.task import get_es_nodes_data, get_es_cluster_info, get_es_indices_data
+        get_es_nodes_data()
+        get_es_cluster_info()
+        get_es_indices_data()
+        return HttpResponse("OK")

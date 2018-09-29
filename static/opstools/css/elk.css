@@ -1,0 +1,17 @@
+/*body {*/
+    /*background-color: rgb(243,243,243);*/
+/*}*/
+
+tr th,tr td {
+    font-size: 15px;
+    width: 50px;
+}
+
+.row h3 {
+    text-align: center;
+    padding: 5px 0;
+}
+
+th,.first-column{
+    color: #337ab7 !important;
+}

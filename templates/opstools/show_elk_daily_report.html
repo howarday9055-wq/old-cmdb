@@ -1,0 +1,134 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>ELK监控报表</title>
+    <link rel="stylesheet" href="{% static 'bootstrap_4.1.3/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'opstools/css/elk.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 col-sm-6 col-xs-6">
+            <h3>ES统计信息</h3>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.nodes }}</h1>
+                </div>
+                <div class="card-footer border-info text-center">Nodes</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.indices }}</h1>
+                </div>
+                <div class="card-footer border-info text-center">Indices</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.docs }} K</h1>
+                </div>
+                <div class="card-footer border-info text-center">Documents</div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_total }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Total</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_used }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Used</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_avail }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Avail</div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <h3>ES节点情况报表</h3>
+            <table id="nodes" class="table">
+                <thead class="thead-light">
+                <tr>
+                    <th>Node IP</th>
+                    <th>Disk Total</th>
+                    <th>Disk Used(%)</th>
+                    <th>Disk Avail</th>
+                    <th>Heap Used(%)</th>
+                    <th>Load</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for node in new_nodes_data %}
+                <tr>
+                    <td class="first-column">{{ node.ip }}</td>
+                    <td>{{ node.disk_total}}</td>
+                    <td>{{ node.disk_used_percent }}%</td>
+                    <td>{{ node.disk_avail }}</td>
+                    <td>{{ node.heap_percent }}%</td>
+                    <td>{{ node.load_5m }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <h3>ES索引大小TOP-10</h3>
+            <table id="indices" class="table">
+                <thead>
+                <tr>
+                    <th>Index Name</th>
+                    <th>Docs</th>
+                    <th>Size</th>
+                    <th>Shards</th>
+                    <th>Replicas</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for index in new_indices_data %}
+                <tr>
+                    <td class="first-column">{{ index.index }}</td>
+                    <td>{{ index.docs_count }}</td>
+                    <td>{{ index.store_size }}</td>
+                    <td>{{ index.pri }}</td>
+                    <td>{{ index.rep }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+<script src="{% static 'echarts/js/echarts.min.js' %}"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script src="{% static 'bootstrap_4.1.3/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'opstools/js/elk.js' %}"></script>
+</html>

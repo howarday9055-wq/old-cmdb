@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/1.10/ref/settings/
 """
 
 import os
+from datetime import timedelta
+from celery.schedules import crontab
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -236,6 +238,11 @@ LOGGING = {
             'level': 'DEBUG',
             'propagate': True
         },
+        'common': {
+            'handlers': ['common_apps', ],
+            'level': 'DEBUG',
+            'propagate': True
+        },
         'ansible_tools': {
             'handlers': ['ansible_tools', ],
             'level': 'DEBUG',
@@ -259,6 +266,26 @@ CELERY_RESULT_BACKEND = "redis://localhost:6588/0"
 # CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
+# CELERY_ENABLE_UTC = True
+# import
+CELERY_IMPORTS = (
+    'opstools.task'
+)
+# schedules     不生效
+CELERYBEAT_SCHEDULE = {
+    'get_es_nodes_data': {
+        'task': 'opstools.task.get_es_nodes_data',
+        'schedule': timedelta(seconds=30)
+    },
+    'get_es_cluster_info': {
+        'task': 'opstools.task.get_es_cluster_info',
+        'schedule': crontab(hour=16, minute=59)
+    },
+    'get_es_indices_data': {
+        'task': 'opstools.task.get_es_indices_data',
+        'schedule': crontab(hour=17, minute=0)
+    }
+}
 
 CACHES = {
     'default': {

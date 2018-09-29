@@ -166,6 +166,63 @@
             </table>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-6 col-xs-6">
+            <h3>ES统计信息</h3>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.nodes }}</h1>
+                </div>
+                <div class="card-footer border-info text-center">Nodes</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.indices }}</h1>
+                </div>
+                <div class="card-footer border-info text-center">Indices</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.docs }} K</h1>
+                </div>
+                <div class="card-footer border-info text-center">Documents</div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_total }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Total</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_used }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Used</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info mb-3">
+                <div class="card-body text-info">
+                    <h1 class="card-title text-center">{{ new_cluster_info.disk_avail }} TB</h1>
+                </div>
+                <div class="card-footer border-info text-center">Disk Avail</div>
+            </div>
+        </div>
+    </div>
     <br>
 </div>
 </body>

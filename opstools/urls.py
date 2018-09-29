@@ -21,4 +21,6 @@ urlpatterns = [
     url(r'^mobile/dnspod/switch_dns/(?P<flag>\w+)/$', views.switch_dns_pod, name="switch_dns_pod"),
 
     url(r'^show_game_daily_report/(?P<dt>\d{8})/$', views.show_game_daily_report, name="show_game_daily_report"),
+    url(r'^show_elk_daily_report/(?P<dt>\d{8})/$', views.show_elk_daily_report, name="show_elk_daily_report"),
+    url(r'^get_elk_data/$', views.get_elk_data, name="get_elk_data"),
 ]
