@@ -29,9 +29,11 @@ import subprocess
 from multiprocessing import Process
 from multiprocessing import Pool
 from git import Repo
+
 # Create your views here.
 logger = logging.getLogger("gpublish")
 log_file = LOGGING['handlers']['gpublish']['filename']
+
 
 @login_required
 def test_update(request):
@@ -162,7 +164,7 @@ def update(request):
                 exist_version_list.append(ev[0])
             if d_version in exist_version_list:
                 data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % d_version
-                url_publish_list = reverse("gpublish:list_publish", args=(d_project, ))
+                url_publish_list = reverse("gpublish:list_publish", args=(d_project,))
                 return render(request, "gpublish/update_result.html", locals())
 
         # 获取 git_url、 web_path
@@ -182,7 +184,7 @@ def update(request):
 
         # 发邮件通知测试负责人
         subject = "[请测试审核...] 项目：%s Git版本：%s" % (d_project, d_version)
-        url = request.get_host() + reverse("gpublish:list_publish", args=(d_project, ))
+        url = request.get_host() + reverse("gpublish:list_publish", args=(d_project,))
         message = """测试审核
         审核项目：%s
         审核Git版本：%s
@@ -190,7 +192,7 @@ def update(request):
         请访问 %s 测试审核提交审核批注""" % (d_project, d_version, d_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
         recipient_list = []
-        test_email_set = User.objects.values_list("email").filter(last_name="测试")   # 获取测试人员邮箱地址
+        test_email_set = User.objects.values_list("email").filter(last_name="测试")  # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
         recipient_list.sort()
@@ -208,7 +210,7 @@ def update(request):
             logger.info("发邮件通知测试负责人...成功")
         except Exception as e:
             logger.error("发邮件通知测试负责人...失败，原因：%s" % e)
-        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(d_project, )))
+        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(d_project,)))
 
 
 @login_required
@@ -259,14 +261,14 @@ def test_review(request, version):
         # 获取相关运维人员邮箱
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
-        recipient_list.sort()   # 按字母顺序排列
+        recipient_list.sort()  # 按字母顺序排列
         recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
-                                                                            'version': review_version,
-                                                                            'comments': review_notes,
-                                                                            'publish_notes': publish_notes,
-                                                                            'url': url})
+                                                                              'version': review_version,
+                                                                              'comments': review_notes,
+                                                                              'publish_notes': publish_notes,
+                                                                              'url': url})
         try:
             logger.info("发邮件通知%s" % ",".join(recipient_list))
             logger.info(message)
@@ -276,7 +278,7 @@ def test_review(request, version):
         except Exception as e:
             logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
 
-        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(review_project, )))
+        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(review_project,)))
 
 
 def get_review_data(request, version):
@@ -411,7 +413,7 @@ def section_update(request, update_id):
         for res in pool_result_list:
             rsync_result = res.get()
             if rsync_result['rc'] == 0:
-                rsync_result_list.append(rsync_result['result'])    # 只要一次代码分发日志
+                rsync_result_list.append(rsync_result['result'])  # 只要一次代码分发日志
                 # rsync_data = rsync_data + "%s" % rsync_result['result'] + "\n"
                 rsync_data += "同步[%s]项目到[%s]机器...成功\n" % (sec_project, rsync_result['server'])
                 logger.info(rsync_result['result'])
@@ -423,7 +425,6 @@ def section_update(request, update_id):
                 logger.error("同步[%s]项目到[%s]机器...失败" % (sec_project, rsync_result['server']))
                 logger.error(rsync_result['result'])
 
-
         # m_time时间格式转换
         dt = datetime.datetime.strptime(m_time, "%Y年%m月%d日 %H:%M:%S")
         post_time = dt.strftime("%Y-%m-%d %H:%M:%S")
@@ -432,7 +433,8 @@ def section_update(request, update_id):
         if "失败" not in rsync_result:
             try:
                 models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(if_section=1)
-                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(sec_publisher=request.user.username)
+                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(
+                    sec_publisher=request.user.username)
                 logger.info("灰度状态更改已灰度...成功")
             except Exception as e:
                 logger.error("灰度状态更改已灰度...失败，原因：%s" % e)
@@ -443,16 +445,17 @@ def section_update(request, update_id):
         if not os.path.isdir(sec_update_dir):
             os.makedirs(sec_update_dir, mode=0o755)
         path_sec_update_file = os.path.join(sec_update_dir, sec_update_file)
-        with open(path_sec_update_file, 'wb') as f:                        # encode("str")
-            f.write(git_data["git_all_logs"].encode("utf-8"))              # 将字符串转换成bytes类型
+        with open(path_sec_update_file, 'wb') as f:  # encode("str")
+            f.write(git_data["git_all_logs"].encode("utf-8"))  # 将字符串转换成bytes类型
             f.write(rsync_result_list[0].encode("utf-8"))
-            f.write(rsync_data.encode("utf-8"))                              # 将bytes类型转换成字符串类型
+            f.write(rsync_data.encode("utf-8"))  # 将bytes类型转换成字符串类型
             f.write("\n".encode("utf-8"))
 
         # 灰度发布结果邮件通知
         subject = "[线上灰度发布完成...] 项目：%s Git版本：%s" % (sec_project, sec_version)
         publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=sec_version)[0][0]
-        review_notes = models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=sec_version)[0][0]
+        review_notes = \
+        models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=sec_version)[0][0]
         message = """线上发布
         发布项目：%s
         发布Git版本：%s
@@ -555,7 +558,8 @@ def do_update(request, update_id):
         p = Pool(50)
         pool_result_list = []
         for server in servers_online:
-            pool_result = p.apply_async(rsync_distribute, args=(web_dir, do_project, server, remote_web_dir, exclude_project_file, ))
+            pool_result = p.apply_async(rsync_distribute,
+                                        args=(web_dir, do_project, server, remote_web_dir, exclude_project_file,))
             pool_result_list.append(pool_result)
         p.close()
         p.join()
@@ -593,7 +597,8 @@ def do_update(request, update_id):
         if "失败" not in rsync_data:
             try:
                 models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(if_online=1)
-                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(full_publisher=request.user.username)
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(
+                    full_publisher=request.user.username)
                 logger.info("发布状态更改...成功")
             except Exception as e:
                 logger.error("发布状态更改...失败，原因：%s" % e)
@@ -601,7 +606,8 @@ def do_update(request, update_id):
         # 全量发布结果邮件通知
         subject = "[线上全量发布完成...] 项目：%s Git版本：%s" % (do_project, do_version)
         publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=do_version)[0][0]
-        review_notes = models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=do_version)[0][0]
+        review_notes = \
+        models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=do_version)[0][0]
         message = """线上发布
         发布项目：%s
         发布Git版本：%s
@@ -644,12 +650,14 @@ def do_update(request, update_id):
 
 def git_operation(project, version, git_url, web_base_dir):
     logger.info("这是分割线".center(30, "#"))
-    git_all_logs = ""   # git操作所有记录
-    git_head = ""       # 记录更新HEAD
+    git_all_logs = ""  # git操作所有记录
+    git_head = ""  # 记录更新HEAD
     # 已经存在的项目
     project_list = os.listdir(web_base_dir)
     # 项目代码目录
     web_dir = os.path.join(web_base_dir, project)
+    # 获取项目分支名称
+    git_branch = Project.objects.get(name=project).git_branch
 
     if project not in project_list:
         # 项目第一次更新
@@ -657,7 +665,8 @@ def git_operation(project, version, git_url, web_base_dir):
             # git clone
             git_all_logs += "执行git clone操作\n"
             logger.info("执行git clone操作")
-            Repo.clone_from(git_url, web_dir, branch="master")
+            logger.info("项目所在分支：%s" % git_branch)
+            Repo.clone_from(git_url, web_dir, branch=git_branch)
 
             # git reset --hard <version>
             repo = Repo(web_dir)

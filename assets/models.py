@@ -86,7 +86,9 @@ class Project(models.Model):
     """项目名称"""
 
     name = models.CharField(max_length=128, verbose_name="项目代码名称", unique=True)
+    alias_name = models.CharField(max_length=128, verbose_name="项目显示名称", blank=True, null=True)
     git_url = models.URLField(max_length=256, verbose_name="代码仓库地址", blank=True)
+    git_branch = models.CharField(max_length=64, verbose_name="分支名称", default="master")
     web_path = models.CharField(max_length=256, verbose_name="代码本地地址", blank=True)
     domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True)
     domain_type = models.CharField(max_length=32, verbose_name="运营商", blank=True, null=True)
