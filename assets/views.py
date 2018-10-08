@@ -165,6 +165,7 @@ def edit_asset(request, pri_ip):
         disk = request.POST.get("disk", "")
         project_list = request.POST.getlist("project_name")
 
+        print(idc)
         # 数据修整
         try:
             if "centos" in os_type.lower():
@@ -180,6 +181,7 @@ def edit_asset(request, pri_ip):
             logger.error("主机名修改指定格式出错, 原因：%s" % e)
 
         asset_edit = models.Asset.objects.filter(private_ip1=pri_ip)
+        idc_ins = models.IDC.objects.get(name=idc)
         asset_edit.update(
             asset_type=asset_type,
             hostname=hostname,
@@ -192,11 +194,9 @@ def edit_asset(request, pri_ip):
             private_ip3=private_ip3,
             cpu=int(cpu),
             memory=int(memory),
-            disk=int(disk)
+            disk=int(disk),
+            idc=idc_ins
         )
-        idc_ins = models.IDC.objects.get(name=idc)
-        asset_edit[0].idc = idc_ins
-        asset_edit[0].save()
 
         # 移除旧项目
         for pro_ins in asset_edit[0].project_name.all():
@@ -245,8 +245,8 @@ def autoadd(request):
                     os_type=data.get("os_type", None),
                     private_ip1=data.get("private_ip", None)[0],
                     cpu=data.get("cpu", None),
-                    memory=str(data.get("memory", None)) + "G",
-                    disk=str(data.get("disk", None)) + "G"
+                    memory=data.get("memory", None),
+                    disk=data.get("disk", None)
                 )
                 a.save()
                 return HttpResponse("资产数据已添加！")
