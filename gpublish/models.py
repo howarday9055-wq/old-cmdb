@@ -5,7 +5,7 @@ from django.db import models
 
 class MarkRelease(models.Model):
     m_project = models.CharField(max_length=128, verbose_name="发布项目", blank=True)
-    m_version = models.CharField(max_length=64, verbose_name="发布版本", unique=True)
+    m_version = models.CharField(max_length=64, verbose_name="发布版本")
     m_notes = models.TextField(verbose_name="发布功能", blank=True, null=True)
     m_time = models.DateTimeField(verbose_name="提交时间", auto_now_add=True)
     if_test = models.BooleanField(verbose_name="是否测试", default=False)

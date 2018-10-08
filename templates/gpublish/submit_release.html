@@ -8,10 +8,10 @@
 {% endblock %}
 {% block content %}
 
-<section class="content-header">
-    <a href="#"><i class="fa fa-arrow-circle-left"></i> 返回</a>
-    <ol class="breadcrumb">
-        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+<section class="content-header header-section">
+    <a href="{% url 'assets:index' %}" class="custom-return"><i class="fa fa-arrow-circle-left"></i> 返回首页</a>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-home"></i>主页</a></li>
         <li class="active">发布提交</li>
     </ol>
 </section>
@@ -20,29 +20,17 @@
     <div class="container">
             <div class="well">
 
-                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:update' %}" method="POST" id="form-deployproject">
+                <form id="update_form" class="form-horizontal" role="form" action="{% url 'gpublish:submit_release' %}" method="POST" id="form-deployproject">
                     <div class="form-group">
                         <label class="col-sm-2 control-label">发布项目</label>
                         <div class="col-sm-4">
                             <select class="form-control" name="DeployProject" id="DeployProject">
                                 <option value="">=请选择发布项目=</option>
-                                {% for DeployProject in project_list %}
-                                <option value="{{ DeployProject }}">{{ DeployProject }}</option>
+                                {% for item in project_list|dictsort:"pro_name" %}
+                                <option value="{{ item.pro_name }}">{{ forloop.counter }} {{ item.pro_name|lower }} || {{ item.cn_name }}</option>
                                 {% endfor %}
                             </select>
                         </div> <!-- col-sm-4 -->
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-sm-2 control-label">发布机房</label>
-                        <div class="col-sm-4">
-                            <select class="form-control" name="DeployRoom" id="DeployRoom">
-                                <option value="">=请选择发布机房=</option>
-                                <!-- {% for DeployIDC in idc_list %}
-                                <option value="{{ DeployIDC }}">{{ DeployIDC }}</option>
-                                {% endfor %} -->
-                            </select>
-                        </div>
                     </div>
 
                     <div class="form-group">
@@ -55,23 +43,9 @@
                     <div class="form-group">
                         <label class="col-sm-2 control-label">发布信息</label>
                         <div class="col-sm-4">
-                            <textarea class="autosize-transition form-control" rows="10" cols="50" name="DeployNotes" id="DeployNotes">
-                            </textarea>
+                            <textarea class="autosize-transition form-control" rows="10" cols="50" name="DeployNotes" id="DeployNotes"></textarea>
                         </div>
                     </div>
-                    <!--
-                    <div class="form-group">
-                        <label class="col-sm-2 control-label">发布级别</label>
-                        <div class="col-sm-4">
-                            <label class="control-label" style="float:left;">
-                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="0"> 线上发布
-                            </label>
-                            <label class="control-label" style="margin-left: 200px;float: left;">
-                                <input type="radio" name="publish_level" data-flag="icheck" class="square-green" value="1"> 灰度发布
-                            </label>
-                        </div>
-                    </div>
-                    -->
 
                     <div class="form-group">
                         <div class="col-sm-offset-2 col-sm-4">
@@ -89,7 +63,6 @@
 {% endblock %}
 
 {% block script %}
-<script src="{% static 'gpublish/show_idc.js' %}"></script>
 <script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
 <script>
     $(document).ready(function () {
@@ -102,13 +75,6 @@
                     validators: {
                         notEmpty: {
                             message: "发布项目不能为空"
-                        }
-                    }
-                },
-                DeployRoom: {
-                    validators: {
-                        notEmpty: {
-                            message: "发布机房不能为空"
                         }
                     }
                 },
@@ -129,7 +95,7 @@
                             message: "发版说明不能为空"
                         }
                     }
-                },
+                }
             }
         });
     });

@@ -72,7 +72,7 @@
                             <td class="text-center">{{ asset.hostname }}</td>
                             <td>
                                 {% for project in asset.project_name.all %}     <!-- ManyToMany -->
-                                    <label class="label label-default text-left">{{ project.name }}</label>
+                                    <label class="label label-default text-left">{{ project.alias_name }}</label>
                                 {% empty %}
                                     -
                                 {% endfor %}

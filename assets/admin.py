@@ -23,7 +23,7 @@ class AssetAdmin(admin.ModelAdmin):
 
     # 展示多对多关系的内容"project_name.name"
     def show_project_name(self, obj):
-        return [project.name for project in obj.project_name.all()]
+        return [project.alias_name for project in obj.project_name.all()]
     show_project_name.short_description = "项目名称"
 
     # 展示多对多关系的内容"project_name.domain_name

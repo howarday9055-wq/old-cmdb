@@ -85,7 +85,7 @@ class Service(models.Model):
 class Project(models.Model):
     """项目名称"""
 
-    name = models.CharField(max_length=128, verbose_name="项目代码名称", unique=True)
+    name = models.CharField(max_length=128, verbose_name="代码目录名称", unique=True)
     alias_name = models.CharField(max_length=128, verbose_name="项目显示名称", blank=True, null=True)
     git_url = models.URLField(max_length=256, verbose_name="代码仓库地址", blank=True)
     git_branch = models.CharField(max_length=64, verbose_name="分支名称", default="master")

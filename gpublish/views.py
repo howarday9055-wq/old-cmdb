@@ -137,45 +137,49 @@ def test_update(request):
 
 
 @login_required
-def update(request):
+def submit_release(request):
     # 开发提交的发布项目录入数据库
     if request.method == "GET":
         # 列出所有项目
-        project_set = Project.objects.values_list("name", "cn_name")
+        project_set = Project.objects.values_list("alias_name", "cn_name")
         project_list = []
         for item in project_set:
             project_list.append({
                 "pro_name": item[0],
                 "cn_name": item[1],
             })
-        return render(request, "gpublish/update.html", locals())
+        return render(request, "gpublish/submit_release.html", locals())
 
     if request.method == "POST":
-        d_project = request.POST.get("DeployProject", None)
-        d_idc = request.POST.get("DeployRoom", None)
-        d_version = request.POST.get("DeployVersion", None)[0:25]
-        d_notes = request.POST.get("DeployNotes", None)
+        # 获取提交的项目名称、版本号、版本记录
+        s_project = request.POST.get("DeployProject", None)
+        s_idc = request.POST.get("DeployRoom", None)
+        s_version = request.POST.get("DeployVersion", None)[0:25]
+        s_notes = request.POST.get("DeployNotes", None)
+
+        # 根据项目显示名称得到项目代码名称
+        pro_name = Project.objects.get(alias_name=s_project).name
 
         # 确保同一个项目版本号唯一性
-        exist_version_set = models.MarkRelease.objects.values_list("m_version").filter(m_project=d_project)
+        exist_version_set = models.MarkRelease.objects.values_list("m_version").filter(m_project=pro_name)
         if len(exist_version_set) > 0:
             exist_version_list = []
             for ev in exist_version_set:
                 exist_version_list.append(ev[0])
-            if d_version in exist_version_list:
-                data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % d_version
-                url_publish_list = reverse("gpublish:list_publish", args=(d_project,))
-                return render(request, "gpublish/update_result.html", locals())
+            if s_version in exist_version_list:
+                data = "此版本[%s]已经存在\n如需发版，请到发布记录执行【全量回滚】操作\n" % s_version
+                url_publish_list = reverse("gpublish:publish_list", args=(pro_name,))
+                return render(request, "gpublish/submit_release_result.html", locals())
 
         # 获取 git_url、 web_path
-        git_url = Project.objects.values_list("git_url").filter(name=d_project)[0][0]
-        web_path = Project.objects.values_list("web_path").filter(name=d_project)[0][0]
+        git_url = Project.objects.values_list("git_url").filter(name=pro_name)[0][0]
+        web_path = Project.objects.values_list("web_path").filter(name=pro_name)[0][0]
 
         # 录入数据库
         insert_r = models.MarkRelease(
-            m_project=d_project,
-            m_version=d_version,
-            m_notes=d_notes,
+            m_project=pro_name,
+            m_version=s_version,
+            m_notes=s_notes,
             git_url=git_url,
             web_path=web_path,
             author=request.user.username
@@ -183,24 +187,24 @@ def update(request):
         insert_r.save()
 
         # 发邮件通知测试负责人
-        subject = "[请测试审核...] 项目：%s Git版本：%s" % (d_project, d_version)
-        url = request.get_host() + reverse("gpublish:list_publish", args=(d_project,))
+        subject = "[请测试审核...] 项目：%s Git版本：%s" % (s_project, s_version)
+        url = request.get_host() + reverse("gpublish:publish_list", args=(pro_name,))
         message = """测试审核
         审核项目：%s
         审核Git版本：%s
         测试更新功能：%s
-        请访问 %s 测试审核提交审核批注""" % (d_project, d_version, d_notes, url)
+        请访问 %s 测试审核提交审核批注""" % (s_project, s_version, s_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
         recipient_list = []
         test_email_set = User.objects.values_list("email").filter(last_name="测试")  # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
         recipient_list.sort()
-        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
-        html_message = loader.render_to_string("email/notice_tester.html", {'project': d_project,
-                                                                            'version': d_version,
-                                                                            'comments': d_notes,
+        html_message = loader.render_to_string("email/notice_tester.html", {'project': s_project,
+                                                                            'version': s_version,
+                                                                            'comments': s_notes,
                                                                             'url': url})
         try:
             logger.info("发邮件通知%s" % ','.join(recipient_list))
@@ -210,17 +214,17 @@ def update(request):
             logger.info("发邮件通知测试负责人...成功")
         except Exception as e:
             logger.error("发邮件通知测试负责人...失败，原因：%s" % e)
-        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(d_project,)))
+        return HttpResponseRedirect(reverse("gpublish:publish_list", args=(pro_name,)))
 
 
 @login_required
-def test_review(request, version):
+def test_review(request, project, version):
     if request.user.username not in allow_review_user:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     if request.method == "GET":
-        if_test = models.MarkRelease.objects.values_list("if_test").filter(m_version=version)[0][0]
+        if_test = models.MarkRelease.objects.values_list("if_test").filter(m_project=project).filter(m_version=version)[0][0]
         if not if_test:
-            review_ins = models.MarkRelease.objects.get(m_version=version)
+            review_ins = models.MarkRelease.objects.filter(m_project=project).get(m_version=version)
             return render(request, "gpublish/test_review.html", locals())
 
     if request.method == "POST":
@@ -229,7 +233,7 @@ def test_review(request, version):
         review_project = request.POST.get("check_project", None)
         review_version = request.POST.get("check_version", None)
         # 审核数据入数据库
-        m_version_ins = models.MarkRelease.objects.get(m_version=review_version)
+        m_version_ins = models.MarkRelease.objects.filter(m_project=review_project).get(m_version=review_version)
         insert_review = models.TestRelease(
             test_version=m_version_ins,
             test_name=request.user.username,
@@ -238,14 +242,14 @@ def test_review(request, version):
         insert_review.save()
         # 更改审核状态
         try:
-            models.MarkRelease.objects.filter(m_version=review_version).update(if_test=True)
+            models.MarkRelease.objects.filter(m_project=review_project).filter(m_version=review_version).update(if_test=True)
             logger.info("测试状态更改为已审核！")
         except Exception as e:
             logger.error("测试状态更改...失败，原因：%s" % e)
 
         # 发邮件通知运维负责人
         subject = "[请线上发布...] 项目：%s Git版本：%s" % (review_project, review_version)
-        url = request.get_host() + reverse("gpublish:list_publish", args=(review_project,))
+        url = request.get_host() + reverse("gpublish:publish_list", args=(review_project,))
         message = """线上发布
         发布项目：%s
         发布Git版本：%s
@@ -262,7 +266,7 @@ def test_review(request, version):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
                                                                               'version': review_version,
@@ -278,7 +282,7 @@ def test_review(request, version):
         except Exception as e:
             logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
 
-        return HttpResponseRedirect(reverse("gpublish:list_publish", args=(review_project,)))
+        return HttpResponseRedirect(reverse("gpublish:publish_list", args=(review_project,)))
 
 
 def get_review_data(request, version):
@@ -308,8 +312,8 @@ def show_idc(request, project):
 
 
 @login_required
-def list_publish(request, project=None):
-    # 待发布以及发布历史
+def publish_list(request, project=None):
+    # 待发布以及已发布列表
     if not project:
         if request.user.username not in allow_user_list:
             return render(request, "gpublish/403.html", {"username": request.user.username})
@@ -318,12 +322,12 @@ def list_publish(request, project=None):
         return render(request, 'gpublish/list.html', locals())
 
     publishs = models.MarkRelease.objects.filter(m_project=project)
-    return render(request, "gpublish/list.html", locals())
+    return render(request, "gpublish/publish_list.html", locals())
 
 
 @login_required
 def show_sec_logs(request, project, version):
-    time_set = models.MarkRelease.objects.values_list("m_time").filter(m_version=version)
+    time_set = models.MarkRelease.objects.values_list("m_time").filter(m_version=version).filter(m_project=project)
     dt_stamp = time_set[0][0].strftime("%Y%m%d%H%M%S")
     sec_logs_dir = "/data/giant/webdir/online_project/logs"
     logs_file = "%s_%s_%s" % (project, version, dt_stamp)
@@ -337,21 +341,21 @@ def show_sec_logs(request, project, version):
 
 
 @login_required
-def show_all_logs(request, version, strtime):
-    history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(m_time=strtime)[0][0]
+def show_all_logs(request, project, version):
+    history_logs = models.MarkRelease.objects.values_list("logs").filter(m_version=version).filter(m_project=project)[0][0]
     return HttpResponse(history_logs)
 
 
 @login_required
-def section_update(request, update_id):
+def partial_release(request, update_id):
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     referer = request.META.get("HTTP_REFERER")
     if request.method == "GET":
-        if referer and "/gpublish/list_publish" in referer:
+        if referer and "/gpublish/publish_list" in referer:
             publish = get_object_or_404(models.MarkRelease, pk=update_id)
             flag = "g_huidu"
-            return render(request, "gpublish/sec_update.html", locals())
+            return render(request, "gpublish/partial_release.html", locals())
         else:
             return render(request, "gpublish/404.html", {'referer': referer})
 
@@ -392,7 +396,7 @@ def section_update(request, update_id):
         git_data = git_operation(sec_project, sec_version, git_url, web_base_dir)
         if not git_data['status']:
             data = git_data['git_all_logs']
-            return render(request, "gpublish/sec_result.html", locals())
+            return render(request, "gpublish/partial_release_result.html", locals())
 
         # 灰度发布
         hint = "开始分发到灰度机器...\n"
@@ -432,8 +436,8 @@ def section_update(request, update_id):
         # 状态改为已发布
         if "失败" not in rsync_result:
             try:
-                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(if_section=1)
-                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_time=post_time).update(
+                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_project=sec_project).update(if_section=1)
+                models.MarkRelease.objects.filter(m_version=sec_version).filter(m_project=sec_project).update(
                     sec_publisher=request.user.username)
                 logger.info("灰度状态更改已灰度...成功")
             except Exception as e:
@@ -453,9 +457,12 @@ def section_update(request, update_id):
 
         # 灰度发布结果邮件通知
         subject = "[线上灰度发布完成...] 项目：%s Git版本：%s" % (sec_project, sec_version)
-        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=sec_version)[0][0]
-        review_notes = \
-        models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=sec_version)[0][0]
+        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(
+            m_version=sec_version).filter(
+            m_project=sec_project)[0][0]
+        review_notes = models.TestRelease.objects.values_list("test_comment").filter(
+            test_version__m_version=sec_version).filter(
+            test_version__m_project=sec_project)[0][0]
         message = """线上发布
         发布项目：%s
         发布Git版本：%s
@@ -472,7 +479,7 @@ def section_update(request, update_id):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/publish_done.html", {'project': sec_project,
                                                                            'version': sec_version,
@@ -493,18 +500,18 @@ def section_update(request, update_id):
         data3 = rsync_result_list[0]
         data4 = rsync_data
         data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
-        return render(request, "gpublish/sec_result.html", locals())
+        return render(request, "gpublish/partial_release_result.html", locals())
 
 
 @login_required
-def do_update(request, update_id):
+def full_release(request, update_id):
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
     referer = request.META.get('HTTP_REFERER')
     if request.method == "GET":
-        if referer and "/gpublish/list_publish" in referer:
+        if referer and "/gpublish/publish_list" in referer:
             publish = get_object_or_404(models.MarkRelease, pk=update_id)
-            return render(request, "gpublish/do_update.html", locals())
+            return render(request, "gpublish/full_release.html", locals())
         else:
             return render(request, "gpublish/404.html", {'referer': referer})
 
@@ -586,7 +593,7 @@ def do_update(request, update_id):
         # 整个发布日志入库，用于查看日志
         try:
             history_log = git_data['git_all_logs'] + rsync_result_list[0] + rsync_data
-            rel = models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).first()
+            rel = models.MarkRelease.objects.filter(m_version=do_version).filter(m_project=do_project).first()
             rel.logs = history_log
             rel.save()
             logger.info("发布日志录入数据库...成功")
@@ -596,8 +603,8 @@ def do_update(request, update_id):
         # 状态改为已发布
         if "失败" not in rsync_data:
             try:
-                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(if_online=1)
-                models.MarkRelease.objects.filter(m_version=do_version).filter(m_time=post_time).update(
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_project=do_project).update(if_online=1)
+                models.MarkRelease.objects.filter(m_version=do_version).filter(m_project=do_project).update(
                     full_publisher=request.user.username)
                 logger.info("发布状态更改...成功")
             except Exception as e:
@@ -605,9 +612,13 @@ def do_update(request, update_id):
 
         # 全量发布结果邮件通知
         subject = "[线上全量发布完成...] 项目：%s Git版本：%s" % (do_project, do_version)
-        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(m_version=do_version)[0][0]
+        publish_notes = models.MarkRelease.objects.values_list("m_notes").filter(
+            m_version=do_version).filter(
+            m_project=do_project)[0][0]
         review_notes = \
-        models.TestRelease.objects.values_list("test_comment").filter(test_version__m_version=do_version)[0][0]
+        models.TestRelease.objects.values_list("test_comment").filter(
+            test_version__m_version=do_version).filter(
+            test_version__m_project=do_project)[0][0]
         message = """线上发布
         发布项目：%s
         发布Git版本：%s
@@ -624,7 +635,7 @@ def do_update(request, update_id):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        recipient_list.append("YDPTJSZ@ztgame.com")
+        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/publish_done.html", {'project': do_project,
                                                                            'version': do_version,
@@ -645,7 +656,7 @@ def do_update(request, update_id):
         data3 = rsync_result_list[0]
         data4 = rsync_data
         data = git_data['git_head'] + hint + rsync_result_list[0] + rsync_data
-        return render(request, "gpublish/result.html", locals())
+        return render(request, "gpublish/full_release_result.html", locals())
 
 
 def git_operation(project, version, git_url, web_base_dir):

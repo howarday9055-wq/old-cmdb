@@ -145,7 +145,7 @@
                         <div class="col-lg-7 col-md-8">
                             <select name="project_name" id="id_project_name" multiple="multiple" class="form-control" data-value="{{ projects_str }}">
                                 {% for project in project_set %}
-                                <option value="{{ project.name }}">{{ project.name }} || {{ project.cn_name }}</option>
+                                <option value="{{ project.name }}">{{ project.alias_name }} || {{ project.cn_name }}</option>
                                 {% endfor %}
                             </select>
                         </div>
