@@ -195,12 +195,11 @@ def submit_release(request):
         测试更新功能：%s
         请访问 %s 测试审核提交审核批注""" % (s_project, s_version, s_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ["YDPTJSZ@ztgame.com", ]
         test_email_set = User.objects.values_list("email").filter(last_name="测试")  # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
         recipient_list.sort()
-        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_tester.html", {'project': s_project,
                                                                             'version': s_version,
@@ -257,7 +256,7 @@ def test_review(request, project, version):
         审核批注：%s
         请访问 %s 线上发布执行发布任务""" % (review_project, review_version, publish_notes, review_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ["YDPTJSZ@ztgame.com", ]
         pro_ins = Project.objects.get(name=review_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -266,7 +265,6 @@ def test_review(request, project, version):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/notice_operator.html", {'project': review_project,
                                                                               'version': review_version,
@@ -319,7 +317,7 @@ def publish_list(request, project=None):
             return render(request, "gpublish/403.html", {"username": request.user.username})
 
         publishs = models.MarkRelease.objects.all()
-        return render(request, 'gpublish/list.html', locals())
+        return render(request, 'gpublish/publish_list.html', locals())
 
     publishs = models.MarkRelease.objects.filter(m_project=project)
     return render(request, "gpublish/publish_list.html", locals())
@@ -470,7 +468,7 @@ def partial_release(request, update_id):
         审核批注：%s
         灰度机器：%s""" % (sec_project, sec_version, publish_notes, review_notes, servers_section)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ["YDPTJSZ@ztgame.com", ]
         pro_ins = Project.objects.get(name=sec_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -479,7 +477,6 @@ def partial_release(request, update_id):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/publish_done.html", {'project': sec_project,
                                                                            'version': sec_version,
@@ -626,7 +623,7 @@ def full_release(request, update_id):
         审核批注：%s
         全量机器：%s""" % (do_project, do_version, publish_notes, review_notes, servers_online)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ["YDPTJSZ@ztgame.com", ]
         pro_ins = Project.objects.get(name=do_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -635,7 +632,6 @@ def full_release(request, update_id):
         for op in pro_ins.operator.all():
             recipient_list.append(op.email)
         recipient_list.sort()  # 按字母顺序排列
-        # recipient_list.append("YDPTJSZ@ztgame.com")
         # recipient_list = ["dengchao@ztgame.com", ]  ### 测试
         html_message = loader.render_to_string("email/publish_done.html", {'project': do_project,
                                                                            'version': do_version,

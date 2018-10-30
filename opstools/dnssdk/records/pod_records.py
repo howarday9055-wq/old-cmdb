@@ -786,7 +786,7 @@ pod_records = {
         ]
     },
     "3rd.login.ztgame": {
-        "css_class_select": "3rd-login-ztgame",
+        "css_class_select": "rd-login-ztgame",
         "desc": "3RD.LOGIN.ZTGAME | 第三方登录",
         "css_class_color": "color-green",
         "idc_dict": {

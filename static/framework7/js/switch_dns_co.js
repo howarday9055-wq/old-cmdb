@@ -31,7 +31,8 @@ var $$ = Dom7;
 
 // switch_dns_idc_ali and switch_dns_idc_pod
 var projects = ['pay-sdk', 'passport-api-sdk', 'passport-sdk', 'channel-sdk', 'plugin-sdk', 'stat-sdk', 'frank-cn-test',
-    'login-test', 'beacon-ztgame'];
+    'login-test', 'beacon-ztgame', 'pay', 'sdk-ball-pay', 'sdk-m-pay', 'sdkbg-m-pay', 'gamm-ztgame-com', 'login-ztgame-com',
+    'reg-ztgame-com', 'my-ztgame-com', 'nocaptcha-ztgame-com', 'rd-login-ztgame', 'zcsdk-ztgame-com', 'bridge-qihu-ztgame-com'];
 $.each(projects, function (index, element) {
     $$("input." + element).on('click change', function () {
         var co = $$(this).parent().siblings("span").attr("data-co");
