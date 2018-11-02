@@ -601,7 +601,7 @@ def switch_dns_pod(request, flag):
                         logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
                         return JsonResponse(return_data)
                     for record in record_id:
-                        record_info = RecordInfo(record, domain="hmjz2.com")()
+                        record_info = RecordInfo(record, domain=domain_name)()
                         confirm_status = status_choices[record_info["record"]["enabled"]]
                         if status == confirm_status.capitalize():
                             msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
@@ -644,7 +644,7 @@ def switch_dns_pod(request, flag):
                     logger.info(result["msg"]) if result["ret_code"] == 10 else logger.error(result["msg"])
                     return JsonResponse(return_data)
                 for record in record_id:
-                    record_info = RecordInfo(record, domain="hmjz2.com")()
+                    record_info = RecordInfo(record, domain=domain_name)()
                     confirm_status = status_choices[record_info["record"]["enabled"]]
                     if status == confirm_status.capitalize():
                         msg = "记录%s(%s)已经是【%s】状态" % (rr_name,
