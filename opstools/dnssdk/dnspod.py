@@ -9,11 +9,10 @@ from opstools.dnssdk.alidns import _dump_file
 
 
 class ApiCn:
-    def __init__(self, email="shiwenjun@ztgame.com", password="Kqyygywcw1", **kwargs):
+    def __init__(self, id="70653", token="106ec0415d0985a5709916d7fc496fd9", **kwargs):
         self.base_url = "https://dnsapi.cn"
         self.params = dict(
-            login_email=email,
-            login_password=password,
+            login_token="%s,%s" % (id, token),
             format="json"
         )
         self.params.update(kwargs)

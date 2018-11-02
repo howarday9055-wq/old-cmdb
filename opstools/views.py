@@ -422,7 +422,7 @@ def switch_dns_pod(request, flag):
     if request.user.username not in allow_user_list:
         return render(request, "gpublish/403.html", {"username": request.user.username})
 
-    domain_name = "hmjz2.com"
+    domain_name = "ztinfoga.com"
     line_choices = {
         "默认": "default",
         "移动": "mobile",
