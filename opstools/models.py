@@ -77,7 +77,20 @@ class OperatorLog(models.Model):
         verbose_name_plural = "DNS记录操作日志"
 
 
+class DomainSslInfo(models.Model):
+    domain_name = models.CharField(max_length=128, verbose_name="域名", unique=True)
+    expire_time = models.DateTimeField(verbose_name="证书到期时间", blank=True, null=True)
+    expire_days = models.IntegerField(verbose_name="证书剩余天数", blank=True, null=True)
+    principal = models.CharField(max_length=64, verbose_name="域名所属人", blank=True, null=True)
+    remarks = models.CharField(max_length=256, verbose_name="备注信息", blank=True, null=True)
 
+    def __str__(self):
+        return "{}剩余天数{}".format(self.domain_name, self.expire_days)
+
+    class Meta:
+        db_table = "domain_ssl_info"
+        verbose_name = "域名证书过期"
+        verbose_name_plural = "域名证书过期"
 
 
 

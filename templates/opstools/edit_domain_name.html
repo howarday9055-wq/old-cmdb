@@ -1,0 +1,94 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'adminlte/css/AdminLTE.min.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/layui/css/layui.css' %}">
+</head>
+<body>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-info">
+                <!--<div class="box-header with-border">-->
+                <!--<div class="box-title">编辑域名</div>-->
+                <!--</div>-->
+                <form class="form-horizontal" id="AddDomainForm" data-url="{% url 'opstools:edit_domain_name' domain_info.domain_name %}">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label for="DomainName" class="col-xs-2 control-label">域名</label>
+                            <div class="col-xs-8">
+                                <input type="text" class="form-control" id="DomainName" name="domain_name" value="{{ domain_info.domain_name }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="Principal" class="col-xs-2 control-label">负责人</label>
+                            <div class="col-xs-8">
+                                <input type="text" class="form-control" id="Principal" name="principal" value="{{ domain_info.principal }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="Remarks" class="col-xs-2 control-label">备注</label>
+                            <div class="col-xs-8">
+                                <input type="text" class="form-control" id="Remarks" name="remarks" value="{{ domain_info.remarks }}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-footer col-xs-12" style="padding: 20px 350px 0 300px;">
+                        <button type="submit" class="btn btn-info form-control" style="height: 45px;font-size: 20px;">更新</button>
+                    </div>
+                </form>
+            </div><!-- ./box box-info -->
+        </div>
+    </div>
+</body>
+<script src="{% static 'plugins/jQuery/jQuery-2.2.0.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
+<script src="{% static 'plugins/layui/layui.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#AddDomainForm").validate({
+            rules: {
+                domain_name: "required",
+                principal: "required"
+            },
+            messages: {
+                domain_name: "填写域名",
+                principal: "填写负责人"
+            },
+            submitHandler: function(form){
+                var post_url = $("form").attr("data-url");
+                console.log(post_url);
+                $.ajax({
+                    type: "POST",
+                    url: post_url,
+                    data: $(form).serialize(),
+                    success: function(result){
+                        layui.use(['layer'], function() {
+                            layer.alert(result['message'], {
+                                icon: result['icon'],
+                                title: result['title'],
+                                offset: 't'
+                            }, function(){
+                                parent.window.location.reload();
+                            })
+                        });
+                    },
+                    error: function(xhr){
+                        layui.use(['layer'], function() {
+                            layer.alert(xhr.statusText, {
+                                icon: 2,
+                                title: "失败",
+                                offset: 't'
+                            }, function(){
+                                parent.window.location.reload();
+                            })
+                        });
+                    }
+                });
+                return false;
+            }
+        });
+    });
+</script>

@@ -774,6 +774,7 @@ def convert_dot(data):
 
 @xframe_options_exempt
 def show_elk_daily_report(request, dt):
+    """独立页面展示"""
     base_dir = "/data/report"
     nodes_data_fn = "es_nodes_data_" + dt + ".json"
     cluster_info_fn = "es_cluster_info_" + dt + ".json"
@@ -814,3 +815,118 @@ def get_elk_data(request):
         get_es_cluster_info()
         get_es_indices_data()
         return HttpResponse("OK")
+
+
+from tools.get_domain_ssl_info import get_ssl_info
+from opstools.models import DomainSslInfo
+@login_required
+def show_domain_ssl_info(request):
+    # 域名证书到期时间展示
+    if request.method == "GET":
+        domains_list = []
+        # 从数据库中获取所有域名
+        query_res = DomainSslInfo.objects.values_list('domain_name')
+        for domain in query_res:
+            domains_list.append(domain[0])
+        for domain in domains_list:
+            # 根据域名获取证书信息
+            ret_ssl_info = get_ssl_info(domain)
+            if ret_ssl_info['RC'] == 0:
+                # 获取成功并更新证书到期时间
+                DomainSslInfo.objects.filter(domain_name=domain).update(
+                    expire_time=ret_ssl_info['ExpireTime'],
+                    expire_days=ret_ssl_info['ExpireDays']
+                )
+            elif ret_ssl_info['RC'] == 1:
+                # 获取证书信息失败
+                DomainSslInfo.objects.filter(domain_name=domain).update(remarks=ret_ssl_info['Error'])
+        domains_info = DomainSslInfo.objects.all()
+        return render(request, 'opstools/show_domain_ssl_info.html', locals())
+
+
+@login_required
+def add_domain_name(request):
+    if request.method == "GET":
+        return render(request, 'opstools/add_domain_name.html', locals())
+    if request.method == "POST":
+        domain = request.POST.get('domain_name')
+        username_cn = User.objects.get(username=request.user.username).first_name
+        # 域名存在，res[0]为查询到的对象，res[1]为True
+        # 域名不存在，res[0]为创建的对象，res[1]为False
+        res = DomainSslInfo.objects.get_or_create(domain_name=domain, defaults={'principal': username_cn})
+        if res[1]:
+            msg = "域名(%s)添加成功" % domain
+        else:
+            msg = "域名(%s)已经存在" % domain
+        return JsonResponse({"message": msg})
+
+
+from django.shortcuts import get_object_or_404
+@login_required
+def edit_domain_name(request, domain):
+    if request.method == "GET":
+        domain_info = get_object_or_404(DomainSslInfo, domain_name=domain)
+        return render(request, 'opstools/edit_domain_name.html', locals())
+
+    if request.method == "POST":
+        # 当前登录者为之前域名负责人才有权限修改此域名
+        username_cn = User.objects.get(username=request.user.username).first_name
+        # 获取提交数据
+        new_domain = request.POST.get('domain_name')
+        new_principal = request.POST.get('principal')
+        new_remarks = request.POST.get('remarks').lower()
+        if new_remarks == "none":
+            new_remarks = ''
+        # 之前域名负责人
+        old_principal = DomainSslInfo.objects.values_list('principal').filter(domain_name=domain)[0][0]
+        if old_principal and username_cn not in old_principal.split(','):
+            msg = "此域名的修改权限者是：%s" % old_principal
+            icon = 0
+            title = "警告"
+        else:
+            try:
+                DomainSslInfo.objects.filter(domain_name=domain).update(
+                    domain_name=new_domain,
+                    principal=new_principal,
+                    remarks=new_remarks
+                )
+                msg = "域名(%s)信息更新成功" % domain
+                icon = 1
+                title = "成功"
+            except Exception as e:
+                msg = "域名(%s)信息更新失败，原因：%s" % (domain, e)
+                icon = 2
+                title = "失败"
+        return JsonResponse({'message': msg, 'icon': icon, 'title': title})
+
+
+@login_required
+def del_domain_name(request, domain):
+    if request.method == "GET":
+        # 当前登录者为域名负责人才有权限删除此域名
+        username_cn = User.objects.get(username=request.user.username).first_name
+        # 域名负责人
+        principal = DomainSslInfo.objects.values_list('principal').filter(domain_name=domain)[0][0]
+        if principal and username_cn not in principal.split(','):
+            msg = "此域名的删除权限者是：%s" % principal
+            icon = 0
+            title = "警告"
+        else:
+            try:
+                del_res = DomainSslInfo.objects.filter(domain_name=domain).delete()
+                # DomainSslInfo.objects.filter(domain_name="www.amazon.com").delete()
+                # 返回(1, {'opstools.DomainSslInfo': 1})
+                if del_res[0] == 1:
+                    msg = "域名(%s)删除成功" % domain
+                    icon = 1
+                    title = "成功"
+                else:
+                    msg = "域名(%s)已经删除" % domain
+                    icon = 0
+                    title = "提示"
+            except Exception as e:
+                msg = "域名()删除失败, 原因：%s" % (domain, e)
+                icon = 2
+                title = "失败"
+        return JsonResponse({'message': msg, 'icon': icon, 'title': title})
+

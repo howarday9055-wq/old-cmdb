@@ -23,4 +23,9 @@ urlpatterns = [
     url(r'^show_game_daily_report/(?P<dt>\d{8})/$', views.show_game_daily_report, name="show_game_daily_report"),
     url(r'^show_elk_daily_report/(?P<dt>\d{8})/$', views.show_elk_daily_report, name="show_elk_daily_report"),
     url(r'^get_elk_data/$', views.get_elk_data, name="get_elk_data"),
+
+    url(r'^show/domain_ssl_info/$', views.show_domain_ssl_info, name="domain_ssl_info"),
+    url(r'^add/domain_name/$', views.add_domain_name, name="add_domain_name"),
+    url(r'^edit/domain_name/(?P<domain>[\w\W]*)/$', views.edit_domain_name, name="edit_domain_name"),
+    url(r'^del/domain_name/(?P<domain>[\w\W]*)/$', views.del_domain_name, name="del_domain_name"),
 ]

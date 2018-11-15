@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}域名证书到期{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/layui/css/layui.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header">
+    <h1>
+        域名证书到期
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">域名证书</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <table id="domain-ssl-info" class="table table-bordered table-hover text-center">
+                        <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>域名</th>
+                            <th>到期时间</th>
+                            <th>剩余天数</th>
+                            <th>域名负责人</th>
+                            <th>备注</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in domains_info %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.domain_name }}</td>
+                            <td>{{ item.expire_time }}</td>
+                            {% if item.expire_days < 90 %}
+                            <td class="btn btn-danger">{{ item.expire_days }}</td>
+                            {% else %}
+                            <td class="btn btn-info">{{ item.expire_days }} 天</td>
+                            {% endif %}
+                            <td>{{ item.principal }}</td>
+                            <td>{{ item.remarks|default_if_none:"" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td>没有数据！</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>  <!-- box-body -->
+            </div>  <! -- box -->
+        </div>  <! -- col -->
+    </div>  <! -- row -->
+    <div class="row hide">
+        <div id="add-url" data-add-url="{% url 'opstools:add_domain_name' %}"></div>
+    </div>
+</section>
+{% endblock %}
+{% block script %}
+<script src="{% static 'plugins/layui/layui.js' %}"></script>
+<script>
+    $(document).ready(function() {
+        //初始化表格
+        var table = $('#domain-ssl-info').DataTable({
+            "scrollX": true,
+            "pagingType": "full_numbers",
+            "autoWidth": false,
+            statSave: true,
+            "columnDefs": [{
+                targets: "text-center",
+                className: "center aligned"
+            }],
+            "language": {
+                "search": "搜索: ",
+                "lengthMenu": "显示 _MENU_ 条",
+                "zeroRecords": "没有您要搜索的内容",
+                "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                "infoEmpty": "记录数为0",
+                "infoFiltered": "(全部记录数 _MAX_ 条)",
+                "infoPostFix": "",
+                "paginate": {
+                    "sFirst": "第一页",
+                    "sPrevious": "上一页",
+                    "sNext": "下一页",
+                    "sLast": "最后一页"
+                }
+            }
+        });
+
+        //表格上方添加【新增】、【编辑】、【删除】按钮
+        $('#domain-ssl-info_filter').append(' <button class="btn btn-primary add_domain">新增</button>');
+        $('#domain-ssl-info_filter').append(' <button class="btn btn-default edit_domain">编辑</button>');
+        $('#domain-ssl-info_filter').append(' <button class="btn btn-default del_domain">删除</button>');
+
+        //默认【编辑】、【删除】按钮不可用
+        $(".edit_domain").attr("disabled", "true");
+        $(".del_domain").attr("disabled", "true");
+
+        //选中显示蓝色样式 由select.bootstrap.min.css提供
+        $("#domain-ssl-info tbody").on('click', 'tr', function () {
+            if ($(this).hasClass("selected")) {
+                $(this).removeClass("selected");
+        //行未选中【编辑】、【删除】按钮不可用
+                $(".edit_domain").attr("disabled", "true");
+                $(".del_domain").attr("disabled", "true");
+            }
+            else {
+                table.$('tr.selected').removeClass("selected");
+                $(this).addClass("selected");
+        //行选中【编辑】、【删除】按钮可用
+                $(".edit_domain").removeAttr("disabled");
+                $(".del_domain").removeAttr("disabled");
+
+            }
+        });
+        //新增
+        layui.use(['layer', 'form'], function () {
+            var layer = layui.layer,
+                form = layui.form;
+            add_url = $("#add-url").attr("data-add-url");
+            $(".add_domain").on("click", function () {
+                layer.open({
+                    type: 2,
+                    title: "新增域名",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '230px'],
+                    content: add_url
+                });
+            });
+        });
+
+        //编辑
+        $("button.edit_domain").on('click', function(){
+            var tr_obj = $("tbody tr.selected");
+            var domain_name = table.row(tr_obj).data()[1];
+//            console.log(domain_name);
+            layui.use(['layer'], function(){
+                layer.open({
+                    type: 2,
+                    title: "域名编辑",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '350px'],
+                    content: '/opstools/edit/domain_name/' + domain_name + '/'
+                });
+            });
+        });
+
+        //删除
+        $("button.del_domain").on('click', function(){
+            var tr_obj = $("tbody tr.selected");
+            var domain_name = table.row(tr_obj).data()[1];
+            layui.use(['layer'], function(){
+                layer.confirm("确定删除域名 " + domain_name, {
+                    icon: 3,
+                    title: "确认",
+                    btn: ['确认', '取消']
+                }, function(){
+                    $.ajax({
+                        type: 'GET',
+                        url: '/opstools/del/domain_name/' + domain_name + '/',
+                        success: function(result) {
+                            layer.alert(result['message'], {
+                                icon: result['icon'],
+                                title: result['title']
+                            }, function(){
+                                window.location.reload();
+                            });
+                        },
+                        error: function(xhr){
+                            layer.alert(xhr.statusText, {
+                                icon: 2,
+                                title: '失败'
+                            });
+                        }
+                    })
+                }, function(){
+                    layer.alert("已取消", {icon: 1});
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

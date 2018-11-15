@@ -23,7 +23,7 @@ class MarkRelease(models.Model):
         return "%s--%s--%s" % (self.m_project, self.m_version, self.m_time)
 
     class Meta:
-        db_table = "release_markrelease"
+        db_table = "release_history"
         verbose_name = "线上发布提交记录"
         verbose_name_plural = "线上发布提交记录"
 

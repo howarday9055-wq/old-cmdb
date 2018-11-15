@@ -62,6 +62,18 @@ class OperatorLogAdmin(admin.ModelAdmin):
     show_operator.short_description = "执行者"
 
 
+class DomainSslInfoAdmin(admin.ModelAdmin):
+    list_display = (
+        "domain_name",
+        "expire_time",
+        "expire_days",
+        "remarks"
+    )
+    search_fields = (
+        "domain_name",
+    )
+
 admin.site.register(models.GameId, GameIdAdmin)
 admin.site.register(models.AliDNSPod, AliDNSPodAdmin)
 admin.site.register(models.OperatorLog, OperatorLogAdmin)
+admin.site.register(models.DomainSslInfo, DomainSslInfoAdmin)
