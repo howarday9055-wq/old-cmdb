@@ -34,6 +34,7 @@
                             <th>到期时间</th>
                             <th>剩余天数</th>
                             <th>域名负责人</th>
+                            <th>短信报警</th>
                             <th>备注</th>
                         </tr>
                         </thead>
@@ -44,11 +45,24 @@
                             <td>{{ item.domain_name }}</td>
                             <td>{{ item.expire_time }}</td>
                             {% if item.expire_days < 90 %}
-                            <td class="btn btn-danger">{{ item.expire_days }}</td>
+                            <td class="btn btn-danger">{{ item.expire_days }} 天</td>
                             {% else %}
                             <td class="btn btn-info">{{ item.expire_days }} 天</td>
                             {% endif %}
                             <td>{{ item.principal }}</td>
+                            {% if item.if_alarm %}
+                            <td>
+                                <form class="layui-form" action="">
+                                    <input type="checkbox" name="sms_alarm" lay-skin="switch" lay-text="ON|OFF" checked disabled>
+                                </form>
+                            </td>
+                            {% else %}
+                            <td>
+                                <form class="layui-form" action="">
+                                    <input type="checkbox" name="sms_alarm" lay-skin="switch" lay-text="ON|OFF" disabled>
+                                </form>
+                            </td>
+                            {% endif %}
                             <td>{{ item.remarks|default_if_none:"" }}</td>
                         </tr>
                         {% empty %}

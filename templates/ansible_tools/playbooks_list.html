@@ -22,188 +22,188 @@
 {% block content %}
 <div id="myspin"></div>
 <div id="playbooks-list" style="display: block;">
-<div class="content-header">
-    <div class="row">
-        <div class="col-xs-12">
-            <h1>Playbooks</h1>
+    <div class="content-header">
+        <div class="row">
+            <div class="col-xs-12">
+                <h1>Playbooks</h1>
+            </div>
         </div>
+
+        <a href="{% url 'ansible_tools:playbook_create' %}" class="layui-btn layui-btn-normal">Create</a>
+        <ol class="breadcrumb">
+            <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+            <li class="active">Playbooks list</li>
+        </ol>
     </div>
 
-    <a href="{% url 'ansible_tools:playbook_create' %}" class="layui-btn layui-btn-normal">Create</a>
-    <ol class="breadcrumb">
-        <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
-        <li class="active">Playbooks list</li>
-    </ol>
-</div>
-
-<div class="content">
-    <div class="row">
-        <div class="col-xs-12">
-            <div class="box">
-                <div class="box-body">
-                    <table id="playbooks_list" class="ui celled table" style="width: 100%;">
-                        <thead>
-                            <tr>
-                                <th class="layui-hide">ID</th>
-                                <th style="width: 60%;">名称</th>
-                                <th style="width: 10%;">只检测(--check)</th>
-                                <th style="width: 10%;">列出TAGS</th>
-                                <th style="width: 10%;">列出HOSTS</th>
-                                <th style="width: 10%;">操作</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {% for playbook in playbooks_query_set %}
-                            <tr>
-                                <td class="layui-hide playbook_id">{{ playbook.id }}</td>
-                                <td><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" id="link-name">{{ playbook.name }}</a></td>
-                                <td>
-                                    <form class="layui-form" action="">
-                                        <input type="checkbox" name="check" lay-skin="switch" lay-text="ON|OFF" checked>
-                                    </form>
-                                </td>
-                                <td>
-                                    <form class="layui-form" action="">
-                                        <input type="checkbox" name="list-tags" lay-skin="switch" lay-text="ON|OFF">
-                                    </form>
-                                </td>
-                                <td>
-                                    <form class="layui-form" action="">
-                                        <input type="checkbox" name="list-hosts" lay-skin="switch" lay-text="ON|OFF">
-                                    </form>
-                                </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">动作 <span class="caret"></span></button>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="#" data-url="{% url 'ansible_tools:playbook_execute' playbook.id %}" id="PlaybookExecute">执行</a></li>
-                                            <li role="separator" class="divider"></li>
-                                            <li><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" id="PlaybookEdit">更新</a></li>
-                                            <li role="separator" class="divider"></li>
-                                            <li><a href="#" data-url="{% url 'ansible_tools:playbook_delete' playbook.id %}" id="PlaybookDelete">删除</a></li>
-                                        </ul>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% empty %}
-                            <tr>没有数据！</tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
-                    <div id="return_msg" style="display: none;">
-                        {% if messages %}
-                        <ul>
-                            {% for message in messages %}
-                            <li>{{ message }}</li>
+    <div class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <table id="playbooks_list" class="ui celled table" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th class="layui-hide">ID</th>
+                                    <th style="width: 60%;">名称</th>
+                                    <th style="width: 10%;">只检测(--check)</th>
+                                    <th style="width: 10%;">列出TAGS</th>
+                                    <th style="width: 10%;">列出HOSTS</th>
+                                    <th style="width: 10%;">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for playbook in playbooks_query_set %}
+                                <tr>
+                                    <td class="layui-hide playbook_id">{{ playbook.id }}</td>
+                                    <td><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" id="link-name">{{ playbook.name }}</a></td>
+                                    <td>
+                                        <form class="layui-form" action="">
+                                            <input type="checkbox" name="check" lay-skin="switch" lay-text="ON|OFF" checked>
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <form class="layui-form" action="">
+                                            <input type="checkbox" name="list-tags" lay-skin="switch" lay-text="ON|OFF">
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <form class="layui-form" action="">
+                                            <input type="checkbox" name="list-hosts" lay-skin="switch" lay-text="ON|OFF">
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">动作 <span class="caret"></span></button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="#" data-url="{% url 'ansible_tools:playbook_execute' playbook.id %}" id="PlaybookExecute">执行</a></li>
+                                                <li role="separator" class="divider"></li>
+                                                <li><a href="{% url 'ansible_tools:playbook_edit' playbook.id %}" id="PlaybookEdit">更新</a></li>
+                                                <li role="separator" class="divider"></li>
+                                                <li><a href="#" data-url="{% url 'ansible_tools:playbook_delete' playbook.id %}" id="PlaybookDelete">删除</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                            <tr><td>没有数据！</td></tr>
                             {% endfor %}
-                        </ul>
-                        {% endif %}
+                            </tbody>
+                        </table>
+                        <div id="return_msg" style="display: none;">
+                            {% if messages %}
+                            <ul>
+                                {% for message in messages %}
+                                <li>{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </div>
 
 <div id="playbook-result" style="display: none">
     <div class="content-header">
-    <div class="row">
-        <div class="col-xs-12">
-            <a href="{% url 'ansible_tools:playbooks_list' %}" style="font-size: 25px;">
-                <i class="fa fa-fw fa-arrow-circle-o-left"></i>Playbook {{ playbook }}
-            </a>
-        </div>
-    </div>
-
-    <ol class="breadcrumb">
-        <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
-        <li class="active">Playbook</li>
-    </ol>
-</div>
-
-<div class="content">
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="box box-info">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Inventory</h3>
-                    <div class="box-tools pull-right">
-                        <button class="btn btn-box-tools" type="button" data-widget="collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                </div>
-                <!--inventory text-->
-                <div class="box-body" id="inventory-txt"></div>
-            </div> <!-- class="box-info" -->
-
-            <div class="box box-info">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Stdout</h3>
-                    <div class="box-tools pull-right">
-                        <button class="btn btn-box-tools" type="button" data-widget="collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="box-body" id="return-text">
-                    <pre>{{ return_text }}</pre>
-                </div>
-                <!--<div class="hide">-->
-                    <!--<pre>{{ return_text }}</pre>-->
-                <!--</div>-->
-            </div>
-        </div> <!-- class="col-lg-8" -->
-
-        <div class="col-lg-4">
-            <div class="box box-info">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Task</h3>
-                    <div class="box-tools pull-right">
-                        <button class="btn btn-box-tools" type="button" data-widget="collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="box-body">
-                    <div class="row">
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Status</label>
-                            <input class="form-control" value="" disabled id="status_txt">
-                            <div class="help-block"></div>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Playbook</label>
-                            <input class="form-control" value="" disabled id="playbook-txt">
-                            <div class="help-block"></div>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Start time</label>
-                            <input class="form-control" value="" disabled id="start-time">
-                            <div class="help-block"></div>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Stop time</label>
-                            <input class="form-control" value="" disabled id="stop-time">
-                            <div class="help-block"></div>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Executor</label>
-                            <input class="form-control" value="{{ request.user.username|title }}" disabled>
-                            <div class="help-block"></div>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label class="control-label">Extra-vars</label>
-                            <textarea class="form-control" rows="5" disabled id="extra-vars"></textarea>
-                            <div class="help-block"></div>
-                        </div>
-                    </div>
-                </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <a href="{% url 'ansible_tools:playbooks_list' %}" style="font-size: 25px;">
+                    <i class="fa fa-fw fa-arrow-circle-o-left"></i>Playbook {{ playbook }}
+                </a>
             </div>
         </div>
+
+        <ol class="breadcrumb">
+            <li><a href="{% url 'ansible_tools:playbooks_list' %}"><i class="layui-icon layui-icon-home"></i> Home</a></li>
+            <li class="active">Playbook</li>
+        </ol>
     </div>
-</div>
+
+    <div class="content">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="box box-info">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Inventory</h3>
+                        <div class="box-tools pull-right">
+                            <button class="btn btn-box-tools" type="button" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!--inventory text-->
+                    <div class="box-body" id="inventory-txt"></div>
+                </div> <!-- class="box-info" -->
+
+                <div class="box box-info">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Stdout</h3>
+                        <div class="box-tools pull-right">
+                            <button class="btn btn-box-tools" type="button" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-body" id="return-text">
+                        <pre>{{ return_text }}</pre>
+                    </div>
+                    <!--<div class="hide">-->
+                        <!--<pre>{{ return_text }}</pre>-->
+                    <!--</div>-->
+                </div>
+            </div> <!-- class="col-lg-8" -->
+
+            <div class="col-lg-4">
+                <div class="box box-info">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Task</h3>
+                        <div class="box-tools pull-right">
+                            <button class="btn btn-box-tools" type="button" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Status</label>
+                                <input class="form-control" value="" disabled id="status_txt">
+                                <div class="help-block"></div>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Playbook</label>
+                                <input class="form-control" value="" disabled id="playbook-txt">
+                                <div class="help-block"></div>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Start time</label>
+                                <input class="form-control" value="" disabled id="start-time">
+                                <div class="help-block"></div>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Stop time</label>
+                                <input class="form-control" value="" disabled id="stop-time">
+                                <div class="help-block"></div>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Executor</label>
+                                <input class="form-control" value="{{ request.user.username|title }}" disabled>
+                                <div class="help-block"></div>
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <label class="control-label">Extra-vars</label>
+                                <textarea class="form-control" rows="5" disabled id="extra-vars"></textarea>
+                                <div class="help-block"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
 

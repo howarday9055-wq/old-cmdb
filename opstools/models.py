@@ -82,6 +82,7 @@ class DomainSslInfo(models.Model):
     expire_time = models.DateTimeField(verbose_name="证书到期时间", blank=True, null=True)
     expire_days = models.IntegerField(verbose_name="证书剩余天数", blank=True, null=True)
     principal = models.CharField(max_length=64, verbose_name="域名所属人", blank=True, null=True)
+    if_alarm = models.BooleanField(verbose_name="报警开关", default=True)
     remarks = models.CharField(max_length=256, verbose_name="备注信息", blank=True, null=True)
 
     def __str__(self):
@@ -93,6 +94,18 @@ class DomainSslInfo(models.Model):
         verbose_name_plural = "域名证书过期"
 
 
+class ContactInfo(models.Model):
+    username = models.CharField(max_length=128, verbose_name="姓名", unique=True)
+    email = models.EmailField(blank=True, null=True, verbose_name="邮件")
+    telephone = models.CharField(max_length=11, verbose_name="手机", blank=True, null=True)
+
+    def __str__(self):
+        return self.username
+
+    class Meta:
+        db_table = "contact_info"
+        verbose_name = "联系人信息"
+        verbose_name_plural = "联系人信息"
 
 
 

@@ -930,3 +930,32 @@ def del_domain_name(request, domain):
                 title = "失败"
         return JsonResponse({'message': msg, 'icon': icon, 'title': title})
 
+
+from collections import defaultdict
+from opstools.models import ContactInfo
+from tools.sms_service import sms_default_config, send_sms
+
+
+def domain_ssl_expire_notice():
+    query_all = DomainSslInfo.objects.all()
+    # 找出域名过期剩余天数少于90天的
+    result_dict = defaultdict(dict)
+    for item in query_all:
+        if item.expire_days < 90:
+            tel = ContactInfo.objects.get(username=item.principal).telephone
+            result_dict[item.domain_name].update(
+                expire_days=item.expire_days,
+                principal=item.principal,
+                telephone=tel
+            )
+    for domain, value in result_dict.items():
+        if DomainSslInfo.objects.get(domain_name=domain).if_alarm:
+            send_content = "域名 %s 证书有效期还剩余%s天，请%s先生及时处理！" % (domain, value['expire_days'], value['principal'])
+            res1 = send_sms(value['telephone'], send_content)
+            if res1['RC'] == 1:
+                logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res1['MSG']))
+            res2 = send_sms('17621938005', send_content)
+            if res2['RC'] == 1:
+                logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res2['MSG']))
+
+

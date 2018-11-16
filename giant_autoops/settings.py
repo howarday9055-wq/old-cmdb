@@ -25,6 +25,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = 'n+v9l$3j1w%h)ni!0@q@b#gd_orq=07#7_wa5urxx7d72==o0$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG = True
 DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
@@ -48,6 +49,7 @@ INSTALLED_APPS = [
     'ansible_tools.apps.AnsibleToolsConfig',
     'tools',
     'data_lib',
+    'django_crontab',
 ]
 
 REST_FRAMEWORK = {
@@ -294,3 +296,9 @@ CACHES = {
         'TIMEOUT': 300
     }
 }
+
+# django-crontab 定时任务
+CRONJOBS = [
+    # 表示每天10：05执行
+    ('05 10 * * *', 'opstools.views.domain_ssl_expire_notice')
+]

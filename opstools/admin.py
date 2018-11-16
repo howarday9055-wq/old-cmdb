@@ -67,13 +67,29 @@ class DomainSslInfoAdmin(admin.ModelAdmin):
         "domain_name",
         "expire_time",
         "expire_days",
+        "if_alarm",
         "remarks"
     )
     search_fields = (
         "domain_name",
     )
 
+
+class ContactInfoAdmin(admin.ModelAdmin):
+    list_display = (
+        'username',
+        'email',
+        'telephone'
+    )
+
+    search_fields = (
+        'username',
+        'email',
+        'telephone'
+    )
+
 admin.site.register(models.GameId, GameIdAdmin)
 admin.site.register(models.AliDNSPod, AliDNSPodAdmin)
 admin.site.register(models.OperatorLog, OperatorLogAdmin)
 admin.site.register(models.DomainSslInfo, DomainSslInfoAdmin)
+admin.site.register(models.ContactInfo, ContactInfoAdmin)
