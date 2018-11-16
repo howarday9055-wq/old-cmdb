@@ -951,10 +951,10 @@ def domain_ssl_expire_notice():
     for domain, value in result_dict.items():
         if DomainSslInfo.objects.get(domain_name=domain).if_alarm:
             send_content = "域名 %s 证书有效期还剩余%s天，请%s先生及时处理！" % (domain, value['expire_days'], value['principal'])
-            res1 = send_sms(value['telephone'], send_content)
+            res1 = send_sms(value['telephone'], send_content, **sms_default_config)
             if res1['RC'] == 1:
                 logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res1['MSG']))
-            res2 = send_sms('17621938005', send_content)
+            res2 = send_sms('17621938005', send_content, **sms_default_config)
             if res2['RC'] == 1:
                 logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res2['MSG']))
 
