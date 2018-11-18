@@ -846,6 +846,7 @@ def show_domain_ssl_info(request):
 
 @login_required
 def add_domain_name(request):
+    # 添加域名
     if request.method == "GET":
         return render(request, 'opstools/add_domain_name.html', locals())
     if request.method == "POST":
@@ -864,6 +865,7 @@ def add_domain_name(request):
 from django.shortcuts import get_object_or_404
 @login_required
 def edit_domain_name(request, domain):
+    # 修改域名
     if request.method == "GET":
         domain_info = get_object_or_404(DomainSslInfo, domain_name=domain)
         return render(request, 'opstools/edit_domain_name.html', locals())
@@ -902,6 +904,7 @@ def edit_domain_name(request, domain):
 
 @login_required
 def del_domain_name(request, domain):
+    # 删除域名
     if request.method == "GET":
         # 当前登录者为域名负责人才有权限删除此域名
         username_cn = User.objects.get(username=request.user.username).first_name
@@ -942,20 +945,42 @@ def domain_ssl_expire_notice():
     result_dict = defaultdict(dict)
     for item in query_all:
         if item.expire_days < 90:
-            tel = ContactInfo.objects.get(username=item.principal).telephone
+            # 多个负责人，以逗号分隔
             result_dict[item.domain_name].update(
                 expire_days=item.expire_days,
-                principal=item.principal,
-                telephone=tel
+                principals=[],
+                tel_list=[]
             )
+            for i in item.principal.split(','):
+                tel = ContactInfo.objects.get(username=i).telephone
+                result_dict[item.domain_name]['principals'].append(i)
+                result_dict[item.domain_name]['tel_list'].append(tel)
     for domain, value in result_dict.items():
+        # 允许报警则发送告知短信
         if DomainSslInfo.objects.get(domain_name=domain).if_alarm:
-            send_content = "域名 %s 证书有效期还剩余%s天，请%s先生及时处理！" % (domain, value['expire_days'], value['principal'])
-            res1 = send_sms(value['telephone'], send_content, **sms_default_config)
-            if res1['RC'] == 1:
-                logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res1['MSG']))
-            res2 = send_sms('17621938005', send_content, **sms_default_config)
-            if res2['RC'] == 1:
-                logging.error("域名证书短信发送失败：{'消息': %s, '接收人': %s, '原因': %s}" % (send_content, value['principal'], res2['MSG']))
+            # 发送内容
+            send_content = "域名 %s 证书有效期还剩余%s天，请%s先生及时处理！" % (domain, value['expire_days'], ", ".join(value['principals']))
+            value['tel_list'].extend(['17621938005', '18017313901'])
+            # 对所有负责人发送告知短信
+            for tel in value['tel_list']:
+                res = send_sms(tel, send_content, **sms_default_config)
+                if res['RC'] == 1:
+                    logging.error("域名证书短信发送失败：{'消息': %s, '负责人': %s, '原因': %s}" % (send_content, value['principals'], res['MSG']))
+                else:
+                    logging.info("域名证书短信发送成功：{'消息': %s, '负责人': %s, '原因': %s}" % (send_content, value['principals'], res['MSG']))
 
 
+def update_domain_ssl_expiration_date():
+    # 每天定时更新域名证书过期时间
+    query_all = DomainSslInfo.objects.all()
+    for item in query_all:
+        expiration_dict = get_ssl_info(item.domain_name)
+        if expiration_dict['RC'] == 0:
+            # 获取成功并更新证书到期时间
+            DomainSslInfo.objects.filter(domain_name=item.domain_name).update(
+                expire_time=expiration_dict['ExpireTime'],
+                expire_days=expiration_dict['ExpireDays']
+            )
+        elif ret_ssl_info['RC'] == 1:
+            # 获取证书信息失败
+            DomainSslInfo.objects.filter(domain_name=item.domain_name).update(remarks=ret_ssl_info['Error'])

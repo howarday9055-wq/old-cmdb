@@ -299,6 +299,8 @@ CACHES = {
 
 # django-crontab 定时任务
 CRONJOBS = [
-    # 表示每天10：05执行
-    ('05 10 * * *', 'opstools.views.domain_ssl_expire_notice')
+    # 每天10：05执行
+    ('05 10 * * *', 'opstools.views.domain_ssl_expire_notice'),
+    # 每天05:05执行
+    ('05 05 * * *', 'opstools.views.update_domain_ssl_expiration_date'),
 ]
