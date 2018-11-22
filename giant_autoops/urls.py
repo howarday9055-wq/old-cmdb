@@ -26,6 +26,7 @@ urlpatterns = [
     url(r'^opstools/', include('opstools.urls', namespace="opstools")),
     url(r'^ansible_tools/', include('ansible_tools.urls', namespace="ansible_tools")),
     url(r'^new_assets/', include('new_assets.urls', namespace="new_assets")),
+    url(r'^dbaccess/', include('dbaccess.urls', namespace='dbaccess')),
     url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
     url(r'^login/', views.login),
     url(r'^logout/', views.logout),

@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布列表{% endblock %}
+
+{% block css %}
+<!-- DataTables 1.10.7 -->
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+<style>
+    button {
+        width: 85px;
+    }
+    #publish_table {
+        width: 100% !important;
+    }
+    div.dataTables_scrollHeadInner,table.table {
+        width: 100% !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header header-section">
+    <h1>发布列表<small>DBAccess</small></h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li><a href="{% url 'dbaccess:db_projects_list' %}">项目列表</a></li>
+        <li class="active">发布列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-default">
+                <div class="box-body">
+                    <table id="publish_table" class="ui celled table" style="width:100% !important;">
+                        <thead>
+                        <tr>
+                            <th class="center aligned">发布项目</th>
+                            <th class="center aligned">Git Commit</th>
+                            <th class="center aligned">代码版本</th>
+                            <th class="center aligned">二进制版本</th>
+                            <th class="center aligned">提交时间</th>
+                            <th class="center aligned">提交者</th>
+                            <th class="center aligned">是否发布</th>
+                            <th class="center aligned">发布者</th>
+                            <td class="center aligned">操作</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for publish in publishes %}
+                        <tr id="release_list">
+                            <td class="center aligned">{{ publish.pproject }}</td>
+                            <td class="center aligned">{{ publish.git_version }}</td>
+                            <td class="center aligned">{{ publish.web_version }}</td>
+                            <td class="center aligned">{{ publish.bin_version }}</td>
+                            <td class="center aligned">{{ publish.submit_time|date:"Y-m-d H:i:s" }}</td>
+                            <td class="center aligned">{{ publish.submitter | title }}</td>
+
+                            {% if not publish.if_online %}
+                            <td class="text-green text-bold center aligned if-online">否</td>
+                            <td class="center aligned">无</td>
+                            <td class="center aligned">
+                                <a href="{% url 'dbaccess:release_project' publish.id %}">
+                                    <button class="btn btn-warning">线上发布</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-warning" disabled>查看日志</button>
+                                </a>
+                            </td>
+                            {% else %}
+                            <td class="text-gray text-bold center aligned if-online">是</td>
+                            <td class="center aligned">{{ publish.publisher }}</td>
+                            <td class="center aligned">
+                                <a href="{% url 'dbaccess:release_project' publish.id %}">
+                                    <button class="btn btn-primary">回滚</button>
+                                </a>
+                                |
+                                <a href="#">
+                                    <button class="btn btn-primary">查看日志</button>
+                                </a>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% empty %}
+                        <tr><td>没有数据</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> <!-- ./box -->
+        </div> <!-- ./col-xs-12 -->
+    </div>
+</section>
+
+
+<!-- 查看全量日志 -->
+<div style="display: none;" id="ViewAllLog">
+    <div id="AllLogContent"></div>
+    <div class="btn btn-primary ShowAllAll" style="width:100%;font-size:15px;">查看全部</div>
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#publish_table").DataTable({
+            "scrollX": true,
+            "paging": true,       <!-- 允许分页 -->
+            "pagingType": "full_numbers",
+            "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+            "searching": true,    <!-- 允许内容搜索 -->
+            "ordering": true,     <!-- 允许排序 -->
+            "info": true,         <!-- 显示信息 -->
+            "autoWidth": false,
+            "order": [[ 4, "desc"]],
+            statSave: true,
+            "language": {
+                "search": "搜索: ",
+                "lengthMenu": "显示 _MENU_ 条",
+                "zeroRecords": "没有您要搜索的内容",
+                "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                "infoEmpty": "记录数为0",
+                "infoFiltered": "(全部记录数 _MAX_ 条)",
+                "infoPostFix": "",
+                "paginate": {
+                    "sFirst": "第一页",
+                    "sPrevious": "上一页",
+                    "sNext": "下一页",
+                    "sLast": "最后一页"
+                }
+            }
+        });
+    });
+</script>
+<!--<script>-->
+    <!--$(document).ready(function () {-->
+        <!--$("#publish_table button.view-all-logs").on('click', function() {-->
+            <!--$("#AllLogContent").empty();-->
+            <!--var project = $(this).closest("tr").find(".publish-project").text();-->
+            <!--var version = $(this).closest("tr").find(".publish-version").text();-->
+            <!--var get_url = "/gpublish/show_all_logs/" + project + "/" + version;-->
+            <!--$.ajax({-->
+                <!--url: get_url,-->
+                <!--type: "GET",-->
+                <!--success: function(data) {-->
+                    <!--if(data) {-->
+                        <!--data_list = data.split("\n");-->
+                        <!--$.each(data_list, function(index, element){-->
+<!--//                            html_ele = "<p>" + element.trim() + "</p>"    // 使用 HTML 标签创建文本-->
+<!--//                            dom_ele = document.createElement("p");        // 使用 DOM 创建文本-->
+<!--//                            dom_ele.innerHTML = element.trim();           // 使用 DOM 创建文本-->
+                            <!--element = $("<p></p>").text(element.trim());    // 使用 jQuery 创建文本-->
+                            <!--if (index >= 20){-->
+                                <!--element.css("display", "none");-->
+                                <!--element.addClass("hidden-content")-->
+                            <!--}-->
+                            <!--$("#AllLogContent").append(element);-->
+                        <!--});-->
+                    <!--}-->
+                <!--},-->
+                <!--error: function(xhr) {-->
+                    <!--var data = "错误提示:" + xhr.status + " " + xhr.statusText;-->
+                    <!--$("#ViewAllLog").text(data);-->
+                <!--}-->
+            <!--}).done(function () {-->
+                <!--$("div.ShowAllAll").text("查看全部");-->
+            <!--});-->
+        <!--});-->
+        <!--// 全量日志查看全部/收起切换-->
+        <!--$("div.ShowAllAll").on('click', function(){-->
+            <!--var txt = $(this).text();-->
+            <!--if (txt == "查看全部"){-->
+                <!--$("p.hidden-content").css("display", "");-->
+                <!--$(this).text("收起");-->
+            <!--}-->
+            <!--else if (txt == "收起"){-->
+                <!--$("p.hidden-content").css("display", "none");-->
+                <!--$(this).text("查看全部");-->
+            <!--}-->
+
+        <!--});-->
+    <!--});-->
+<!--</script>-->
+{% endblock %}

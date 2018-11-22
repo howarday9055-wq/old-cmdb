@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布提交{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="content-header header-section">
+    <h1>发布提交<small>DBAccess</small></h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-home"></i>主页</a></li>
+        <li class="active">发布提交</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <div class="box-title">DBAccess发布提交</div>
+                </div>
+                <!-- /.box-header -->
+                <form id="submit_form" class="form-horizontal" role="form" action="{% url 'dbaccess:submit_release' %}" method="POST">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">发布项目</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="submit_project" id="SubmitProject">
+                                    <option value="">=请选择发布项目=</option>
+                                    {% for item in db_projects_all|dictsort:"project" %}
+                                    <option value="{{ item.project }}">
+                                        {{ forloop.counter }} {{ item.project|lower }} || {{ item.description }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div> <!-- col-sm-4 -->
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">Git Commit</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="submit_git_version" id="SubmitGitVersion" placeholder="请输入git commit" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">代码版本号</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="submit_web_version" id="SubmitWebVersion" placeholder="请输入代码版本号" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">二进制版本号</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="submit_bin_version" id="SubmitBinVersion" placeholder="请输入二进制版本号" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">发布信息</label>
+                            <div class="col-md-5">
+                                <textarea class="autosize-transition form-control" rows="10" cols="50" name="submit_content" id="SubmitContent"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer">
+                        <div class="col-md-offset-3 col-md-5">
+                        <button type="reset" class="btn btn-default">重置</button>
+                        <button type="submit" class="btn btn-primary pull-right">提交</button>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- /.box -->
+        </div>
+    </div> <!-- /.row -->
+    <div class="row" style="display: none;">
+        <div class="col-md-12" id="return_msg">
+            {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#submit_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                submit_project: {
+                    validators: {
+                        notEmpty: {
+                            message: "发布项目不能为空"
+                        }
+                    }
+                },
+                submit_git_version: {
+                    validators: {
+                        notEmpty: {
+                            message: "git commit不能为空"
+                        },
+                        stringLength: {
+                            min: 25,
+                            message: "git commit长度不能小于25位"
+                        }
+                    }
+                },
+                submit_web_version: {
+                    validators: {
+                        notEmpty: {
+                            message: "代码版本号不能为空"
+                        },
+                        stringLength: {
+                            min: 8,
+                            message: "发布代码版本号格式为'20180505'"
+                        }
+                    }
+                },
+                submit_bin_version: {
+                    validators: {
+                        notEmpty: {
+                            message: "二进制版本号不能为空"
+                        },
+                        stringLength: {
+                            min: 8,
+                            message: "发布二进制版本号格式为'DBAccessServer_3616_3616'"
+                        }
+                    }
+                },
+                submit_content: {
+                    validators: {
+                        notEmpty: {
+                            message: "发版说明不能为空"
+                        }
+                    }
+                }
+            }
+        });
+
+        layui.use(['layer'], function() {
+            var layer = layui.layer;
+            var msg = $("#return_msg").text();
+            if (msg.search("不合法") != -1){
+                layer.confirm(msg, {icon: 2, title: "警告"});
+            }
+            if (msg.search("已存在") != -1){
+                layer.confirm(msg, {icon: 2, title: "警告"});
+            }
+        });
+    });
+</script>
+{% endblock %}

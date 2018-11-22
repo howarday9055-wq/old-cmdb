@@ -552,8 +552,8 @@ def full_release(request, update_id):
         # 拉取代码
         git_data = git_operation(do_project, do_version, git_url, web_base_dir)
         if not git_data['status']:
-            data = git_data['git_all_logs']
-            return render(request, "gpublish/result.html", locals())
+            data1 = git_data['git_all_logs']
+            return render(request, "gpublish/full_release_result.html", locals())
 
         # 线上发布
         hint = "开始分发到线上机器...\n"

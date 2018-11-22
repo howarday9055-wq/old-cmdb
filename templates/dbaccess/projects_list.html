@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}项目列表{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<style>
+    #project-table {
+        width: 100% !important;
+    }
+    div.dataTables_scrollHeadInner,table.table {
+        width: 100% !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Content Header -->
+<section class="content-header header-section">
+    <h1>项目列表<small>DBAccess</small></h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li class="active">项目列表</li>
+    </ol>
+</section>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-body">
+                    <table id="project-table" class="ui celled table" style="width: 100% !important;">
+                        <thead>
+                        <tr>
+                            <th class="center aligned">序号</th>
+                            <th class="center aligned">项目名称</th>
+                            <th class="center aligned">项目简介</th>
+                            <th class="center aligned">发布机器</th>
+                            <th class="center aligned">运维负责人</th>
+                            <td class="center aligned">操作</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in db_projects_all %}
+                        <tr id="project-list">
+                            <td class="center aligned">{{ forloop.counter }}</td>
+                            <td class="center aligned project-name">
+                                <label class="label label-primary">{{ item.project }}</label>
+                            </td>
+                            <td class="center aligned">{{ item.description }}</td>
+                            <td>
+                                {% for host in item.web_hosts.all %}
+                                <label class="label label-default">{{ host.ip }}</label>
+                                {% empty %}
+                                -
+                                {% endfor %}
+                            </td>
+                            <td class="center aligned">
+                                {% for per in item.operator.all %}
+                                <span>{{ per.first_name }}</span><br>
+                                {% endfor %}
+                            </td>
+                            <td class="center aligned">
+                                <a href="{% url 'dbaccess:db_publishes_list' item.project %}">
+                                    <button class="btn btn-primary publish-history">发布记录</button>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td>没有数据</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> <!-- ./box -->
+        </div> <!-- ./col-xs-12 -->
+    </div>
+</section>
+
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        $("#project-table").DataTable({
+            "scrollX": true,
+            "paging": true,       <!-- 允许分页 -->
+            "pagingType": "full_numbers",
+            "lengthChange": true, <!-- 允许改变每页显示的行数 -->
+            "searching": true,    <!-- 允许内容搜索 -->
+            "ordering": true,     <!-- 允许排序 -->
+            "info": true,         <!-- 显示信息 -->
+            "autoWidth": false,
+            "language": {
+                "search": "搜索: ",
+                "lengthMenu": "显示 _MENU_ 条",
+                "zeroRecords": "没有您要搜索的内容",
+                "info": "从 _START_ 到 _END_ 条记录 总记录数为 _TOTAL_ 条",
+                "infoEmpty": "记录数为0",
+                "infoFiltered": "(全部记录数 _MAX_ 条)",
+                "infoPostFix": "",
+                "paginate": {
+                    "sFirst": "第一页",
+                    "sPrevious": "上一页",
+                    "sNext": "下一页",
+                    "sLast": "最后一页"
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

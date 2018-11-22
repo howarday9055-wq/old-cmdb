@@ -195,6 +195,27 @@
                     </ul>
                 </li>
 
+                <li class="treeview dbaccess-publish">
+                    <a href="#">
+                        <i class="fa fa-product-hunt"></i> <span class="publish-system-span">DBAccess发布</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-down pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu menu-close" style="display:none;">
+                        <li>
+                            <a href="{% url 'dbaccess:submit_release' %}">
+                                <i class="fa fa-circle"></i> <span>线上发布提交</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dbaccess:db_projects_list' %}">
+                                <i class="fa fa-circle"></i> <span>项目发布记录</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
                 <li class="treeview ansible-tools">
                     <a href="#">
                         <i class="fa fa-adn"></i> <span> Ansible 可视化</span>

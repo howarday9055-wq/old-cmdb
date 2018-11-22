@@ -960,7 +960,7 @@ def domain_ssl_expire_notice():
         if DomainSslInfo.objects.get(domain_name=domain).if_alarm:
             # 发送内容
             send_content = "域名 %s 证书有效期还剩余%s天，请%s先生及时处理！" % (domain, value['expire_days'], ", ".join(value['principals']))
-            value['tel_list'].extend(['17621938005', '18017313901'])
+            value['tel_list'].extend(['17621938005', '18017313900'])
             # 对所有负责人发送告知短信
             for tel in value['tel_list']:
                 res = send_sms(tel, send_content, **sms_default_config)

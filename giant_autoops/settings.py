@@ -25,8 +25,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = 'n+v9l$3j1w%h)ni!0@q@b#gd_orq=07#7_wa5urxx7d72==o0$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG = True
-DEBUG = False
+DEBUG = True
+# DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'tools',
     'data_lib',
     'django_crontab',
+    'dbaccess.apps.DbaccessConfig',
 ]
 
 REST_FRAMEWORK = {
@@ -197,6 +198,14 @@ LOGGING = {
             'maxBytes': 5 * 1024 * 1024,
             'backupCount': 5
         },
+        'dbaccess': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'formatter': 'standard',
+            'filename': os.path.join(BASE_DIR, 'logs', 'dbaccess', 'publish.log'),
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 5
+        },
         'common_apps': {
             'level': 'INFO',
             'class': 'logging.handlers.RotatingFileHandler',
@@ -232,6 +241,11 @@ LOGGING = {
         },
         'gpublish': {
             'handlers': ['gpublish'],
+            'level': 'DEBUG',
+            'propagate': True
+        },
+        'dbaccess': {
+            'handlers': ['dbaccess'],
             'level': 'DEBUG',
             'propagate': True
         },
