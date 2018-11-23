@@ -6,7 +6,8 @@ from django.urls import reverse
 from django.http import HttpResponse, JsonResponse
 from multiprocessing import Pool
 from dbaccess import models
-from tools import git_operation, unzip_file
+from tools import git_operation
+from tools.dbaccess_release import *
 from tools import allow_dbaccess_user, isValidDate
 from gpublish.tools import rsync_distribute
 import logging
@@ -197,7 +198,7 @@ def release_project(request, project_id):
                 rsync_data = rsync_data + rsync_result['result'] + "\n"
                 logger.error("同步[%s]项目到[%s]机器...失败" % (r_project, rsync_result['server']))
                 logger.error(rsync_result['result'])
-                
+
         # ######################################日志记录######################################
         # 发布日志写入PublishRecords
         try:
@@ -211,8 +212,43 @@ def release_project(request, project_id):
         except Exception as e:
             logger.error("发布日志、发布状态、发布者写入数据库...失败，原因：%s" % e)
 
+        # ######################################软链接以及重启服务######################################
+        bin_name = models.DBAccessProjects.objects.get(project=r_project).bin_name
+        remote_cmd_result = ''
+        for host in web_hosts:
+            # 停止服务
+            stop_cmd = 'killall -9 %s' % r_project
+            stop_cmd_res = remote_command(host, stop_cmd)
+            if stop_cmd_res['RC'] == 0:
+                remote_cmd_result += "%s: 执行%s成功\n" % (host, stop_cmd)
+                logger.info("%s: 执行%s成功" % (host, stop_cmd))
+            else:
+                remote_cmd_result += "%s: 执行%s失败...%s\n" % (host, stop_cmd, stop_cmd_res['RETURN'])
+                logger.error("%s: 执行%s失败...%s" % (host, stop_cmd, stop_cmd_res['RETURN']))
+            # 做软链接
+            cmd = 'cd %s;ln -sf %s %s' % (os.path.join(web_path, r_project), r_bin_version, bin_name)
+            res = remote_command(host, cmd)
+            if res['RC'] == 0:
+                remote_cmd_result += "%s: 执行%s成功\n" % (host, cmd)
+                logger.info("%s: 执行%s成功" % (host, cmd))
+            else:
+                remote_cmd_result += "%s: 执行%s失败...%s\n" % (host, cmd, res['RETURN'])
+                logger.error("%s: 执行%s失败...%s" % (host, cmd, res['RETURN']))
+            # 启动服务
+            start_cmd = 'cd %s;./%s -d' % (os.path.join(web_path, r_project), bin_name)
+            start_cmd_res = remote_command(host, start_cmd)
+            if start_cmd_res['RC'] == 0:
+                remote_cmd_result += "%s: 执行%s成功\n" % (host, start_cmd)
+                logger.info("%s: 执行%s成功" % (host, start_cmd))
+            else:
+                remote_cmd_result += "%s: 执行%s失败...%s\n" % (host, start_cmd, start_cmd_res['RETURN'])
+                logger.error("%s: 执行%s失败...%s" % (host, start_cmd, start_cmd_res['RETURN']))
+
+
+
+
         data1 = git_result['git_head']
         data2 = hint
         data3 = rsync_file_list[0]
-        data4 = rsync_data
+        data4 = rsync_data + remote_cmd_result
         return render(request, 'dbaccess/release_project_result.html', locals())
