@@ -693,6 +693,10 @@ def show_game_daily_report(request, dt):
     # risk_control_url = "/static/echarts/data/risk_per_%s.json" % dt
     risk_control_url = "/report/risk_per_%s.json" % dt
 
+    # 端游注册人数
+    # pc_register_count_url = '/static/echarts/data/dy_reginfo_%s.json' % dt
+    pc_register_count_url = '/report/dy_reginfo_%s.json' % dt
+
     # 昨日发布版本统计
     publish_records = []
     yesterday = datetime.datetime(int(dt[0:4]), int(dt[4:6]), int(dt[-2:])) - datetime.timedelta(days=1)

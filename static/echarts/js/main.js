@@ -5,6 +5,7 @@ var jielanSum = echarts.init($("#jielan-sum")[0]);
 var yyzySum = echarts.init($("#yyzy-sum")[0]);
 
 var onlinePlayer = echarts.init($("#online-player")[0]);
+var PCRegCount = echarts.init($("#pc-register-count")[0]);
 
 var riskControlPass = echarts.init($("#risk-control-pass")[0]);
 var riskControlHold = echarts.init($("#risk-control-hold")[0]);
@@ -54,7 +55,7 @@ xiaobingSum.setOption(option);
 mzt2Sum.setOption(option);
 jielanSum.setOption(option);
 yyzySum.setOption(option);
-// 游戏一天在线人数
+// 游戏在线人数
 onlinePlayer.setOption(option);
 
 function set_option_sum(echarts_ins, result, game_name) {
@@ -226,6 +227,34 @@ var riskControlOption = {
 };
 riskControlPass.setOption(riskControlOption);
 riskControlHold.setOption(riskControlOption);
+PCRegCount.setOption(riskControlOption);
+
+var pc_register_url = $("#pc-register-count").attr("data-url");
+console.log(pc_register_url);
+$.ajax({
+    url: pc_register_url,
+    method: "GET",
+    dataType: "json",
+    success: function(result){
+        // var keys_list = Object.keys(result);
+        // var data_list = [];
+        // for (var i=0; i<keys_list.length; i++){
+        //     data_list.push({name: keys_list[i], value: result[keys_list[i]]});
+        // }
+        keys_list = ['总注册账号数', '剩余可注册账号数'];
+        data_list = [{name: '总注册账号数', value: result['截止当前总注册账号数为']}, {name: '剩余可注册账号数', value: result['截止当前剩余可注册账号数为']}]
+        PCRegCount.setOption({
+            legend: {
+                data: keys_list
+            },
+            series: [
+                {
+                    data: data_list
+                }
+            ]
+        });
+    }
+});
 
 $.ajax({
     url: risk_control_url,

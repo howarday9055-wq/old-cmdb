@@ -199,19 +199,6 @@ def release_project(request, project_id):
                 logger.error("同步[%s]项目到[%s]机器...失败" % (r_project, rsync_result['server']))
                 logger.error(rsync_result['result'])
 
-        # ######################################日志记录######################################
-        # 发布日志写入PublishRecords
-        try:
-            release_log = git_result['git_all_logs'] + rsync_file_list[0] + rsync_data
-            models.PublishRecords.objects.filter(pproject=r_project).filter(git_version=r_git_version).update(
-                plogs=release_log,
-                if_online=1,
-                publisher=User.objects.get(username=request.user.username).first_name
-            )
-            logger.info("发布日志、发布状态、发布者写入数据库...成功")
-        except Exception as e:
-            logger.error("发布日志、发布状态、发布者写入数据库...失败，原因：%s" % e)
-
         # ######################################软链接以及重启服务######################################
         bin_name = models.DBAccessProjects.objects.get(project=r_project).bin_name
         remote_cmd_result = ''
@@ -244,8 +231,18 @@ def release_project(request, project_id):
                 remote_cmd_result += "%s: 执行%s失败...%s\n" % (host, start_cmd, start_cmd_res['RETURN'])
                 logger.error("%s: 执行%s失败...%s" % (host, start_cmd, start_cmd_res['RETURN']))
 
-
-
+        # ######################################日志记录######################################
+        # 发布日志写入PublishRecords
+        try:
+            release_log = git_result['git_all_logs'] + rsync_file_list[0] + rsync_data + remote_cmd_result
+            models.PublishRecords.objects.filter(pproject=r_project).filter(git_version=r_git_version).update(
+                plogs=release_log,
+                if_online=1,
+                publisher=User.objects.get(username=request.user.username).first_name
+            )
+            logger.info("发布日志、发布状态、发布相关写入数据库...成功")
+        except Exception as e:
+            logger.error("发布日志、发布状态、发布相关写入数据库...失败，原因：%s" % e)
 
         data1 = git_result['git_head']
         data2 = hint

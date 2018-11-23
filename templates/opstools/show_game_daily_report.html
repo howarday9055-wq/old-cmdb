@@ -1,4 +1,5 @@
 {% load staticfiles %}
+{% load humanize %}
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,7 +7,7 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>游戏充值报表</title>
+    <title>平台运维报表</title>
     <link rel="stylesheet" href="{% static 'bootstrap_4.1.3/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'echarts/css/payment.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
@@ -15,12 +16,12 @@
 <body>
 <div class="container">
     <div class="row">
-        <div class="col-sm-12 col-xs-12">
-            <h3>游戏昨日充值数据</h3>
+        <div class="col-md-12">
+            <h3>昨日游戏充值数据</h3>
         </div>
     </div>
     <div class="row">
-        <div class="col-sm-12 col-md-12">
+        <div class="col-md-12">
             <table border="1" style="width: 100%;">
                 <thead>
                 <tr>
@@ -34,12 +35,12 @@
                 {% for key, value in payment_sum_dict.items %}
                 <tr>
                     <td>{{ key }}</td>
-                    <td>{{ value.IOS.count|last }}</td>
-                    <td>{{ value.IOS.sum|last }}</td>
-                    <td>{{ value.IOS.avg|last }}</td>
+                    <td>{{ value.IOS.count|last|intcomma }}</td>
+                    <td>{{ value.IOS.sum|last|intcomma }}</td>
+                    <td>{{ value.IOS.avg|last|intcomma }}</td>
                 </tr>
                 {% empty %}
-                <tr>没有数据！</tr>
+                <tr><td>没有数据！</td></tr>
                 {% endfor %}
                 </tbody>
             </table>
@@ -56,12 +57,12 @@
                 {% for key, value in payment_sum_dict.items %}
                 <tr>
                     <td>{{ key }}</td>
-                    <td>{{ value.android.count|last }}</td>
-                    <td>{{ value.android.sum|last }}</td>
-                    <td>{{ value.android.avg|last }}</td>
+                    <td>{{ value.android.count|last|intcomma }}</td>
+                    <td>{{ value.android.sum|last|intcomma }}</td>
+                    <td>{{ value.android.avg|last|intcomma }}</td>
                 </tr>
                 {% empty %}
-                <tr>没有数据！</tr>
+                <tr><td>没有数据！</td></tr>
                 {% endfor %}
                 </tbody>
             </table>
@@ -77,70 +78,81 @@
                 {% for key, value in payment_sum_dict.items %}
                 <tr>
                     <td>{{ key }}</td>
-                    <td>{{ value.all.count|last }}</td>
-                    <td>{{ value.all.sum|last }}</td>
+                    <td>{{ value.all.count|last|intcomma }}</td>
+                    <td>{{ value.all.sum|last|intcomma }}</td>
                 </tr>
                 {% empty %}
-                <tr>没有数据！</tr>
+                <tr><td>没有数据！</td></tr>
                 {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
+    </div>  <!-- /.昨日游戏充值数据 -->
+
     <div class="row">
-        <div class="col-sm-12 col-xs-12">
-            <h3>游戏一周充值数据趋势图</h3>
+        <div class="col-md-12">
+            <h3>游戏充值数据趋势图(周)</h3>
         </div>
     </div>
     <div class="row payment-sum" data-url="{{ payment_sum_url }}">
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <div id="qiuqiu-sum" style="width: 350px;height: 300px;"></div>
-        </div>
-        <div class="col-sm-6">
+        </div> <!-- /.球球大作战 -->
+        <div class="col-md-6">
             <div id="xiaobing-sum" style="width: 350px;height: 300px;"></div>
-        </div>
+        </div> <!-- /.小兵大冲锋 -->
     </div>
     <br>
     <div class="row">
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <div id="mzt2-sum" style="width: 350px;height: 300px;"></div>
-        </div>
-        <div class="col-sm-6">
+        </div> <!-- /.征途2手游 -->
+        <div class="col-md-6">
             <div id="jielan-sum" style="width: 350px;height: 300px;"></div>
-        </div>
+        </div> <!-- /.街篮 -->
     </div>
     <div class="row">
-        <div class="rol-sm-6">
+        <div class="col-md-6">
             <div id="yyzy-sum" style="width: 350px;height: 300px;"></div>
         </div>
-    </div>
+    </div> <!-- /.月圆之夜 -->
+
     <div class="row">
-        <div class="col-sm-12 col-md-6">
-            <h3>游戏一周最高在线人数</h3>
+        <div class="col-md-6">
+            <h3>游戏最高在线人数(周)</h3>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <div id="online-player" style="width: 350px;height: 300px;" data-url="{{ online_player_url }}"></div>
+        </div> <!-- /.游戏最高在线人数(周) -->
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h3>端游注册统计</h3>
+        </div>
+        <div class="col-md-6">
+            <div id="pc-register-count" style="width: 350px;height: 300px;" data-url="{{ pc_register_count_url }}"></div>
         </div>
     </div>
+
     <div class="row">
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <h3>游戏风控订单放行量</h3>
             <div id="risk-control-pass" style="width: 350px;height: 300px;" data-url="{{ risk_control_url }}"></div>
         </div>
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <h3>游戏风控订单拦截量</h3>
             <div id="risk-control-hold" style="width: 350px;height: 300px;"></div>
         </div>
-    </div>
+    </div> <!-- /.风控 -->
+
     <div class="row">
-        <div class="col-sm-12 col-xs-12">
+        <div class="col-md-12">
             <h3>昨日发布项目</h3>
         </div>
     </div>
     <div class="row">
-        <div class="col-md-12 col-sm-12">
+        <div class="col-md-12">
             <table border="1" style="width: 100%;">
                 <thead>
                     <tr>
@@ -165,10 +177,11 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </div> <!-- /.昨日发布项目 -->
     <br>
+
     <div class="row">
-        <div class="col-md-12 col-sm-6 col-xs-6">
+        <div class="col-md-12">
             <h3>ES统计信息</h3>
         </div>
     </div>
@@ -223,7 +236,7 @@
                 <div class="card-footer border-info text-center">Disk Avail</div>
             </div>
         </div>
-    </div>
+    </div> <!-- /.ES统计信息 -->
     <br>
 </div>
 </body>
