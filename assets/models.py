@@ -90,7 +90,7 @@ class Project(models.Model):
     git_url = models.URLField(max_length=256, verbose_name="代码仓库地址", blank=True)
     git_branch = models.CharField(max_length=64, verbose_name="分支名称", default="master")
     web_path = models.CharField(max_length=256, verbose_name="代码本地地址", blank=True)
-    domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True)
+    domain_name = models.CharField(max_length=128, verbose_name="域名", blank=True, null=True)
     domain_type = models.CharField(max_length=32, verbose_name="运营商", blank=True, null=True)
     cn_name = models.CharField(max_length=256, verbose_name="项目简介", blank=True, null=True)
     # port = models.IntegerField(verbose_name="端口", blank=True, null=True)
@@ -100,6 +100,7 @@ class Project(models.Model):
     comment = models.CharField(max_length=512, verbose_name="运维", blank=True, null=True)
     operator = models.ManyToManyField(User, related_name="operators", verbose_name="运维负责人", blank=True)
     developer = models.ManyToManyField(User, related_name="developers", verbose_name="开发负责人", blank=True)
+    start_stop = models.CharField(max_length=256, verbose_name="服务重启命令", blank=True, null=True)
 
     def __str__(self):
         return self.name

@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}申请发布系统{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'plugins/bootstrap-validator/css/bootstrapValidator.min.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'gpublish/jquery-multi-select/css/multi-select.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="content-header header-section">
+    <h1>申请发布系统
+        <small>DBAccess</small>
+    </h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-home"></i>主页</a></li>
+        <li class="active">申请发布系统</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <div class="box-title">DBAccess发布提交</div>
+                </div>
+                <!-- /.box-header -->
+                <form id="apply_form" class="form-horizontal" role="form" action="{% url 'gpublish:apply_release' %}" method="POST">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">项目名称</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_show_project" id="ApplyShowProject"
+                                       placeholder="请输入项目名称(可以同代码目录名称)">
+                            </div> <!-- col-sm-4 -->
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">项目简介</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_project_desc" id="ApplyProjectDesc"
+                                       placeholder="请输入项目简介信息">
+                            </div> <!-- col-sm-4 -->
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">代码根目录</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_web_base_dir" id="ApplyWebBaseDir"
+                                       placeholder="请输入代码根目录">
+                            </div> <!-- col-sm-4 -->
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">代码目录名称</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_web_project" id="ApplyWebProject"
+                                       placeholder="请输入代码目录名称">
+                            </div> <!-- col-sm-4 -->
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">Git仓库地址</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_git_url" id="ApplyGitUrl"
+                                       placeholder="请输入Git仓库地址(IP请更换成172.28.172.115)" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">Git分支名称</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_git_branch" id="ApplyGitBranch"
+                                       placeholder="请输入Git分支名称" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">使用域名:端口</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_domain" id="ApplyDomain"
+                                       placeholder="请输入域名(无则不填)">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">测试机器</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="apply_test_host" id="ApplyTestHost"
+                                       placeholder="请填写一台测试机" value="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">灰度机器</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="apply_part_hosts" id="ApplyPartHosts"
+                                        multiple="multiple">
+                                    {% for idc, ips in idc_ip.items %}
+                                    <optgroup label="{{ idc }}">
+                                        {% for ip in ips %}
+                                        <option value="{{ ip }}">{{ ip }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ApplyOperator" class="col-md-3 control-label">运维负责人</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="apply_operator" id="ApplyOperator"
+                                        multiple="multiple">
+                                    {% for user in user_all %}
+                                    <option value="{{ user.first_name }}">{{ user.first_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ApplyDeveloper" class="col-md-3 control-label">开发负责人</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="apply_developer" id="ApplyDeveloper"
+                                        multiple="multiple">
+                                    {% for user in user_all %}
+                                    <option value="{{ user.first_name }}">{{ user.first_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer">
+                        <div class="col-md-offset-3 col-md-5">
+                            <button type="reset" class="btn btn-default">重置</button>
+                            <button type="submit" class="btn btn-primary pull-right">提交</button>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- /.box -->
+        </div>
+    </div> <!-- /.row -->
+    <div class="row" style="display: none;">
+        <div class="col-md-12" id="return_msg">
+            {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/bootstrap-validator/js/bootstrapValidator.min.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'plugins/jquery-multi-select/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'gpublish/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
+<script src="{% static 'gpublish/js/apply_release.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        function isValidIP(ip) {
+            var valid = /^(([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))\.)(([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))\.){2}([1-9]|([1-9]\d)|(1\d\d)|(2([0-4]\d|5[0-5])))$/;
+            return valid.test(ip);
+        }
+        $("#apply_form").bootstrapValidator({
+            message: "请输入有效值",      // 为这个字段指定通用错误提示语
+            excluded: [':disabled', ':hidden'],     // 指定验证的情况
+            live: 'enabled',    // 字段值有变化就触发验证
+            fields: {
+                apply_show_project: {
+                    validators: {
+                        notEmpty: {
+                            message: "项目名称不能为空"
+                        }
+                    }
+                },
+                apply_project_desc: {
+                    validators: {
+                        notEmpty: {
+                            message: "项目简介不能为空"
+                        }
+                    }
+                },
+                apply_web_base_dir: {
+                    validators: {
+                        notEmpty: {
+                            message: "代码根目录不能为空"
+                        }
+                    }
+                },
+                apply_web_project: {
+                    validators: {
+                        notEmpty: {
+                            message: "代码目录名称不能为空"
+                        }
+                    }
+                },
+                apply_git_url: {
+                    validators: {
+                        notEmpty: {
+                            message: "Git仓库地址不能为空"
+                        }
+                    }
+                },
+                apply_git_branch: {
+                    validators: {
+                        notEmpty: {
+                            message: "Git分支名称不能为空"
+                        }
+                    }
+                },
+                apply_test_host: {
+                    validators: {
+                        notEmpty: {
+                            message: "测试机器IP不能为空"
+                        },
+                        callback: {
+                            message: "IP格式错误",
+                            callback: function(ip, validator, $filed){
+                                return isValidIP(ip);
+                            }
+                        }
+                    }
+                },
+                apply_part_hosts: {
+                    validators: {
+                        notEmpty: {
+                            message: "灰度机器IP不能为空"
+                        }
+                    }
+                },
+                apply_operator: {
+                    validators: {
+                        notEmpty: {
+                            message: "运维负责人不能为空"
+                        }
+                    }
+                },
+                apply_developer: {
+                    validators: {
+                        notEmpty: {
+                            message: "开发负责人不能为空"
+                        }
+                    }
+                }
+            }
+        });
+
+
+        layui.use(['layer'], function () {
+            var layer = layui.layer;
+            var msg = $("#return_msg").text();
+            if (msg.search("成功") != -1){
+                layer.alert(msg, {icon: 1, title: "通知"});
+            }
+            else if (msg.search("已存在") != -1){
+                layer.alert(msg, {icon: 0, title: "警告"});
+            }
+            else if (msg.search("异常") != -1){
+                layer.alert(msg, {icon: 2, title: "异常"})
+            }
+        });
+    });
+</script>
+{% endblock %}

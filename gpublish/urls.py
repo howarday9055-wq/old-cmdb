@@ -5,6 +5,7 @@ app_name = "gpublish"
 
 urlpatterns = [
     url(r'^test_update/$', views.test_update, name="test_update"),
+    url(r'^apply_release/$', views.apply_release, name='apply_release'),
     url(r'^submit_release/', views.submit_release, name="submit_release"),
     url(r'^(?P<project>[-\w\W]+)/show_idc/$', views.show_idc, name="show_idc"),
     url(r'^publish_list/$', views.publish_list, name="publish_list"),

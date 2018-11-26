@@ -1,11 +1,12 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.shortcuts import get_object_or_404
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.http import HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from django.core.mail import send_mail
 from django.contrib.auth.models import User
+from django.contrib import messages
 from django.template import loader
 
 from assets.models import Asset
@@ -29,6 +30,7 @@ import subprocess
 from multiprocessing import Process
 from multiprocessing import Pool
 from git import Repo
+from collections import defaultdict
 
 # Create your views here.
 logger = logging.getLogger("gpublish")
@@ -760,3 +762,99 @@ def git_operation(project, version, git_url, web_base_dir):
 def project_list(request):
     pro_infos = Project.objects.all()
     return render(request, 'gpublish/project_list.html', locals())
+
+
+@login_required
+def apply_release(request):
+    if request.user.username not in allow_user_list:
+        return render(request, "gpublish/403.html", {"username": request.user.username})
+    if request.method == "GET":
+        user_all = User.objects.all()
+        asset_all = Asset.objects.all()
+        # 将主机IP按机房分类
+        idc_ip = defaultdict(list)
+        for asset in asset_all:
+            idc_ip[asset.idc.name].append(asset.private_ip1)
+        idc_ip = dict(idc_ip)
+        return render(request, 'gpublish/apply_release.html', locals())
+
+    if request.method == "POST":
+        project_show = request.POST.get('apply_show_project')
+        project_desc = request.POST.get('apply_project_desc')
+        base_dir = request.POST.get('apply_web_base_dir')
+        web_dir_name = request.POST.get('apply_web_project')
+        git_url = request.POST.get('apply_git_url')
+        git_branch = request.POST.get('apply_git_branch')
+        domain_port = request.POST.get('apply_domain', ":")
+        test_host = request.POST.get('apply_test_host')
+        part_hosts = request.POST.getlist('apply_part_hosts')
+        operator_list = request.POST.getlist('apply_operator')
+        developer_list = request.POST.getlist('apply_developer')
+
+        logger.info(locals())
+        domain_name = domain_port.split(":")[0] if ":" in domain_port else None
+        port = domain_port.split(":")[1] if ":" in domain_port else None
+
+        try:
+            pro_ins, if_created = Project.objects.update_or_create(
+                name=web_dir_name,
+                defaults={
+                    "name": web_dir_name,
+                    "alias_name": project_show,
+                    "cn_name": project_desc,
+                    "git_url": git_url,
+                    "git_branch": git_branch,
+                    "web_path": base_dir,
+                    "domain_name": domain_name,
+                    "port": port,
+                    "test_ip": test_host,
+                    "section_ip": ",".join(part_hosts),
+                    "comment": "、".join(operator_list)
+                }
+            )
+            if if_created:
+                for operator in operator_list:
+                    user_ins = User.objects.get(first_name=operator)
+                    pro_ins.operator.add(user_ins)
+                for developer in developer_list:
+                    user_ins = User.objects.get(first_name=developer)
+                    pro_ins.developer.add(user_ins)
+                msg = "添加项目%s成功" % web_dir_name
+                logger.info("[申请发布系统]-%s" % msg)
+            else:
+                msg = "项目%s已存在" % web_dir_name
+                logger.info("[申请发布系统]-%s" % msg)
+
+            # 发邮件通知
+            apply_ins = User.objects.get(username=request.user.username)
+            apply_user = apply_ins.first_name
+            apply_email = apply_ins.email
+            subject = "申请发布系统"
+            message = """
+            项目名称：%s,
+            项目简介：%s,
+            显示名称：%s,
+            git_url: %s,
+            git_branch: %s,
+            项目根目录：%s,
+            申请人：%s
+            """ % (web_dir_name, project_desc, project_show,git_url, git_branch, base_dir, apply_user)
+            from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
+            if request.user.username == 'dengchao':
+                recipient_list = [apply_email, ]
+            else:
+                recipient_list = ['dengchao@ztgame.com', apply_email]
+            html_message = loader.render_to_string('email/apply_release.html', locals())
+            logger.info("发邮件通知%s" % ",".join(recipient_list))
+            logger.info(message)
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
+
+            messages.add_message(request, messages.INFO, msg)
+            return redirect(reverse('gpublish:apply_release'))
+
+        except:
+            traceback.print_exc(file=open(log_file, 'a+'))
+            msg = "发生异常，请联系管理员"
+            logger.error("[申请发布系统]-%s" % msg)
+            messages.add_message(request, messages.ERROR, msg)
+            return redirect(reverse('gpublish:apply_release'))
