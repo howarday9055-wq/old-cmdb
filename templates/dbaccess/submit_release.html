@@ -10,7 +10,7 @@
 {% block content %}
 
 <section class="content-header header-section">
-    <h1>发布提交<small>DBAccess</small></h1>
+    <h1>发布提交<small>Middleware</small></h1>
     <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-home"></i>主页</a></li>
         <li class="active">发布提交</li>
@@ -22,7 +22,7 @@
         <div class="col-md-12">
             <div class="box box-default">
                 <div class="box-header with-border">
-                    <div class="box-title">DBAccess发布提交</div>
+                    <div class="box-title">项目发布提交</div>
                 </div>
                 <!-- /.box-header -->
                 <form id="submit_form" class="form-horizontal" role="form" action="{% url 'dbaccess:submit_release' %}" method="POST">
@@ -49,9 +49,9 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="col-md-3 control-label">代码版本号</label>
+                            <label class="col-md-3 control-label">日期版本号</label>
                             <div class="col-md-5">
-                                <input type="text" class="form-control" name="submit_web_version" id="SubmitWebVersion" placeholder="请输入代码版本号" value="">
+                                <input type="text" class="form-control" name="submit_date_version" id="SubmitDateVersion" placeholder="请输入日期版本号" value="">
                             </div>
                         </div>
 
@@ -124,7 +124,7 @@
                         }
                     }
                 },
-                submit_web_version: {
+                submit_date_version: {
                     validators: {
                         notEmpty: {
                             message: "代码版本号不能为空"

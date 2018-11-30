@@ -3,35 +3,57 @@ from dbaccess import models
 
 # Register your models here.
 
-class DBAccessHostsAdmin(admin.ModelAdmin):
+class DBHostsAdmin(admin.ModelAdmin):
     list_display = ('ip', 'idc', )
     search_fields = ('ip', )
 
 
-class DBAccessProjectsAdmin(admin.ModelAdmin):
+class DBSubProjectsAdmin(admin.ModelAdmin):
+    list_display = (
+        'sub_project',
+        'description',
+        'bin_name',
+        'web_base_dir',
+        'command_list',
+        'show_web_hosts'
+    )
+    search_fields = (
+        'sub_project',
+        'description',
+        'bin_name',
+        'web_base_dir'
+    )
+    filter_horizontal = ('web_hosts', )
+
+    def show_web_hosts(self, obj):
+        return [host.ip for host in obj.web_hosts.all()]
+    show_web_hosts.short_description = "发布机器"
+
+
+class DBProjectsAdmin(admin.ModelAdmin):
     list_display = (
         'project',
-        'bin_name',
         'description',
-        'web_path',
         'git_url',
         'git_branch',
         'show_operator_name',
         'show_developer_name',
-        'show_web_hosts',
+        'show_sub_projects'
     )
 
     search_fields = (
         'project',
         'description',
+        'git_url',
+        'git_branch',
         'operator',
         'developer'
     )
-    filter_horizontal = ('operator', 'developer', 'web_hosts')
+    filter_horizontal = ('operator', 'developer', 'sub_project')
 
-    def show_web_hosts(self, obj):
-        return [item.ip for item in obj.web_hosts.all()]
-    show_web_hosts.short_description = "发布机器"
+    def show_sub_projects(self, obj):
+        return [sub_project.sub_project for sub_project in obj.sub_project.all()]
+    show_sub_projects.short_description = "子项目"
 
     def show_operator_name(self, obj):
         return [user.first_name for user in obj.operator.all()]
@@ -42,32 +64,50 @@ class DBAccessProjectsAdmin(admin.ModelAdmin):
     show_developer_name.short_description = "开发负责人"
 
 
-class PublishRecordsAdmin(admin.ModelAdmin):
+class ProjectSubmitRecordsAdmin(admin.ModelAdmin):
     list_display = (
-        'pproject',
+        'project',
         'git_version',
-        'web_version',
+        'date_version',
         'bin_version',
-        'pcontent',
+        'content',
         'submit_time',
-        'if_test',
-        'if_online',
-        'plogs',
-        'submitter',
-        'publisher',
-        'finish_time'
+        'submitter'
     )
 
     search_fields = (
-        'pproject',
-        'web_version',
+        'project',
+        'git_version',
+        'date_version',
         'bin_version',
-        'pcontent',
-        'plogs',
-        'submitter',
-        'publisher'
+        'content',
+        'submit_time',
+        'submitter'
+    )
+    
+
+class SubProjectPublishRecordsAdmin(admin.ModelAdmin):
+    list_display = (
+        'parent_project',
+        'git_commit',
+        'sub_project',
+        'show_web_hosts',
+        'publisher',
+        'if_finish',
+        'finish_time'
+    )
+    search_fields = (
+        'parent_project',
+        'sub_project',
+        'finish_time'
     )
 
-admin.site.register(models.DBAccessProjects, DBAccessProjectsAdmin)
-admin.site.register(models.PublishRecords, PublishRecordsAdmin)
-admin.site.register(models.DBAccessHosts, DBAccessHostsAdmin)
+    def show_web_hosts(self, his):
+        return [host.ip for host in his.web_hosts.all()]
+    show_web_hosts.short_description = "已发布的机器"
+
+admin.site.register(models.DBHosts, DBHostsAdmin)
+admin.site.register(models.DBProjects, DBProjectsAdmin)
+admin.site.register(models.DBSubProjects, DBSubProjectsAdmin)
+admin.site.register(models.ProjectSubmitRecords, ProjectSubmitRecordsAdmin)
+admin.site.register(models.SubProjectPublishRecords, SubProjectPublishRecordsAdmin)

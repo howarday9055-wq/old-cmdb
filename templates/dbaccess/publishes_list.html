@@ -44,52 +44,38 @@
                     <table id="publish_table" class="ui celled table" style="width:100% !important;">
                         <thead>
                         <tr>
-                            <th class="center aligned">发布项目</th>
-                            <th class="center aligned">Git Commit</th>
-                            <th class="center aligned">代码版本</th>
-                            <th class="center aligned">二进制版本</th>
-                            <th class="center aligned">提交时间</th>
-                            <th class="center aligned">提交者</th>
-                            <th class="center aligned">是否发布</th>
+                            <th class="center aligned">父项目</th>
+                            <th class="center aligned">发布的子项目</th>
+                            <th class="center aligned">发布的机器</th>
+                            <th class="center aligned">发布的Git Commit</th>
                             <th class="center aligned">发布者</th>
-                            <td class="center aligned">操作</td>
+                            <!--<th class="center aligned">发布时间</th>-->
+                            <th class="center aligned" id="if-finish-th">是否全量</th>
+                            <th class="center aligned">操作</th>
                         </tr>
                         </thead>
                         <tbody>
-                        {% for publish in publishes %}
+                        {% for release in released_sub_pros %}
                         <tr id="release_list">
-                            <td class="center aligned">{{ publish.pproject }}</td>
-                            <td class="center aligned">{{ publish.git_version }}</td>
-                            <td class="center aligned">{{ publish.web_version }}</td>
-                            <td class="center aligned">{{ publish.bin_version }}</td>
-                            <td class="center aligned">{{ publish.submit_time|date:"Y-m-d H:i:s" }}</td>
-                            <td class="center aligned">{{ publish.submitter | title }}</td>
-
-                            {% if not publish.if_online %}
-                            <td class="text-green text-bold center aligned if-online">否</td>
-                            <td class="center aligned">无</td>
+                            <td class="center aligned">{{ release.parent_project }}</td>
                             <td class="center aligned">
-                                <a href="{% url 'dbaccess:release_project' publish.id %}">
-                                    <button class="btn btn-warning">线上发布</button>
-                                </a>
-                                |
-                                <a href="#">
-                                    <button class="btn btn-warning" disabled>查看日志</button>
-                                </a>
+                                <label class="label label-primary">{{ release.sub_project }}</label>
                             </td>
-                            {% else %}
-                            <td class="text-gray text-bold center aligned if-online">是</td>
-                            <td class="center aligned">{{ publish.publisher }}</td>
                             <td class="center aligned">
-                                <a href="{% url 'dbaccess:release_project' publish.id %}">
-                                    <button class="btn btn-primary">回滚</button>
-                                </a>
-                                |
+                                {% for web_host in release.web_hosts.all %}
+                                <label class="label label-primary">{{ web_host.ip }}</label>
+                                {% endfor %}
+                            </td>
+                            <td class="center aligned">{{ release.git_commit }}</td>
+                            <td class="center aligned">{{ release.publisher }}</td>
+                            <!--<td class="center aligned">{{ release.finish_time|date:"Y-m-d H:i:s" }}</td>-->
+                            <td class="center aligned" id="if-finish-td">{{ release.if_finish }}</td>
+                            <td class="center aligned" style="display: none;" id="finish-time">{{ release.finish_time }}</td>
+                            <td class="center aligned">
                                 <a href="#">
                                     <button class="btn btn-primary">查看日志</button>
                                 </a>
                             </td>
-                            {% endif %}
                         </tr>
                         {% empty %}
                         <tr><td>没有数据</td></tr>
@@ -104,10 +90,10 @@
 
 
 <!-- 查看全量日志 -->
-<div style="display: none;" id="ViewAllLog">
-    <div id="AllLogContent"></div>
-    <div class="btn btn-primary ShowAllAll" style="width:100%;font-size:15px;">查看全部</div>
-</div>
+<!--<div style="display: none;" id="ViewAllLog">-->
+    <!--<div id="AllLogContent"></div>-->
+    <!--<div class="btn btn-primary ShowAllAll" style="width:100%;font-size:15px;">查看全部</div>-->
+<!--</div>-->
 
 {% endblock %}
 
@@ -124,8 +110,8 @@
             "ordering": true,     <!-- 允许排序 -->
             "info": true,         <!-- 显示信息 -->
             "autoWidth": false,
-            "order": [[ 4, "desc"]],
-            statSave: true,
+            "order": [[ 6, "desc"]],
+            "statSave": true,
             "language": {
                 "search": "搜索: ",
                 "lengthMenu": "显示 _MENU_ 条",
@@ -142,6 +128,13 @@
                 }
             }
         });
+
+        // 是否发布完成
+        var if_finish = $("#if-finish-td").text();
+        if(if_finish == "True"){
+            $("#if-finish-th").after("<th class='center aligned'>完成时间</th>");
+            $("#finish-time").attr("")
+        }
     });
 </script>
 <!--<script>-->

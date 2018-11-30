@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布详情{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'gpublish/jquery-multi-select/css/multi-select.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="content-header header-section">
+    <h1>发布详情<small>Middleware</small></h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-home"></i>主页</a></li>
+        <li><a href="{% url 'dbaccess:db_projects_list' %}">项目提交列表</a></li>
+        <li class="active">发布详情</li>
+    </ol>
+</section>
+
+<section>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <div class="box-title">子项目发布详情</div>
+                </div>  <!-- /.box-header -->
+
+                <form id="release-details" class="form-horizontal" role="form" data-url="{% url 'dbaccess:release_details' psr.project psr.git_version %}">
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">发布项目</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="release_project" value="{{ psr.project }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">Git Commit</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="release_git_version" value="{{ psr.git_version }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">代码版本号</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="release_date_version" value="{{ psr.date_version }}" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">二进制版本号</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="release_bin_version" value="{{ psr.bin_version }}" readonly>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="ReleaseSubProjects" class="col-md-3 control-label">子项目</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="release_sub_projects" id="ReleaseSubProjects" multiple="multiple">
+                                    {% for sp in sub_projects_all %}
+                                    <option value="{{ sp.sub_project }}">{{ sp.sub_project }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ReleaseWebHosts" class="col-md-3 control-label">发布机器</label>
+                            <div class="col-md-5">
+                                <select class="form-control" name="release_web_hosts" id="ReleaseWebHosts" multiple="multiple">
+                                    {% for idc, ips in idc_ip.items %}
+                                    <optgroup label="{{ idc }}">
+                                        {% for ip in ips %}
+                                        <option value="{{ ip }}">{{ ip }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">发布功能</label>
+                            <div class="col-md-5">
+                                <textarea class="autosize-transition form-control" rows="10" cols="50" name="release_content" readonly>{{ psr.content }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">提交时间</label>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="release_submit_time" value="{{ psr.submit_time }}" readonly>
+                            </div>
+                        </div>
+                    </div> <!-- /.box-body -->
+
+                    <div class="box-footer">
+                        <div class="col-md-offset-3 col-md-5">
+                            <button type="submit" class="btn btn-primary btn-lg btn-block" style="font-size: 20px;">线上发布</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'plugins/jquery-multi-select/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'gpublish/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
+<script src="{% static 'dbaccess/js/release_details.js' %}"></script>
+<script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        $("#release-details").validate({
+            rules: {
+                release_sub_projects: "required",
+                release_web_hosts: "required"
+            },
+            messages: {
+                release_sub_projects: "子项目至少选择一个",
+                release_web_hosts: "IP不能为空"
+            },
+            submitHandler: function(form){
+                var post_url = $(form).attr("data-url");
+                var sub_projects = $("[name=release_sub_projects]").val().join("<br>");
+                var git_version = $("[name=release_git_version]").val();
+                var date_version = $("[name=release_date_version]").val();
+                var bin_version = $("[name=release_bin_version]").val();
+                swal({
+                    title: "是否执行线上全量发布？",
+                    html:
+                    '<p style="font-size:18px;">发布子项目: <br><i>' + sub_projects + '</i></p>' +
+                    '<p style="font-size:18px;">Git Commit: <br><i>' + git_version + '</i></p>' +
+                    '<p style="font-size:18px;">代码版本: <br><i>' + date_version + '</i></p>' +
+                    '<p style="font-size:18px;">二进制版本: <br><i>' + bin_version + '</i></p>',
+                    type: "warning",
+                    width: "500px",
+                    showCancelButton: true,
+                    showConfirmButton: true,
+                    focusConfirm: false,
+                    position: "top",
+                    confirmButtonText: '<h6 style="font-size:20px;">全量发布</h6>',
+                    cancelButtonText: '<h6 style="font-size:20px;">取消发布</h6>'
+                }).then((result) => {
+                    if(result.value){
+                        $(form).attr({
+                            "action": post_url,
+                            "method": "POST"
+                        });
+                        form.submit();
+//                        $.ajax({
+//                            url: post_url,
+//                            type: "POST",
+//                            data: $(form).serialize()
+//                        });
+//                        return false;
+                    }
+                    else if(result.dismiss === swal.DismissReason.cancel){
+                        swal({
+                            title: "全量发布取消",
+                            text: "",
+                            confirmButtonText: '<h6 style="font-size:20px;">确定</h6>',
+                            type: "info",
+                            position: "top"
+                        });
+                    }
+                });
+            }
+        });
+
+    });
+</script>
+{% endblock %}

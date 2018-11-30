@@ -9,6 +9,7 @@ from git import Repo
 import time
 import logging
 import subprocess
+import os
 
 logger = logging.getLogger("dbaccess")
 
@@ -27,7 +28,6 @@ def isValidDate(date):
 
 
 def git_operation(project, git_url, git_commit, git_branch, web_base_dir):
-    logger.info("这是分割线".center(30, "#"))
     git_all_logs = ""  # git操作所有记录
     git_head = ""  # 记录更新HEAD
     # 已经存在的项目
@@ -99,11 +99,38 @@ def git_operation(project, git_url, git_commit, git_branch, web_base_dir):
             return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
 
     # 更改代码目录权限
-    res_chown = subprocess.Popen("chown -R root. %s" % web_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
+    chown_cmd = "chown -R root. %s" % web_dir
+    res_chown = subprocess.Popen(chown_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
     if res_chown.wait() == 0:
-        logger.info("%s目录的权限修改为ptweb...成功" % web_dir)
+        logger.info("执行命令：%s...成功" % chown_cmd)
     else:
-        logger.error("%s目录的权限修改为ptweb...失败" % web_dir)
-        logger.error(res_chown.stdout.read().decode())
+        logger.error("执行命令：%s...失败" % chown_cmd)
+        logger.error(res_chown.stderr.read().decode())
 
     return {'git_all_logs': git_all_logs, 'git_head': git_head, 'status': status}
+
+
+def rsync_distribute(local_web_path, project, server, remote_web_dir, exclude_file):
+
+    rsync_cmd = "rsync -vzrtopgl --progress --timeout=3 --exclude-from=%s %s %s:%s" % (exclude_file, local_web_path, server, remote_web_dir)
+    rsync_output = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True, close_fds=True)
+    stdoutdata, stderrdata = rsync_output.communicate()     # type(stdoutdata) ==>> <class 'bytes'>
+    if rsync_output.returncode == 0:
+        grep_cmd = "grep %s" % project
+        ret = subprocess.Popen(grep_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, shell=True, close_fds=True)
+        grep_stdout = ret.communicate(input=stdoutdata)[0]
+        result_data = grep_stdout.decode()
+        return {
+            'project': project,
+            'server': server,
+            'rc': 0,
+            'result': result_data
+        }
+    else:
+        result_data = stderrdata.decode()         # type(stderrdata) ==>> <class 'bytes'>
+        return {
+            'project': project,
+            'server': server,
+            'rc': 1,
+            'result': result_data
+        }

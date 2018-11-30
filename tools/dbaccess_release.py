@@ -20,12 +20,12 @@ def remote_command(host, cmd):
         res = client.exec_command(cmd)
         client.close()
         if res['RC'] == 0:
-            return {"RC": 0, "RETURN": res['RETURN']}
+            return {"HOST": host, "CMD": cmd, "RC": 0, "RETURN": res['RETURN']}
         else:
-            return {"RC": 1, "RETURN": res['RETURN']}
+            return {"HOST": host, "CMD": cmd, "RC": 1, "RETURN": res['RETURN']}
     except Exception as e:
         logger.error("连接%s异常：%s" % (host, e))
-        return {"RC": 1, "RETURN": str(e)}
+        return {"HOST": host, "CMD": cmd, "RC": 1, "RETURN": str(e)}
 
 
 class OperaHost(object):

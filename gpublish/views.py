@@ -785,15 +785,23 @@ def apply_release(request):
         web_dir_name = request.POST.get('apply_web_project')
         git_url = request.POST.get('apply_git_url')
         git_branch = request.POST.get('apply_git_branch')
-        domain_port = request.POST.get('apply_domain', ":")
+        domain_port = request.POST.get('apply_domain')
         test_host = request.POST.get('apply_test_host')
         part_hosts = request.POST.getlist('apply_part_hosts')
         operator_list = request.POST.getlist('apply_operator')
         developer_list = request.POST.getlist('apply_developer')
 
         logger.info(locals())
-        domain_name = domain_port.split(":")[0] if ":" in domain_port else None
-        port = domain_port.split(":")[1] if ":" in domain_port else None
+        
+        if domain_port and ":" in domain_port:
+            domain_name = domain_port.split(":")[0]
+            port = domain_port.split(":")[1]
+        elif domain_port:
+            domain_name = domain_port
+            port = None
+        else:
+            domain_name = None
+            port = None
 
         try:
             pro_ins, if_created = Project.objects.update_or_create(

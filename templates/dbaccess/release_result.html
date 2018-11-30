@@ -14,7 +14,7 @@
     <h1>发布结果<small>DBAccess</small></h1>
     <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
-        <li><a href="{% url 'dbaccess:db_publishes_list' r_project %}">发布列表</a></li>
+        <li><a href="{% url 'dbaccess:db_publishes_list' git_version %}">发布列表</a></li>
         <li class="active">发布结果</li>
     </ol>
 </section>
@@ -31,31 +31,41 @@
                     <table class="display table table-hover" style="width:50%;">
                         <tr>
                             <td><b>发布项目</b></td>
-                            <td>{{ r_project }}</td>
+                            <td>{{ project }}</td>
                         </tr>
                         <tr>
                             <td><b>Git Commit</b></td>
-                            <td>{{ r_git_version }}</td>
+                            <td>{{ git_version }}</td>
                         </tr>
                         <tr>
-                            <td><b>代码版本</b></td>
-                            <td>{{ r_web_version }}</td>
+                            <td><b>代码日期版本</b></td>
+                            <td>{{ date_version }}</td>
                         </tr>
                         <tr>
                             <td><b>二进制版本</b></td>
-                            <td>{{ r_bin_version }}</td>
+                            <td>{{ bin_version }}</td>
                         </tr>
                     </table>
-                    <div id="loadData">
-                        <p style="color:green;font-weight:bold;">{{ data1 }}</p>
-                        <p>{{ data2 }}</p>
-                        <p><textarea rows="10" cols="100" readonly>{{ data3 }}</textarea></p>
-                    </div>
                 </div> <!-- /.box-body -->
             </div>
-            <pre class="hidden">
-                {{ data4 }}
-            </pre>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            {% for sub_project, value in release_sub_project_result.items %}
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <div class="box-title">
+                        <p>{{ sub_project }}</p>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <p><textarea rows="5" cols="100" readonly>{{ value.rsync_file_list|first }}</textarea></p>
+                    <pre class="pre_data">{{ value.rysnc_result }}</pre>
+                    <pre class="pre_data">{{ value.remote_cmd_result }}</pre>
+                </div>
+            </div>
+            {% endfor %}
         </div>
     </div>
 </section>

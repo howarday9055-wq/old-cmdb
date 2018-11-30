@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load staticfiles %}
-{% block title %}项目列表{% endblock %}
+{% block title %}项目提交列表{% endblock %}
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'plugins/datatables/dataTables.bootstrap.css' %}">
@@ -20,10 +20,11 @@
 {% block content %}
 <!-- Content Header -->
 <section class="content-header header-section">
-    <h1>项目列表<small>DBAccess</small></h1>
+    <h1>项目提交列表<small>Middleware</small></h1>
     <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
-        <li class="active">项目列表</li>
+        <li><a href="{% url 'dbaccess:submit_release' %}">项目发布提交</a></li>
+        <li class="active">项目提交列表</li>
     </ol>
 </section>
 
@@ -37,10 +38,12 @@
                         <thead>
                         <tr>
                             <th class="center aligned">序号</th>
-                            <th class="center aligned">项目名称</th>
-                            <th class="center aligned">项目简介</th>
-                            <th class="center aligned">发布机器</th>
-                            <th class="center aligned">运维负责人</th>
+                            <th class="center aligned">提交项目</th>
+                            <th class="center aligned">Git Commit</th>
+                            <th class="center aligned">日期版本</th>
+                            <th class="center aligned">二进制版本</th>
+                            <th class="center aligned">提交时间</th>
+                            <td class="center aligned">提交者</td>
                             <td class="center aligned">操作</td>
                         </tr>
                         </thead>
@@ -51,22 +54,14 @@
                             <td class="center aligned project-name">
                                 <label class="label label-primary">{{ item.project }}</label>
                             </td>
-                            <td class="center aligned">{{ item.description }}</td>
-                            <td>
-                                {% for host in item.web_hosts.all %}
-                                <label class="label label-default">{{ host.ip }}</label>
-                                {% empty %}
-                                -
-                                {% endfor %}
-                            </td>
+                            <td class="center aligned">{{ item.git_version }}</td>
+                            <td class="center aligned">{{ item.date_version }}</td>
+                            <td class="center aligned">{{ item.bin_version }}</td>
+                            <td class="center aligned">{{ item.submit_time }}</td>
+                            <td class="center aligned">{{ item.submitter }}</td>
                             <td class="center aligned">
-                                {% for per in item.operator.all %}
-                                <span>{{ per.first_name }}</span><br>
-                                {% endfor %}
-                            </td>
-                            <td class="center aligned">
-                                <a href="{% url 'dbaccess:db_publishes_list' item.project %}">
-                                    <button class="btn btn-primary publish-history">发布记录</button>
+                                <a href="{% url 'dbaccess:release_details' item.project item.git_version %}">
+                                    <button class="btn btn-primary publish-history">线上发布</button>
                                 </a>
                             </td>
                         </tr>
@@ -95,6 +90,7 @@
             "ordering": true,     <!-- 允许排序 -->
             "info": true,         <!-- 显示信息 -->
             "autoWidth": false,
+            "order": [[ 5, "desc"]],
             "language": {
                 "search": "搜索: ",
                 "lengthMenu": "显示 _MENU_ 条",

@@ -103,11 +103,11 @@
     margin-top: 25px;
 }
 
-.ms-container #select-all {
+.ms-container .select-all {
     margin: 10px 0 0 40%;
 }
 
-.ms-container #deselect-all {
+.ms-container .deselect-all {
     margin: 10px 40% 0 0;
     text-align: right;
 }
