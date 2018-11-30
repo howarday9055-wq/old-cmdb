@@ -121,16 +121,16 @@ def rsync_distribute(local_web_path, project, server, remote_web_dir, exclude_fi
         grep_stdout = ret.communicate(input=stdoutdata)[0]
         result_data = grep_stdout.decode()
         return {
-            'project': project,
-            'server': server,
-            'rc': 0,
-            'result': result_data
+            'PROJECT': project,
+            'HOST': server,
+            'RC': 0,
+            'RESULT': result_data
         }
     else:
         result_data = stderrdata.decode()         # type(stderrdata) ==>> <class 'bytes'>
         return {
-            'project': project,
-            'server': server,
-            'rc': 1,
-            'result': result_data
+            'PROJECT': project,
+            'HOST': server,
+            'RC': 1,
+            'RESULT': result_data
         }

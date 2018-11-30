@@ -26,3 +26,14 @@ def record_git_commit(base_dir, git_commit):
     with open(version_path, "w") as f:
         f.write(git_commit)
         f.write("\n")
+
+# 子项目发布日志
+def append_release_logs(content, sub_project, git_commit):
+    log_dir = "/data/giant/logdir/%s" % sub_project
+    if not os.path.isdir(log_dir):
+        os.makedirs(log_dir, mode=0o755)
+    log_file_path = os.path.join(log_dir, 'release_%s.log' % git_commit)
+    with open(log_file_path, 'a+') as f:
+        f.write(content)
+        f.write("\n")
+

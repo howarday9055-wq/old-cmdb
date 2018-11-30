@@ -75,11 +75,11 @@ class ProjectSubmitRecords(models.Model):
 
 class SubProjectPublishRecords(models.Model):
     # 子项目发布记录
+    # 同一个子项目git commit有且只有一条记录
     parent_project = models.CharField(max_length=64, verbose_name="所属父项目", blank=True, null=True)
     sub_project = models.CharField(max_length=256, verbose_name="已发布的子项目", blank=True, null=True)
     web_hosts = models.ManyToManyField(DBHosts, verbose_name="已发布的机器", blank=True)
     git_commit = models.CharField(max_length=32, verbose_name="GitCommit", blank=True, null=True)
-    publish_logs = models.TextField(verbose_name="发布的日志", blank=True, null=True)
     publisher = models.CharField(max_length=64, verbose_name="发布者", blank=True, null=True)
     if_finish = models.BooleanField(verbose_name="子项目下所有机器是否发布完成", default=False)
     finish_time = models.DateTimeField(verbose_name="发布完成的时间", auto_now=True)

@@ -170,78 +170,102 @@ def release_details(request, project, git_commit):
             start_cmd = 'cd %s;./%s -d' % (web_remote_dir, sub_project)
             # 创建进程池
             p = Pool(50)
-            pool_result_list = []
+            pool_rsync_result_list = []
+            pool_stop_cmd_result_list = []
+            pool_link_cmd_result_list = []
+            pool_start_cmd_result_list = []
             for host in web_hosts:
-                pool_result = p.apply_async(rsync_distribute,
-                                            args=(sub_project_web_dir, sub_project, host, web_remote_base_dir, exclude_project_file,))
-                pool_result_list.append(pool_result)
+                # 分发文件
+                pool_rsync_result = p.apply_async(rsync_distribute,
+                                                  args=(sub_project_web_dir, sub_project, host, web_remote_base_dir, exclude_project_file,))
+                # 停止服务
+                pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd,))
+                # 软链接
+                pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd,))
+                # 启动服务
+                pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd,))
+                pool_rsync_result_list.append(pool_rsync_result)
+                pool_stop_cmd_result_list.append(pool_stop_cmd_result)
+                pool_link_cmd_result_list.append(pool_link_cmd_result)
+                pool_start_cmd_result_list.append(pool_start_cmd_result)
             p.close()
             p.join()
 
-            rsync_result = ""  # 记录分发文件到机器的结果
+            rsync_host_result = ""  # 记录分发文件到机器的结果
             rsync_file_list = []  # 子项目文件分发详情
-            for res in pool_result_list:
-                pool_result = res.get()  # 执行rsync_distribute返回的结果
-                if pool_result['rc'] == 0:
-                    rsync_file_list.append(pool_result['result'])
-                    rsync_result += "同步[%s]项目到[%s]机器...成功\n" % (sub_project, pool_result['server'])
-                    logger.info(pool_result['result'])
-                    logger.info("同步[%s]项目到[%s]机器...成功" % (sub_project, pool_result['server']))
+            remote_cmd_result = ''  # 远程执行命令的结果
+            for rsync_res, stop_cmd_res, link_cmd_res, start_cmd_res in zip(
+                    pool_rsync_result_list,
+                    pool_stop_cmd_result_list,
+                    pool_link_cmd_result_list,
+                    pool_start_cmd_result_list
+            ):
+                #
+                rsync_result = rsync_res.get()  # 执行rsync_distribute返回的结果
+                if rsync_result['RC'] == 0:
+                    rsync_file_list.append(rsync_result['RESULT'])
+                    rsync_host_result += "同步[%s]项目到[%s]机器...成功\n" % (sub_project, rsync_result['HOST'])
+                    logger.info(rsync_result['RESULT'])
+                    logger.info("同步[%s]项目到[%s]机器...成功" % (sub_project, rsync_result['HOST']))
                 else:
                     rsync_file_list.append("")
-                    rsync_result += "同步[%s]项目到[%s]机器...失败\n" % (sub_project, pool_result['server'])
-                    rsync_result = rsync_result + pool_result['result'] + "\n"
-                    logger.error("同步[%s]项目到[%s]机器...失败" % (sub_project, pool_result['server']))
-                    logger.error(pool_result['result'])
+                    rsync_host_result += "同步[%s]项目到[%s]机器...失败\n" % (sub_project, rsync_result['HOST'])
+                    rsync_host_result = rsync_host_result + rsync_result['RESULT'] + "\n"
+                    logger.error("同步[%s]项目到[%s]机器...失败" % (sub_project, rsync_result['HOST']))
+                    logger.error(rsync_result['RESULT'])
+                #
+                stop_cmd_result = stop_cmd_res.get()
+                if stop_cmd_result['RC'] == 0:
+                    remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd)
+                    logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
+                else:
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['RETURN'])
+                    logger.error("%s: %s...执行失败...%s" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['RETURN']))
 
-            remote_cmd_result = ''  # 远程执行命令的结果
-            # 停止服务
-            stop_cmd_res = remote_command(host, stop_cmd)
-            if stop_cmd_res['RC'] == 0:
-                remote_cmd_result += "%s: 执行%s...成功\n" % (host, stop_cmd)
-                logger.info("%s: 执行%s成功" % (host, stop_cmd))
-            else:
-                remote_cmd_result += "%s: 执行%s...失败...%s\n" % (host, stop_cmd, stop_cmd_res['RETURN'])
-                logger.error("%s: 执行%s...失败...%s" % (host, stop_cmd, stop_cmd_res['RETURN']))
-            # 做软链接
-            res = remote_command(host, link_cmd)
-            if res['RC'] == 0:
-                remote_cmd_result += "%s: 执行%s...成功\n" % (host, link_cmd)
-                logger.info("%s: 执行%s成功" % (host, link_cmd))
-            else:
-                remote_cmd_result += "%s: 执行%s...失败...%s\n" % (host, link_cmd, res['RETURN'])
-                logger.error("%s: 执行%s...失败...%s" % (host, link_cmd, res['RETURN']))
-            # 启动服务
-            start_cmd_res = remote_command(host, start_cmd)
-            if start_cmd_res['RC'] == 0:
-                remote_cmd_result += "%s: 执行%s...成功\n" % (host, start_cmd)
-                logger.info("%s: 执行%s...成功" % (host, start_cmd))
-            else:
-                remote_cmd_result += "%s: 执行%s...失败...%s\n" % (host, start_cmd, start_cmd_res['RETURN'])
-                logger.error("%s: 执行%s...失败...%s" % (host, start_cmd, start_cmd_res['RETURN']))
+                #
+                link_cmd_result = link_cmd_res.get()
+                if link_cmd_result['RC'] == 0:
+                    remote_cmd_result += "%s: %s...执行成功\n" % (link_cmd_result['HOST'], link_cmd)
+                    logger.info("%s: %s...执行成功" % (link_cmd_result['HOST'], link_cmd))
+                else:
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['RETURN'])
+                    logger.error("%s: %s...执行失败...%s" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['RETURN']))
+
+                #
+                start_cmd_result = start_cmd_res.get()
+                if start_cmd_result['RC'] == 0:
+                    remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd)
+                    logger.info("%s: %s...执行成功" % (start_cmd_result['HOST'], start_cmd))
+                else:
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['RETURN'])
+                    logger.error("%s: %s...执行失败...%s" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['RETURN']))
 
             release_sub_project_result[sub_project]['rsync_file_list'] = rsync_file_list
-            release_sub_project_result[sub_project]['rsync_result'] = rsync_result
+            release_sub_project_result[sub_project]['rsync_host_result'] = rsync_host_result
             release_sub_project_result[sub_project]['remote_cmd_result'] = remote_cmd_result
 
-            # ######################################日志记录######################################
-            # 子项目发布日志写入SubProjectPublishRecords
+            # ######################################已发发布机器、日志记录######################################
+            # 子项目已发布机器、发布日志写入SubProjectPublishRecords
             try:
-                models.SubProjectPublishRecords.objects.update_or_create(
-                    parent_project=project,
+                # 记录发布日志
+                append_release_logs(rsync_file_list[0] + rsync_host_result + remote_cmd_result, sub_project, git_version)
+                # 记录已发布机器
+                sppr, if_created = models.SubProjectPublishRecords.objects.update_or_create(
+                    sub_project=sub_project,
                     git_commit=git_version,
                     defaults={
-                        "sub_project": sub_project,
-                        "publish_logs": rsync_file_list[0] + rsync_result + remote_cmd_result,
+                        "parent_project": project,
                         "publisher": User.objects.get(username=request.user.username).first_name
                     }
                 )
-                sppr = models.SubProjectPublishRecords.objects.filter(parent_project=project).get(git_commit=git_version)
+                if if_created:
+                    logger.info("子项目：%s, GitCommit: %s, 首次写入SubProjectPublishRecords" % (sub_project, git_version))
+                # sppr = models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).get(git_commit=git_version)
                 for host in web_hosts:
                     sppr.web_hosts.add(models.DBHosts.objects.get(ip=host))
-                logger.info("发布日志、发布相关写入数据库...成功")
+                logger.info("更新发布日志、已发布机器...成功")
             except Exception as e:
-                logger.error("发布日志、发布相关写入数据库...失败，原因：%s" % e)
+                logger.error("更新发布日志、已发布机器...失败，原因：%s" % e)
 
             # 比对该子项目所有机器是否发布完成
             all_hosts = []
@@ -249,24 +273,21 @@ def release_details(request, project, git_commit):
             for host in query_web_hosts_all:
                 all_hosts.append(host[0])
             all_released_hosts = []
-            query_ins = models.SubProjectPublishRecords.objects.filter(parent_project=project).get(git_commit=git_version)
+            query_ins = models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).get(git_commit=git_version)
             query_released_web_hosts_all = query_ins.web_hosts.values_list("ip")
             for host in query_released_web_hosts_all:
                 all_released_hosts.append(host[0])
             if set(all_hosts) == set(all_released_hosts):
                 logger.info("子项目：%s, 所有机器发布完成" % sub_project)
-                models.SubProjectPublishRecords.objects.filter(parent_project=project).filter(git_commit=git_version).update(
+                models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).filter(git_commit=git_version).update(
                     if_finish=True
                 )
             else:
                 logger.warning("子项目：%s, 已发布发布的机器：%s" % (sub_project, all_released_hosts))
 
-        # data1 = git_result['git_head']
-        # # data3 = rsync_file_list[0]
-        # data4 = publish_logs
         release_sub_project_result = dict(release_sub_project_result)
         return render(request, 'dbaccess/release_result.html', locals())
-
+    
 
 # 子项目已发布列表
 @login_required

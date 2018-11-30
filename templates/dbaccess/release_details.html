@@ -10,6 +10,7 @@
 {% endblock %}
 
 {% block content %}
+
 <section class="content-header header-section">
     <h1>发布详情<small>Middleware</small></h1>
     <ol class="breadcrumb header-home">
@@ -118,6 +119,7 @@
 <script src="{% static 'dbaccess/js/release_details.js' %}"></script>
 <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
+<script type="module" src="{% static 'dbaccess/js/release_detail_submit.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#release-details").validate({

@@ -89,8 +89,8 @@ class ProjectSubmitRecordsAdmin(admin.ModelAdmin):
 class SubProjectPublishRecordsAdmin(admin.ModelAdmin):
     list_display = (
         'parent_project',
-        'git_commit',
         'sub_project',
+        'git_commit',
         'show_web_hosts',
         'publisher',
         'if_finish',
@@ -99,7 +99,9 @@ class SubProjectPublishRecordsAdmin(admin.ModelAdmin):
     search_fields = (
         'parent_project',
         'sub_project',
-        'finish_time'
+        'finish_time',
+        'git_commit',
+        'if_finish'
     )
 
     def show_web_hosts(self, his):
