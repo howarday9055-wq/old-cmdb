@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
 <style>
     #project-table {
         width: 100% !important;
@@ -20,11 +21,11 @@
 {% block content %}
 <!-- Content Header -->
 <section class="content-header header-section">
-    <h1>项目提交列表<small>Middleware</small></h1>
+    <h1>已提交项目列表<small>Middleware</small></h1>
     <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
         <li><a href="{% url 'dbaccess:submit_release' %}">项目发布提交</a></li>
-        <li class="active">项目提交列表</li>
+        <li class="active">已提交项目列表</li>
     </ol>
 </section>
 
@@ -52,7 +53,7 @@
                         <tr id="project-list">
                             <td class="center aligned">{{ forloop.counter }}</td>
                             <td class="center aligned project-name">
-                                <label class="label label-primary">{{ item.project }}</label>
+                                <label class="label label-primary show-sub-projects">{{ item.project }}</label>
                             </td>
                             <td class="center aligned">{{ item.git_version }}</td>
                             <td class="center aligned">{{ item.date_version }}</td>
@@ -79,6 +80,7 @@
 {% endblock %}
 
 {% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#project-table").DataTable({
@@ -106,6 +108,22 @@
                     "sLast": "最后一页"
                 }
             }
+        });
+
+        layui.use(['layer'], function() {
+            var layer = layui.layer;
+            // 查看已发布的机器
+            $(".show-sub-projects").on('click', function () {
+                var parent_project = $(this).text();
+                layer.open({
+                    type: 2,
+                    title: "查看子项目",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '500px'],
+                    content: '/dbaccess/show/' + parent_project + '/sub_projects/'
+                });
+            });
         });
     });
 </script>

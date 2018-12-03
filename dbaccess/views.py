@@ -47,6 +47,7 @@ def submit_release(request):
                 exist_git_version_list.append(ev[0])
             if submit_git_version in exist_git_version_list:
                 messages.add_message(request, messages.ERROR, "Git Commit(%s)已存在" % submit_git_version)
+                return redirect(reverse('dbaccess:submit_release'))
         
         # 将提交数据写入ProjectSubmitRecords
         try:
@@ -301,3 +302,47 @@ def db_publishes_list(request, git_commit=None):
         return render(request, 'dbaccess/publishes_list.html', locals())
     released_sub_pros = models.SubProjectPublishRecords.objects.all()
     return render(request, 'dbaccess/publishes_list.html', locals())
+
+
+# 子项目未发布的机器
+@login_required
+def list_hosts(request, sub_project, git_commit, published=None):
+    all_hosts = []
+    dbsp_res = models.DBSubProjects.objects.get(sub_project=sub_project).web_hosts.values_list("ip")
+    for ip in dbsp_res:
+        all_hosts.append(ip[0])
+    released_hosts = []
+    sppr_res = models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).get(git_commit=git_commit).web_hosts.values_list("ip")
+    for ip in sppr_res:
+        released_hosts.append(ip[0])
+    unreleased_hosts = list(set(all_hosts) - set(released_hosts))
+    unreleased_hosts.sort()
+    if published == "published":
+        return render(request, 'dbaccess/published_hosts.html', locals())
+    elif published == "unpublished":
+        return render(request, 'dbaccess/unpublished_hosts.html', locals())
+    else:
+        return HttpResponse("请求错误", status=400)
+    # return HttpResponse(unreleased_hosts)
+
+
+# 查看已发布子项目的日志
+@login_required
+def show_logs(request, sub_project, git_commit):
+    log_path = os.path.join(log_base_dir, sub_project, "release_%s.log" % git_commit)
+    if not os.path.isfile(log_path):
+        content = "没有日志"
+    else:
+        with open(log_path, 'r') as f:
+            content = f.read()
+    return render(request, 'dbaccess/show_published_logs.html', locals())
+
+
+# 查看子项目
+@login_required
+def show_sub_projects(request, project):
+    res = models.DBProjects.objects.get(project=project).sub_project.values_list("sub_project")
+    sub_projects = []
+    for item in res:
+        sub_projects.append(item[0])
+    return render(request, 'dbaccess/show_sub_projects.html', locals())

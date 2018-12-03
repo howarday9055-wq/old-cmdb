@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="{% static 'plugins/datatables/select.bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/semantic-ui/dist/semantic.min.css' %}">
 <link rel="stylesheet" href="{% static 'assets/custom.css' %}">
+<link rel="stylesheet" href="{% static 'layui/css/layui.css' %}">
 <style>
     button {
         width: 85px;
@@ -27,8 +28,8 @@
     <h1>已发布列表<small>DBAccess</small></h1>
     <ol class="breadcrumb header-home">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
-        <li><a href="{% url 'dbaccess:db_projects_list' %}">项目提交列表</a></li>
-        <li class="active">已发布列表</li>
+        <li><a href="{% url 'dbaccess:db_projects_list' %}">已提交项目列表</a></li>
+        <li class="active">已发布子项目列表</li>
     </ol>
 </section>
 
@@ -47,7 +48,7 @@
                             <th class="center aligned">发布的Git Commit</th>
                             <th class="center aligned">发布者</th>
                             <th class="center aligned">是否全量</th>
-                            <th class="center aligned">完成时间</th>
+                            <th class="center aligned">最近更新时间</th>
                             <th class="center aligned">操作</th>
                         </tr>
                         </thead>
@@ -56,25 +57,27 @@
                         <tr id="release_list">
                             <td class="center aligned">{{ release.parent_project }}</td>
                             <td class="center aligned">
-                                <label class="label label-primary">{{ release.sub_project }}</label>
+                                <label class="label label-primary sub-project">{{ release.sub_project }}</label>
                             </td>
                             <td class="center aligned">
-                                {% for web_host in release.web_hosts.all %}
-                                <label class="label label-primary">{{ web_host.ip }}</label>
-                                {% endfor %}
+                                <label class="label label-info show-published-hosts">点击查看</label>
                             </td>
-                            <td class="center aligned">{{ release.git_commit }}</td>
+                            <td class="center aligned git-commit">{{ release.git_commit }}</td>
                             <td class="center aligned">{{ release.publisher }}</td>
                             {% if release.if_finish %}
-                            <td class="center aligned">是</td>
+                            <td class="center aligned">
+                                <label class="label label-default">是</label>
+                            </td>
                             <td class="center aligned">{{ release.finish_time }}</td>
                             {% else %}
-                            <td class="center aligned">否</td>
-                            <td class="center aligned"></td>
+                            <td class="center aligned">
+                                <label class="label label-warning show-unpublished-hosts">否</label>
+                            </td>
+                            <td class="center aligned">{{ release.finish_time }}</td>
                             {% endif %}
                             <td class="center aligned">
                                 <a href="#">
-                                    <button class="btn btn-primary">查看日志</button>
+                                    <button class="btn btn-primary show-published-logs">查看日志</button>
                                 </a>
                             </td>
                         </tr>
@@ -91,6 +94,7 @@
 {% endblock %}
 
 {% block script %}
+<script src="{% static 'layui/layui.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#publish_table").DataTable({
@@ -118,6 +122,51 @@
                     "sLast": "最后一页"
                 }
             }
+        });
+
+        layui.use(['layer'], function(){
+            var layer = layui.layer;
+            // 查看已发布的机器
+            $(".show-published-hosts").on('click', function(){
+                var sub_project = $(this).closest("tr").find(".sub-project").text();
+                var git_commit = $(this).closest("tr").find(".git-commit").text();
+                layer.open({
+                    type: 2,
+                    title: "已发布的机器",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '500px'],
+                    content: '/dbaccess/list/published_hosts/' + sub_project + '/' + git_commit
+                });
+            });
+
+            // 查看未发布的机器
+            $(".show-unpublished-hosts").on('click', function(){
+                var sub_project = $(this).closest("tr").find(".sub-project").text();
+                var git_commit = $(this).closest("tr").find(".git-commit").text();
+                layer.open({
+                    type: 2,
+                    title: "未发布的机器",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '500px'],
+                    content: '/dbaccess/list/unpublished_hosts/' + sub_project + '/' + git_commit
+                });
+            });
+
+            // 查看日志
+            $(".show-published-logs").on('click', function(){
+                var sub_project = $(this).closest("tr").find(".sub-project").text();
+                var git_commit = $(this).closest("tr").find(".git-commit").text();
+                layer.open({
+                    type: 2,
+                    title: "查看日志",
+                    shade: 0.8,
+                    shadeClose: true,
+                    area: ['768px', '500px'],
+                    content: '/dbaccess/show/published_logs/' + sub_project + '/' + git_commit
+                });
+            });
         });
     });
 </script>
