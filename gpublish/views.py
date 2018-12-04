@@ -470,7 +470,7 @@ def partial_release(request, update_id):
         审核批注：%s
         灰度机器：%s""" % (sec_project, sec_version, publish_notes, review_notes, servers_section)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ['lvchen@ztgame.com', 'zhangronghua@ztgame.com', ]
         pro_ins = Project.objects.get(name=sec_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -625,7 +625,7 @@ def full_release(request, update_id):
         审核批注：%s
         全量机器：%s""" % (do_project, do_version, publish_notes, review_notes, servers_online)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = []
+        recipient_list = ['lvchen@ztgame.com', 'zhangronghua@ztgame.com', ]
         pro_ins = Project.objects.get(name=do_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():

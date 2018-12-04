@@ -821,7 +821,7 @@ def get_elk_data(request):
         return HttpResponse("OK")
 
 
-from tools.get_domain_ssl_info import get_ssl_info
+from tools.get_domain_ssl_info import get_ssl_info_v2
 from opstools.models import DomainSslInfo
 @login_required
 def show_domain_ssl_info(request):
@@ -834,7 +834,7 @@ def show_domain_ssl_info(request):
             domains_list.append(domain[0])
         for domain in domains_list:
             # 根据域名获取证书信息
-            ret_ssl_info = get_ssl_info(domain)
+            ret_ssl_info = get_ssl_info_v2(domain)
             if ret_ssl_info['RC'] == 0:
                 # 获取成功并更新证书到期时间
                 DomainSslInfo.objects.filter(domain_name=domain).update(
@@ -978,7 +978,7 @@ def update_domain_ssl_expiration_date():
     # 每天定时更新域名证书过期时间
     query_all = DomainSslInfo.objects.all()
     for item in query_all:
-        expiration_dict = get_ssl_info(item.domain_name)
+        expiration_dict = get_ssl_info_v2(item.domain_name)
         if expiration_dict['RC'] == 0:
             # 获取成功并更新证书到期时间
             DomainSslInfo.objects.filter(domain_name=item.domain_name).update(
