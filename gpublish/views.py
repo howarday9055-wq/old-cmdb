@@ -197,7 +197,7 @@ def submit_release(request):
         测试更新功能：%s
         请访问 %s 测试审核提交审核批注""" % (s_project, s_version, s_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = ["YDPTJSZ@ztgame.com", ]
+        recipient_list = []
         test_email_set = User.objects.values_list("email").filter(last_name="测试")  # 获取测试人员邮箱地址
         for test_email in test_email_set:
             recipient_list.append(test_email[0])
@@ -258,7 +258,7 @@ def test_review(request, project, version):
         审核批注：%s
         请访问 %s 线上发布执行发布任务""" % (review_project, review_version, publish_notes, review_notes, url)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = ["YDPTJSZ@ztgame.com", ]
+        recipient_list = []
         pro_ins = Project.objects.get(name=review_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -470,7 +470,7 @@ def partial_release(request, update_id):
         审核批注：%s
         灰度机器：%s""" % (sec_project, sec_version, publish_notes, review_notes, servers_section)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = ["YDPTJSZ@ztgame.com", ]
+        recipient_list = []
         pro_ins = Project.objects.get(name=sec_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
@@ -625,7 +625,7 @@ def full_release(request, update_id):
         审核批注：%s
         全量机器：%s""" % (do_project, do_version, publish_notes, review_notes, servers_online)
         from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
-        recipient_list = ["YDPTJSZ@ztgame.com", ]
+        recipient_list = []
         pro_ins = Project.objects.get(name=do_project)
         # 获取相关开发人员邮箱
         for dev in pro_ins.developer.all():
