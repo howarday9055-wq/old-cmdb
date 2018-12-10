@@ -13,6 +13,7 @@ from tools import allow_dbaccess_user, isValidDate
 import logging
 import os, subprocess, shutil
 from dbaccess.configs import *
+import time
 
 # Create your views here.
 
@@ -194,6 +195,7 @@ def release_details(request, project, git_commit):
                 # 启动服务
                 pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
                 # 检测服务
+                time.sleep(0.5)
                 pool_check_service_cmd_result = p.apply_async(remote_command, args=(host, check_service_cmd, 'GBK',))
 
                 pool_rsync_result_list.append(pool_rsync_result)
@@ -231,7 +233,7 @@ def release_details(request, project, git_commit):
                 stop_cmd_result = stop_cmd_res.get()
                 logger.info("停止服务")
                 logger.info(stop_cmd_result)
-                if stop_cmd_result['STDOUT'].strip() == str(1):
+                if stop_cmd_result['STDOUT'].strip() == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd_show)
                     logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
                 else:
