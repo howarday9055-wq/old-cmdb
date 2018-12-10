@@ -164,7 +164,7 @@ def release_details(request, project, git_commit):
             # 可执行二进制文件名称
             bin_name = sub_pro_ins.bin_name # ln -sf {bin_version} {bin_name}   允许bin_name、sub_project名称不一致
             # 停止服务操作命令
-            stop_cmd = 'killall -9 %s;sleep 0.1;ps -ef | grep %s | grep -v grep | wc -l' % (sub_project, sub_project)
+            stop_cmd = 'killall -9 %s;ps -ef | grep %s | grep -v grep | wc -l' % (sub_project, sub_project)
             stop_cmd_show = 'killall -9 %s' % sub_project
             # 软链接操作命令
             link_cmd = 'cd %s;ln -sf %s %s;test -L %s;echo $?' % (web_remote_dir, bin_version, bin_name, bin_name)
@@ -174,7 +174,8 @@ def release_details(request, project, git_commit):
             start_cmd_show = './%s -d' % sub_project
             # 服务检测
             check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
-            check_service_cmd = 'curl %s' % check_url
+            logger.info(check_url)
+            check_service_cmd = 'curl "%s"' % check_url
             # 创建进程池
             p = Pool(50)
             pool_rsync_result_list = []
@@ -251,10 +252,11 @@ def release_details(request, project, git_commit):
                 #
                 start_cmd_result = start_cmd_res.get()
                 check_service_result = check_service_cmd_res.get()
-                logger.info("启动服务")
+                logger.info("启动服务...")
                 logger.info(start_cmd_result)
                 logger.info("检测服务")
                 logger.info(check_service_result)
+                logger.warning(check_service_result['STDOUT'].split("|")[0])
                 if check_service_result['STDOUT'].split("|")[0] == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd_show)
                     logger.info("%s: %s...执行成功" % (start_cmd_result['HOST'], start_cmd))
