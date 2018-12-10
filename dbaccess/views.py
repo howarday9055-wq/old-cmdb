@@ -184,13 +184,13 @@ def release_details(request, project, git_commit):
                 pool_rsync_result = p.apply_async(rsync_distribute,
                                                   args=(sub_project_web_dir, sub_project, host, web_remote_base_dir, exclude_project_file,))
                 # 停止服务
-                pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd, 'utf-8',))
+                pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd, 'GBK',))
                 # 软链接
-                pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd, 'utf-8',))
+                pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd, 'GBK',))
                 # 启动服务
                 pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
                 # 检测服务
-                pool_check_service_cmd_result = p.apply_async(remote_command, args(host, check_service_cmd, 'utf-8'))
+                pool_check_service_cmd_result = p.apply_async(remote_command, args=(host, check_service_cmd, 'GBK',))
 
                 pool_rsync_result_list.append(pool_rsync_result)
                 pool_stop_cmd_result_list.append(pool_stop_cmd_result)
