@@ -207,12 +207,11 @@ def release_details(request, project, git_commit):
             rsync_host_result = ""  # 记录分发文件到机器的结果
             rsync_file_list = []  # 子项目文件分发详情
             remote_cmd_result = ''  # 远程执行命令的结果
-            for rsync_res, stop_cmd_res, link_cmd_res, start_cmd_res, check_service_cmd_res in zip(
+            for rsync_res, stop_cmd_res, link_cmd_res, start_cmd_res in zip(
                     pool_rsync_result_list,
                     pool_stop_cmd_result_list,
                     pool_link_cmd_result_list,
-                    pool_start_cmd_result_list,
-                    pool_check_service_cmd_result_list
+                    pool_start_cmd_result_list
             ):
                 #
                 rsync_result = rsync_res.get()  # 执行rsync_distribute返回的结果
