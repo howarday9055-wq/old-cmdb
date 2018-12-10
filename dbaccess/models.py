@@ -24,6 +24,7 @@ class DBSubProjects(models.Model):
     web_base_dir = models.CharField(max_length=256, verbose_name="子项目代码根目录", blank=True, null=True)
     web_hosts = models.ManyToManyField(DBHosts, verbose_name="项目机器IP", blank=True)
     command_list = models.CharField(max_length=256, verbose_name="执行命令列表", blank=True, null=True)
+    check_url = models.CharField(max_length=256, verbose_name="服务检测URL", blank=True, null=True)
 
     def __str__(self):
         return self.sub_project
@@ -42,6 +43,7 @@ class DBProjects(models.Model):
     description = models.CharField(max_length=256, verbose_name="项目简介", blank=True, null=True)
     operator = models.ManyToManyField(User, related_name='db_operator', verbose_name="运维负责人", blank=True)
     developer = models.ManyToManyField(User, related_name='db_developer', verbose_name="开发负责人", blank=True)
+
 
     def __str__(self):
         return self.project

@@ -164,42 +164,51 @@ def release_details(request, project, git_commit):
             # 可执行二进制文件名称
             bin_name = sub_pro_ins.bin_name # ln -sf {bin_version} {bin_name}   允许bin_name、sub_project名称不一致
             # 停止服务操作命令
-            stop_cmd = 'killall -9 %s' % sub_project
+            stop_cmd = 'killall -9 %s;ps -ef | grep %s | grep -v grep | wc -l' % (sub_project, sub_project)
             # 软链接操作命令
-            link_cmd = 'cd %s;ln -sf %s %s' % (web_remote_dir, bin_version, bin_name)
+            link_cmd = 'cd %s;ln -sf %s %s;test -L %s;echo $?' % (web_remote_dir, bin_version, bin_name, bin_name)
             # 启动服务操作命令
             start_cmd = 'cd %s;./%s -d' % (web_remote_dir, sub_project)
+            # 服务检测
+            check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
+            check_service_cmd = 'curl %s' % check_url
             # 创建进程池
             p = Pool(50)
             pool_rsync_result_list = []
             pool_stop_cmd_result_list = []
             pool_link_cmd_result_list = []
             pool_start_cmd_result_list = []
+            pool_check_service_cmd_result_list = []
             for host in web_hosts:
                 # 分发文件
                 pool_rsync_result = p.apply_async(rsync_distribute,
                                                   args=(sub_project_web_dir, sub_project, host, web_remote_base_dir, exclude_project_file,))
                 # 停止服务
-                pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd,))
+                pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd, 'utf-8',))
                 # 软链接
-                pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd,))
+                pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd, 'utf-8',))
                 # 启动服务
-                pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd,))
+                pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
+                # 检测服务
+                pool_check_service_cmd_result = p.apply_async(remote_command, args(host, check_service_cmd, 'utf-8'))
+
                 pool_rsync_result_list.append(pool_rsync_result)
                 pool_stop_cmd_result_list.append(pool_stop_cmd_result)
                 pool_link_cmd_result_list.append(pool_link_cmd_result)
                 pool_start_cmd_result_list.append(pool_start_cmd_result)
+                pool_check_service_cmd_result_list.append(pool_check_service_cmd_result)
             p.close()
             p.join()
 
             rsync_host_result = ""  # 记录分发文件到机器的结果
             rsync_file_list = []  # 子项目文件分发详情
             remote_cmd_result = ''  # 远程执行命令的结果
-            for rsync_res, stop_cmd_res, link_cmd_res, start_cmd_res in zip(
+            for rsync_res, stop_cmd_res, link_cmd_res, start_cmd_res, check_service_cmd_res in zip(
                     pool_rsync_result_list,
                     pool_stop_cmd_result_list,
                     pool_link_cmd_result_list,
-                    pool_start_cmd_result_list
+                    pool_start_cmd_result_list,
+                    pool_check_service_cmd_result_list
             ):
                 #
                 rsync_result = rsync_res.get()  # 执行rsync_distribute返回的结果
@@ -216,30 +225,31 @@ def release_details(request, project, git_commit):
                     logger.error(rsync_result['RESULT'])
                 #
                 stop_cmd_result = stop_cmd_res.get()
-                if stop_cmd_result['RC'] == 0:
+                if stop_cmd_result['STDOUT'] == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd)
                     logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['RETURN'])
-                    logger.error("%s: %s...执行失败...%s" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['RETURN']))
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['STDERR'])
+                    logger.error("%s: %s...执行失败...%s" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['STDERR']))
 
                 #
                 link_cmd_result = link_cmd_res.get()
-                if link_cmd_result['RC'] == 0:
+                if link_cmd_result['STDOUT'] == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (link_cmd_result['HOST'], link_cmd)
                     logger.info("%s: %s...执行成功" % (link_cmd_result['HOST'], link_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['RETURN'])
-                    logger.error("%s: %s...执行失败...%s" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['RETURN']))
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['STDERR'])
+                    logger.error("%s: %s...执行失败...%s" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['STDERR']))
 
                 #
                 start_cmd_result = start_cmd_res.get()
-                if start_cmd_result['RC'] == 0:
+                check_service_result = check_service_cmd_res.get()
+                if check_service_result['STDOUT'].split("|") == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd)
                     logger.info("%s: %s...执行成功" % (start_cmd_result['HOST'], start_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['RETURN'])
-                    logger.error("%s: %s...执行失败...%s" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['RETURN']))
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['STDERR'])
+                    logger.error("%s: %s...执行失败...%s" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['STDERR']))
 
             release_sub_project_result[sub_project]['rsync_file_list'] = rsync_file_list
             release_sub_project_result[sub_project]['rsync_host_result'] = rsync_host_result

@@ -14,18 +14,15 @@ def unzip_file(zip_file, target_dir):
         return {'RC': 1, 'RETURN': e}
 
 
-def remote_command(host, cmd):
+def remote_command(host, cmd, lang):
     try:
         client = OperaHost(host)
-        res = client.exec_command(cmd)
+        res = client.exec_command(cmd, lang=lang)
         client.close()
-        if res['RC'] == 0:
-            return {"HOST": host, "CMD": cmd, "RC": 0, "RETURN": res['RETURN']}
-        else:
-            return {"HOST": host, "CMD": cmd, "RC": 1, "RETURN": res['RETURN']}
+        return {'HOST': host, 'CMD': cmd, 'STDOUT': res['stdout'], 'STDERR': res['stderr']}
     except Exception as e:
         logger.error("连接%s异常：%s" % (host, e))
-        return {"HOST": host, "CMD": cmd, "RC": 1, "RETURN": str(e)}
+        return {"HOST": host, "CMD": cmd, 'STDOUT': '12345', 'STDERR': e}
 
 
 class OperaHost(object):
@@ -39,21 +36,12 @@ class OperaHost(object):
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
         self.ssh.connect(self.ip, username=self.user, key_filename=self._rsa, timeout=self.timeout)
 
-    def exec_command(self, cmd):
+    def exec_command(self, cmd, lang='utf-8'):
         stdin, stdout, stderr = self.ssh.exec_command(cmd, timeout=self.timeout)
         stdin.close()
-        res_stdout = stdout.readlines()
-        res_stderr = stderr.readlines()
-        if len(res_stderr) == 0:
-            return {
-                "RC": 0,
-                "RETURN": res_stdout
-            }
-        else:
-            return {
-                "RC": 1,
-                "RETURN": res_stderr
-            }
+        res_stdout = stdout.read().decode(lang)
+        res_stderr = stderr.read().decode(lang)
+        return {'stdout': res_stdout, 'stderr': res_stderr}
 
     def close(self):
         self.ssh.close()

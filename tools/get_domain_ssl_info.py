@@ -77,7 +77,7 @@ def get_ssl_info(hostname):
 
 
 if __name__ == "__main__":
-    hostname = "help.gamm.ztgame.com"
+    hostname = "qianjun-360.ztgame.com"
     # res = get_ssl_info(hostname)
     res = get_ssl_info_v2(hostname)
     import json

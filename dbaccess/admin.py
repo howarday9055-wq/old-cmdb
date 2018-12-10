@@ -14,7 +14,7 @@ class DBSubProjectsAdmin(admin.ModelAdmin):
         'description',
         'bin_name',
         'web_base_dir',
-        'command_list',
+        'check_url',
         'show_web_hosts'
     )
     search_fields = (
