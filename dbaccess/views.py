@@ -165,10 +165,13 @@ def release_details(request, project, git_commit):
             bin_name = sub_pro_ins.bin_name # ln -sf {bin_version} {bin_name}   允许bin_name、sub_project名称不一致
             # 停止服务操作命令
             stop_cmd = 'killall -9 %s;ps -ef | grep %s | grep -v grep | wc -l' % (sub_project, sub_project)
+            stop_cmd_show = 'killall -9 %s' % sub_project
             # 软链接操作命令
             link_cmd = 'cd %s;ln -sf %s %s;test -L %s;echo $?' % (web_remote_dir, bin_version, bin_name, bin_name)
+            link_cmd_show = 'ln -sf %s %s' % (bin_version, bin_name)
             # 启动服务操作命令
             start_cmd = 'cd %s;./%s -d' % (web_remote_dir, sub_project)
+            start_cmd_show = './%s -d' % sub_project
             # 服务检测
             check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
             check_service_cmd = 'curl %s' % check_url
@@ -225,30 +228,34 @@ def release_details(request, project, git_commit):
                     logger.error(rsync_result['RESULT'])
                 #
                 stop_cmd_result = stop_cmd_res.get()
-                if stop_cmd_result['STDOUT'] == str(0):
-                    remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd)
+                logging.info(stop_cmd_result)
+                if stop_cmd_result['STDOUT'].strip() == str(0):
+                    remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd_show)
                     logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['STDERR'])
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (stop_cmd_result['HOST'], stop_cmd_show, stop_cmd_result['STDERR'])
                     logger.error("%s: %s...执行失败...%s" % (stop_cmd_result['HOST'], stop_cmd, stop_cmd_result['STDERR']))
 
                 #
                 link_cmd_result = link_cmd_res.get()
-                if link_cmd_result['STDOUT'] == str(0):
-                    remote_cmd_result += "%s: %s...执行成功\n" % (link_cmd_result['HOST'], link_cmd)
+                logger.info(link_cmd_result)
+                if link_cmd_result['STDOUT'].strip() == str(0):
+                    remote_cmd_result += "%s: %s...执行成功\n" % (link_cmd_result['HOST'], link_cmd_show)
                     logger.info("%s: %s...执行成功" % (link_cmd_result['HOST'], link_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['STDERR'])
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (link_cmd_result['HOST'], link_cmd_show, link_cmd_result['STDERR'])
                     logger.error("%s: %s...执行失败...%s" % (link_cmd_result['HOST'], link_cmd, link_cmd_result['STDERR']))
 
                 #
                 start_cmd_result = start_cmd_res.get()
                 check_service_result = check_service_cmd_res.get()
-                if check_service_result['STDOUT'].split("|") == str(0):
-                    remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd)
+                logger.info(start_cmd_result)
+                logger.info(check_service_result)
+                if check_service_result['STDOUT'].split("|")[0] == str(0):
+                    remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd_show)
                     logger.info("%s: %s...执行成功" % (start_cmd_result['HOST'], start_cmd))
                 else:
-                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['STDERR'])
+                    remote_cmd_result += "%s: %s...执行失败...%s\n" % (start_cmd_result['HOST'], start_cmd_show, start_cmd_result['STDERR'])
                     logger.error("%s: %s...执行失败...%s" % (start_cmd_result['HOST'], start_cmd, start_cmd_result['STDERR']))
 
             release_sub_project_result[sub_project]['rsync_file_list'] = rsync_file_list
