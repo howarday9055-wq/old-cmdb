@@ -22,7 +22,7 @@ def remote_command(host, cmd, lang):
         return {'HOST': host, 'CMD': cmd, 'STDOUT': res['stdout'], 'STDERR': res['stderr']}
     except Exception as e:
         logger.error("连接%s异常：%s" % (host, e))
-        return {"HOST": host, "CMD": cmd, 'STDOUT': '12345', 'STDERR': e}
+        return {"HOST": host, "CMD": cmd, 'STDOUT': '54321', 'STDERR': e}
 
 
 class OperaHost(object):
