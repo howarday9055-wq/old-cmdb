@@ -170,12 +170,12 @@ def release_details(request, project, git_commit):
             link_cmd = 'cd %s;ln -sf %s %s;test -L %s;echo $?' % (web_remote_dir, bin_version, bin_name, bin_name)
             link_cmd_show = 'ln -sf %s %s' % (bin_version, bin_name)
             # 启动服务操作命令
-            start_cmd = 'cd %s;./%s -d' % (web_remote_dir, sub_project)
+            start_cmd = 'cd %s;./%s -d > /dev/null 2>&1' % (web_remote_dir, sub_project)
             start_cmd_show = './%s -d' % sub_project
             # 服务检测
             check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
-            logger.info(check_url)
             check_service_cmd = 'curl "%s"' % check_url
+            logger.info(check_service_cmd)
             # 创建进程池
             p = Pool(50)
             pool_rsync_result_list = []
@@ -231,7 +231,7 @@ def release_details(request, project, git_commit):
                 stop_cmd_result = stop_cmd_res.get()
                 logger.info("停止服务")
                 logger.info(stop_cmd_result)
-                if stop_cmd_result['STDOUT'].strip() == str(0):
+                if stop_cmd_result['STDOUT'].strip() == str(1):
                     remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd_show)
                     logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
                 else:

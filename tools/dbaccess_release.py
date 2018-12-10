@@ -31,7 +31,7 @@ class OperaHost(object):
         self.ip = ip
         self.user = 'root'
         self._rsa = '/root/.ssh/id_rsa'
-        self.timeout = 10
+        self.timeout = 30
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
         self.ssh.connect(self.ip, username=self.user, key_filename=self._rsa, timeout=self.timeout)
