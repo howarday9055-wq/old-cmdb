@@ -119,7 +119,6 @@
 <script src="{% static 'dbaccess/js/release_details.js' %}"></script>
 <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-validation/dist/jquery.validate.min.js' %}"></script>
-<script type="module" src="{% static 'dbaccess/js/release_detail_submit.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#release-details").validate({
@@ -150,7 +149,7 @@
                     showConfirmButton: true,
                     focusConfirm: false,
                     position: "top",
-                    confirmButtonText: '<h6 style="font-size:20px;">全量发布</h6>',
+                    confirmButtonText: '<h6 style="font-size:20px;">线上发布</h6>',
                     cancelButtonText: '<h6 style="font-size:20px;">取消发布</h6>'
                 }).then((result) => {
                     if(result.value){

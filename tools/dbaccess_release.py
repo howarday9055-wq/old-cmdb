@@ -36,12 +36,15 @@ class OperaHost(object):
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
         self.ssh.connect(self.ip, username=self.user, key_filename=self._rsa, timeout=self.timeout)
 
-    def exec_command(self, cmd, lang='utf-8'):
-        stdin, stdout, stderr = self.ssh.exec_command(cmd, timeout=self.timeout)
-        stdin.close()
-        res_stdout = stdout.read().decode(lang)
-        res_stderr = stderr.read().decode(lang)
-        return {'stdout': res_stdout, 'stderr': res_stderr}
+    def exec_command(self, cmd, lang='GBK'):
+        try:
+            stdin, stdout, stderr = self.ssh.exec_command(cmd, timeout=self.timeout)
+            stdin.close()
+            res_stdout = stdout.read().decode(lang)
+            res_stderr = stderr.read().decode(lang)
+            return {'stdout': res_stdout, 'stderr': res_stderr}
+        except Exception as e:
+            return {'stdout': '12345', 'stderr': e}
 
     def close(self):
         self.ssh.close()
