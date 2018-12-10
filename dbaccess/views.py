@@ -171,7 +171,7 @@ def release_details(request, project, git_commit):
             link_cmd = 'cd %s;ln -sf %s %s;test -L %s;echo $?' % (web_remote_dir, bin_version, bin_name, bin_name)
             link_cmd_show = 'ln -sf %s %s' % (bin_version, bin_name)
             # 启动服务操作命令
-            start_cmd = 'cd %s;./%s -d > /dev/null 2>&1' % (web_remote_dir, sub_project)
+            start_cmd = 'cd %s;./%s -d > /dev/null' % (web_remote_dir, sub_project)
             start_cmd_show = './%s -d' % sub_project
             # 服务检测
             check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
@@ -183,7 +183,7 @@ def release_details(request, project, git_commit):
             pool_stop_cmd_result_list = []
             pool_link_cmd_result_list = []
             pool_start_cmd_result_list = []
-            pool_check_service_cmd_result_list = []
+            # pool_check_service_cmd_result_list = []
             for host in web_hosts:
                 # 分发文件
                 pool_rsync_result = p.apply_async(rsync_distribute,
@@ -195,14 +195,12 @@ def release_details(request, project, git_commit):
                 # 启动服务
                 pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
                 # 检测服务
-                time.sleep(0.5)
-                pool_check_service_cmd_result = p.apply_async(remote_command, args=(host, check_service_cmd, 'GBK',))
+                # pool_check_service_cmd_result = remote_command(host, check_service_cmd, 'GBK')
 
                 pool_rsync_result_list.append(pool_rsync_result)
                 pool_stop_cmd_result_list.append(pool_stop_cmd_result)
                 pool_link_cmd_result_list.append(pool_link_cmd_result)
                 pool_start_cmd_result_list.append(pool_start_cmd_result)
-                pool_check_service_cmd_result_list.append(pool_check_service_cmd_result)
             p.close()
             p.join()
 
@@ -253,13 +251,14 @@ def release_details(request, project, git_commit):
 
                 #
                 start_cmd_result = start_cmd_res.get()
-                check_service_result = check_service_cmd_res.get()
+                # check_service_result = check_service_cmd_res.get()
                 logger.info("启动服务...")
                 logger.info(start_cmd_result)
                 logger.info("检测服务")
-                logger.info(check_service_result)
-                logger.warning(check_service_result['STDOUT'].split("|")[0])
-                if check_service_result['STDOUT'].split("|")[0] == str(0):
+                # logger.info(check_service_result)
+                # logger.warning(check_service_result['STDOUT'].split("|")[0])
+                # if check_service_result['STDOUT'].split("|")[0] == str(0):
+                if start_cmd_result['STDERR'].strip():
                     remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd_show)
                     logger.info("%s: %s...执行成功" % (start_cmd_result['HOST'], start_cmd))
                 else:
