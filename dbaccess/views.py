@@ -228,7 +228,8 @@ def release_details(request, project, git_commit):
                     logger.error(rsync_result['RESULT'])
                 #
                 stop_cmd_result = stop_cmd_res.get()
-                logging.info(stop_cmd_result)
+                logger.info("停止服务")
+                logger.info(stop_cmd_result)
                 if stop_cmd_result['STDOUT'].strip() == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (stop_cmd_result['HOST'], stop_cmd_show)
                     logger.info("%s: %s...执行成功" % (stop_cmd_result['HOST'], stop_cmd))
@@ -238,6 +239,7 @@ def release_details(request, project, git_commit):
 
                 #
                 link_cmd_result = link_cmd_res.get()
+                logger.info("软链接二进制文件")
                 logger.info(link_cmd_result)
                 if link_cmd_result['STDOUT'].strip() == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (link_cmd_result['HOST'], link_cmd_show)
@@ -249,7 +251,9 @@ def release_details(request, project, git_commit):
                 #
                 start_cmd_result = start_cmd_res.get()
                 check_service_result = check_service_cmd_res.get()
+                logger.info("启动服务")
                 logger.info(start_cmd_result)
+                logger.info("检测服务")
                 logger.info(check_service_result)
                 if check_service_result['STDOUT'].split("|")[0] == str(0):
                     remote_cmd_result += "%s: %s...执行成功\n" % (start_cmd_result['HOST'], start_cmd_show)
