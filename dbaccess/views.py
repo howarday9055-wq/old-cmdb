@@ -174,12 +174,12 @@ def release_details(request, project, git_commit):
             check_url = models.DBSubProjects.objects.get(sub_project=sub_project).check_url
             start_cmd = 'sh /etc/init.d/start_dbaccessserver.sh %s "%s"' % (sub_project, check_url)
             start_cmd_show = './%s -d' % sub_project
-            # 创建进程池
-            p = Pool(50)
+
             pool_rsync_result_list = []
             pool_stop_cmd_result_list = []
             pool_link_cmd_result_list = []
             pool_start_cmd_result_list = []
+            p = Pool(50)    # 创建进程池，多进程分发文件，停止服务，做软链接
             for host in web_hosts:
                 # 分发文件
                 pool_rsync_result = p.apply_async(rsync_distribute,
@@ -188,15 +188,21 @@ def release_details(request, project, git_commit):
                 pool_stop_cmd_result = p.apply_async(remote_command, args=(host, stop_cmd, 'GBK',))
                 # 软链接
                 pool_link_cmd_result = p.apply_async(remote_command, args=(host, link_cmd, 'GBK',))
-                # 启动服务
-                pool_start_cmd_result = p.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
 
                 pool_rsync_result_list.append(pool_rsync_result)
                 pool_stop_cmd_result_list.append(pool_stop_cmd_result)
                 pool_link_cmd_result_list.append(pool_link_cmd_result)
-                pool_start_cmd_result_list.append(pool_start_cmd_result)
             p.close()
             p.join()
+
+            p2 = Pool(50)   # 创建进程池，多进程启动服务
+            for host in web_hosts:
+                # 启动服务
+                pool_start_cmd_result = p2.apply_async(remote_command, args=(host, start_cmd, 'GBK',))
+
+                pool_start_cmd_result_list.append(pool_start_cmd_result)
+            p2.close()
+            p2.join()
 
             rsync_host_result = ""  # 记录分发文件到机器的结果
             rsync_file_list = []  # 子项目文件分发详情
