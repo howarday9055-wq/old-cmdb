@@ -27,15 +27,15 @@ class ExecutePlaybook(object):
 
     def parse_extra_vars(self):
         self.logger.info("提供的变量：")
-        self.logger.info("\n" + self._extra_vars)
-        if self._extra_vars and '\r\n' in self._extra_vars:
-            extra_vars = " ".join(self._extra_vars.split("\r\n"))
+        self.logger.info(self._extra_vars)
+        if self._extra_vars:
+            extra_vars = " ".join(self._extra_vars.split(","))
             self.logger.info("提供的变量符合语法")
             return (0, extra_vars)
         elif " " in self._extra_vars:
             self.logger.error("提供的变量不符合语法")
             return (1, "%s不合规" % self._extra_vars)
-        elif not self._extra_vars:
+        else:
             self.logger.info("未提供变量")
             return (0, self._extra_vars)
 
