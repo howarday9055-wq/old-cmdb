@@ -153,6 +153,17 @@ def release_details(request, project, git_commit):
         release_sub_project_result = defaultdict(dict)
         #
         for sub_project in sub_projects:
+            # 该项目的机器
+            all_hosts_of_sub_project = []
+            query_web_hosts_all = models.DBSubProjects.objects.get(sub_project=sub_project).web_hosts.values_list("ip")
+            for host in query_web_hosts_all:
+                all_hosts_of_sub_project.append(host[0])
+            to_released_hosts = []
+            # 提交的机器web_hosts中属于该项目的机器
+            for host in web_hosts:
+                if host in all_hosts_of_sub_project:
+                    to_released_hosts.append(host)
+            logger.info("项目%s本次发布的机器有：%s" % (sub_project, to_released_hosts))
             # 将project目录名备份成sub_project
             sub_project_web_dir = os.path.join(web_local_dir, date_version, sub_project)
             os.system("rm -rf %s" % sub_project_web_dir)
@@ -180,7 +191,7 @@ def release_details(request, project, git_commit):
             pool_link_cmd_result_list = []
             pool_start_cmd_result_list = []
             p = Pool(50)    # 创建进程池，多进程分发文件，停止服务，做软链接
-            for host in web_hosts:
+            for host in to_released_hosts:
                 # 分发文件
                 pool_rsync_result = p.apply_async(rsync_distribute,
                                                   args=(sub_project_web_dir, sub_project, host, web_remote_base_dir, exclude_project_file,))
@@ -290,17 +301,15 @@ def release_details(request, project, git_commit):
                 logger.error("更新发布日志、已发布机器...失败，原因：%s" % e)
 
             # 比对该子项目所有机器是否发布完成
-            all_hosts = []
-            query_web_hosts_all = models.DBSubProjects.objects.get(sub_project=sub_project).web_hosts.values_list("ip")
-            for host in query_web_hosts_all:
-                all_hosts.append(host[0])
+            # 该项目已经发布的机器
             all_released_hosts = []
             query_ins = models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).get(git_commit=git_version)
             query_released_web_hosts_all = query_ins.web_hosts.values_list("ip")
             for host in query_released_web_hosts_all:
                 all_released_hosts.append(host[0])
-            if set(all_hosts) == set(all_released_hosts):
+            if set(all_hosts_of_sub_project) == set(all_released_hosts):
                 logger.info("子项目：%s, 所有机器发布完成" % sub_project)
+                logger.info(all_released_hosts)
                 models.SubProjectPublishRecords.objects.filter(sub_project=sub_project).filter(git_commit=git_version).update(
                     if_finish=True
                 )
