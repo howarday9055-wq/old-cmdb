@@ -170,10 +170,10 @@ def edit_asset(request, pri_ip):
         try:
             if "centos" in os_type.lower():
                 os_release = re.search("centos", os_type, re.I).group() + " " + \
-                             re.search("\d\S\d{1,2}", os_type).group()
+                             re.search("\d\S*\d*", os_type).group()
             elif "red hat" in os_type.lower():
                 os_release = re.search("red hat", os_type, re.I).group() + " " + \
-                             re.search("\d\S\d{1,2}", os_type).group()
+                             re.search("\d\S*\d*", os_type).group()
 
             else:
                 os_release = os_type
