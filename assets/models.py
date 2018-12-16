@@ -26,14 +26,14 @@ class Asset(models.Model):
 
     asset_type = models.CharField(choices=asset_type_choice, max_length=64, default="pm", verbose_name="资产类型")
     hostname = models.CharField(max_length=64, unique=True, verbose_name="主机名")     # 唯一性
-    sn = models.CharField(max_length=128, unique=True, verbose_name="资产序列号")    # 唯一性
+    sn = models.CharField(max_length=128, verbose_name="资产序列号", blank=True, null=True)
     status = models.SmallIntegerField(choices=asset_status_choice, default=0, verbose_name="设备状态")
     os_type = models.CharField(max_length=64, verbose_name="操作系统")
     idc = models.ForeignKey('IDC', verbose_name="所在机房", null=True, blank=True, on_delete=models.SET_NULL)
 
     # public_ip = models.GenericIPAddressField(verbose_name="公网IP", null=True, blank=True)
     public_ip = models.CharField(max_length=64, verbose_name="公网IP", null=True, blank=True)
-    private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", unique=True)    # 唯一性
+    private_ip1 = models.GenericIPAddressField(verbose_name="内网IP", null=True, blank=True)
     private_ip2 = models.GenericIPAddressField(verbose_name="内网IP_2", null=True, blank=True)
     private_ip3 = models.GenericIPAddressField(verbose_name="内网IP_3", null=True, blank=True)
 

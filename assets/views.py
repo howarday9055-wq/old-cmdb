@@ -225,49 +225,98 @@ def delete_asset(request, pri_ip):
 
 def autoadd(request):
     if request.method == "POST":
-        asset_data = request.POST.get('asset_data')
-        data = json.loads(asset_data)
-        if not data:
-            return HttpResponse("没有数据！")
-        if not issubclass(dict, type(data)):
-            return HttpResponse("数据必须为字典格式！")
-        sn = data.get('sn', None)
+        data = eval(request.body.decode())
 
-        # print(real_private_ip1, real_private_ip2, real_private_ip3)
-        if sn:
+        logger.info("增加资产，POST数据：\n%s" % data)
+        hostname = data.get('hostname', None)
+
+        if hostname:
+            public_ip = data.get('public_ip')
+            if len(public_ip) >= 1:
+                public_ip = public_ip[0]
+            else:
+                public_ip = None
+
+            private_ip = data.get('private_ip')
+            if len(private_ip) == 1:
+                idc1, private_ip1 = private_ip[0]
+                idc2, private_ip2 = ('其它机房', '0.0.0.0')
+                idc3, private_ip3 = ('其它机房', '0.0.0.0')
+            elif len(private_ip) == 2:
+                idc1, private_ip1 = private_ip[0]
+                idc2, private_ip2 = private_ip[1]
+                idc3, private_ip3 = ('其它机房', '0.0.0.0')
+            elif len(private_ip) >= 3:
+                idc1, private_ip1 = private_ip[0]
+                idc2, private_ip2 = private_ip[1]
+                idc3, private_ip3 = private_ip[2]
+            else:
+                idc1, private_ip1 = ('其它机房', '0.0.0.0')
+                idc2, private_ip2 = ('其它机房', '0.0.0.0')
+                idc3, private_ip3 = ('其它机房', '0.0.0.0')
             try:
-                # 增加数据
-                a = models.Asset(
-                    sn=sn,
-                    asset_type=data.get("asset_type", None),
-                    hostname=data.get("hostname", None),
-                    status=0,
-                    os_type=data.get("os_type", None),
-                    private_ip1=data.get("private_ip", None)[0],
-                    cpu=data.get("cpu", None),
-                    memory=data.get("memory", None),
-                    disk=data.get("disk", None)
+                idc = models.IDC.objects.get(name=idc1)
+            except:
+                idc1 = '其它机房'
+                idc = models.IDC.objects.get(name=idc1)
+            try:
+                # 更新或增加资产
+                obj, created = models.Asset.objects.update_or_create(
+                    hostname=hostname,
+                    defaults={
+                        'sn': data.get('sn', None),
+                        'asset_type': data.get('asset_type', None),
+                        'status': 0,
+                        'os_type': data.get('os_type', None),
+                        'public_ip': public_ip,
+                        'private_ip1': private_ip1,
+                        'private_ip2': private_ip2,
+                        'private_ip3': private_ip3,
+                        'idc': idc,
+                        'cpu': data.get('cpu', None),
+                        'memory': data.get('memory', None),
+                        'disk': data.get('disk', None)
+                    }
                 )
-                a.save()
-                return HttpResponse("资产数据已添加！")
+                if created:
+                    return HttpResponse("资产数据已添加！")
+                else:
+                    return HttpResponse("资产数据已更新！")
             except Exception as e:
-                return HttpResponse(e)
+                return HttpResponse("资产数据添加出错：%s" % e)
         else:
-            return HttpResponse("没有资产sn序列号，请检查数据！")
+            return HttpResponse("资产主机名hostname为空，请检查数据！")
 
 
 def assets_exception_report(request):
-    except_assets = models.Asset.objects.filter(status=2)
-    except_assets_ip_raw = models.Asset.objects.values_list("private_ip1").filter(status=2)
-    except_assets_ip = []
-    for ip in except_assets_ip_raw:
-        except_assets_ip.append(ip[0])
-    subject = "连不上的资产主机"
+
+    import paramiko
+    import socket
+
+    def check_connectivity(ip, timeout=5):
+        username = 'root'
+        auth_file = '/root/.ssh/id_rsa'
+        ssh = paramiko.SSHClient()
+        ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
+        try:
+            ssh.connect(ip, username=username, key_filename=auth_file, timeout=timeout)
+        except socket.timeout as e:
+            return (1, str(e))
+        else:
+            ssh.close()
+            return (0, 'OK')
+
+    no_connect_ip_list = []
+    all_queries = models.Asset.objects.all()
+    for item in all_queries:
+        if check_connectivity(item.private_ip1)[0] == 1:
+            no_connect_ip_list.append((item.private_ip1, item.idc.name))
+
+    subject = "资产主机与172.28.161.150/172.28.172.109不通"
     message = "\n".join(except_assets_ip)
     from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
     recipient_list = []
-    users = User.objects.filter(groups__name="运维")
-    users_email = users.values_list("email")
+    users_email = User.objects.filter(groups__name="运维").values_list('email')
     for email in users_email:
         recipient_list.append(email[0])
     html_message = loader.render_to_string("email/assets_exception.html", locals())
@@ -279,4 +328,5 @@ def assets_exception_report(request):
         logger.info("发邮件通知运维负责人...成功")
     except Exception as e:
         logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
-    return HttpResponse(message)
+
+    return HttpResponse("OK")

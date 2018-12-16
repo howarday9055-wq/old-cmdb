@@ -17,13 +17,13 @@
             </tr>
             </thead>
             <tbody>
-            {% for asset in except_assets %}
+            {% for asset in no_connect_ip_list %}
             <tr>
-                <td>{{ asset.private_ip1 }}</td>
-                <td>{{ asset.idc|default:"-" }}</td>
+                <td>{{ asset[0] }}</td>
+                <td>{{ asset[1] }}</td>
             </tr>
             {% empty %}
-            <tr>没有数据！</tr>
+            <tr><td></td>没有数据！</td></tr>
             {% endfor %}
             </tbody>
         </table>
