@@ -60,7 +60,8 @@
                                 <label class="label label-primary sub-project">{{ release.sub_project }}</label>
                             </td>
                             <td class="center aligned">
-                                <label class="label label-info show-published-hosts">点击查看</label>
+                                <label class="label label-info show-published-hosts"
+                                       data-url="{% url 'dbaccess:list_hosts' 'published' release.sub_project release.git_commit %}">点击查看</label>
                             </td>
                             <td class="center aligned git-commit">{{ release.git_commit }}</td>
                             <td class="center aligned">{{ release.publisher }}</td>
@@ -71,7 +72,8 @@
                             <td class="center aligned">{{ release.finish_time }}</td>
                             {% else %}
                             <td class="center aligned">
-                                <label class="label label-warning show-unpublished-hosts" title="点击查看未发布机器">否</label>
+                                <label class="label label-warning" id="show-unpublished-hosts"
+                                       data-url="{% url 'dbaccess:list_hosts' 'unpublished' release.sub_project release.git_commit %}" title="点击查看未发布机器">否</label>
                             </td>
                             <td class="center aligned">{{ release.finish_time }}</td>
                             {% endif %}
@@ -95,6 +97,54 @@
 
 {% block script %}
 <script src="{% static 'layui/layui.js' %}"></script>
+<script>
+    <!--点击事件如果写在layui.use内, 表格分页第一页外的点击事件都不生效(BUG记录)-->
+    layui.use(['layer', 'form'], function () {
+        var layer = layui.layer,
+            form = layui.form;
+    });
+    $(document).ready(function(){
+        // 查看已发布的机器
+        $(".show-published-hosts").on('click', function(){
+            var get_published_url = $(this).attr('data-url');
+            layer.open({
+                type: 2,
+                title: "已发布的机器",
+                shade: 0.8,
+                shadeClose: true,
+                area: ['768px', '500px'],
+                content: get_published_url
+            });
+        });
+
+        // 查看未发布的机器
+        $("label#show-unpublished-hosts").on('click', function(){
+            var get_unpublished_url = $(this).attr('data-url');
+            layer.open({
+                type: 2,
+                title: "未发布的机器",
+                shade: 0.8,
+                shadeClose: true,
+                area: ['768px', '500px'],
+                content: get_unpublished_url
+            });
+        });
+
+        // 查看日志
+        $(".show-published-logs").on('click', function(){
+            var sub_project = $(this).closest("tr").find(".sub-project").text();
+            var git_commit = $(this).closest("tr").find(".git-commit").text();
+            layer.open({
+                type: 2,
+                title: "查看日志",
+                shade: 0.8,
+                shadeClose: true,
+                area: ['768px', '500px'],
+                content: '/dbaccess/show/published_logs/' + sub_project + '/' + git_commit
+            });
+        });
+    });
+</script>
 <script>
     $(document).ready(function () {
         $("#publish_table").DataTable({
@@ -122,51 +172,6 @@
                     "sLast": "最后一页"
                 }
             }
-        });
-
-        layui.use(['layer'], function(){
-            var layer = layui.layer;
-            // 查看已发布的机器
-            $(".show-published-hosts").on('click', function(){
-                var sub_project = $(this).closest("tr").find(".sub-project").text();
-                var git_commit = $(this).closest("tr").find(".git-commit").text();
-                layer.open({
-                    type: 2,
-                    title: "已发布的机器",
-                    shade: 0.8,
-                    shadeClose: true,
-                    area: ['768px', '500px'],
-                    content: '/dbaccess/list/published_hosts/' + sub_project + '/' + git_commit
-                });
-            });
-
-            // 查看未发布的机器
-            $(".show-unpublished-hosts").on('click', function(){
-                var sub_project = $(this).closest("tr").find(".sub-project").text();
-                var git_commit = $(this).closest("tr").find(".git-commit").text();
-                layer.open({
-                    type: 2,
-                    title: "未发布的机器",
-                    shade: 0.8,
-                    shadeClose: true,
-                    area: ['768px', '500px'],
-                    content: '/dbaccess/list/unpublished_hosts/' + sub_project + '/' + git_commit
-                });
-            });
-
-            // 查看日志
-            $(".show-published-logs").on('click', function(){
-                var sub_project = $(this).closest("tr").find(".sub-project").text();
-                var git_commit = $(this).closest("tr").find(".git-commit").text();
-                layer.open({
-                    type: 2,
-                    title: "查看日志",
-                    shade: 0.8,
-                    shadeClose: true,
-                    area: ['768px', '500px'],
-                    content: '/dbaccess/show/published_logs/' + sub_project + '/' + git_commit
-                });
-            });
         });
     });
 </script>

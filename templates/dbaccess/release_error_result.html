@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}发布结果{% endblock %}
+
+{% block css %}
+<style>
+    p,table {
+        margin-left: 25%;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<section class="content-header header-section">
+    <h1>发布结果<small>DBAccess</small></h1>
+    <ol class="breadcrumb header-home">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i>主页</a></li>
+        <li><a href="{% url 'dbaccess:db_publishes_list' git_version %}">已发布子项目列表</a></li>
+        <li class="active">发布结果</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <div class="box-title">线上发布结果</div>
+                </div> <!-- /.box-header -->
+
+                <div class="box-body">
+                    <table class="display table table-hover" style="width:50%;">
+                        <tr>
+                            <td><b>发布项目</b></td>
+                            <td>{{ project }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Git Commit</b></td>
+                            <td>{{ git_version }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>代码日期版本</b></td>
+                            <td>{{ date_version }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>二进制版本</b></td>
+                            <td>{{ bin_version }}</td>
+                        </tr>
+                    </table>
+                </div> <!-- /.box-body -->
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            {% for item in sub_projects %}
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <div class="box-title">{{ item }}</div>
+                </div>
+                <div class="box-body">
+                    <h4>本次提交的机器{{ web_hosts }}都不属于{{ item }}项目</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+
+</script>
+{% endblock %}
