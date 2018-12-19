@@ -318,4 +318,6 @@ CRONJOBS = [
     ('05 10 * * *', 'opstools.views.domain_ssl_expire_notice'),
     # 每天05:05执行
     ('05 05 * * *', 'opstools.views.update_domain_ssl_expiration_date'),
+    # 每天03:30执行
+    ('30 10 * * *', 'assets.views.assets_exception_report'),
 ]

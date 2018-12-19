@@ -323,32 +323,34 @@ def autoadd(request):
             return HttpResponse("资产主机名hostname为空，请检查数据！")
 
 
-def assets_exception_report(request):
+import paramiko
+from multiprocessing import Pool
 
-    import paramiko
-    import socket
-    from multiprocessing import Pool
 
-    def check_connectivity(ip, timeout=5):
-        username = 'root'
-        auth_file = '/root/.ssh/id_rsa'
-        ssh = paramiko.SSHClient()
-        ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
-        try:
-            ssh.connect(ip, username=username, key_filename=auth_file, timeout=timeout)
-        except socket.timeout as e:
-            return {
-                "RC": 1,
-                "MSG": str(e),
-                "IP": ip
-            }
-        else:
-            ssh.close()
-            return {
-                "RC": 0,
-                "MSG": "OK",
-                "IP": ip
-            }
+def check_connectivity(ip, timeout=5):
+    username = 'root'
+    auth_file = '/root/.ssh/id_rsa'
+    ssh = paramiko.SSHClient()
+    ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy)
+    try:
+        ssh.connect(ip, username=username, key_filename=auth_file, timeout=timeout)
+    except Exception as e:
+        return {
+            "RC": 1,
+            "MSG": str(e),
+            "IP": ip
+        }
+    else:
+        ssh.close()
+        return {
+            "RC": 0,
+            "MSG": "OK",
+            "IP": ip
+        }
+
+
+def assets_exception_report():
+    # 统计CMDB无法连接的资产，并发邮件通知
 
     no_connect_ip_list = []
     all_queries = models.Asset.objects.values_list('private_ip1')
@@ -364,19 +366,21 @@ def assets_exception_report(request):
     p.close()
     p.join()
 
-    for item in pool_apply_async_list:
-        check_result = item.get()
+    for apply_result in pool_apply_async_list:
+        print(apply_result)
+        check_result = apply_result.get()
         if check_result['RC'] == 1:
-            no_connect_ip_list.append(check_result['IP'])
+            idc_name = models.Asset.objects.get(private_ip1=check_result['IP']).idc.name
+            no_connect_ip_list.append([check_result['IP'], idc_name])
 
     subject = "资产主机与172.28.161.150/172.28.172.109不通"
-    message = "\n".join(except_assets_ip)
+    message = json.dumps(no_connect_ip_list)
     from_email = "GiantAutoOps发布系统 <GiantAutoOps@ztgame.com>"
     recipient_list = []
     users_email = User.objects.filter(groups__name="运维").values_list('email')
     for email in users_email:
         recipient_list.append(email[0])
-    recipient_list = ['dengchao@ztgame.com', ]
+    # recipient_list = ['dengchao@ztgame.com', ]
     html_message = loader.render_to_string("email/assets_exception.html", locals())
 
     try:
@@ -387,4 +391,3 @@ def assets_exception_report(request):
     except Exception as e:
         logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
 
-    return HttpResponse("OK")
