@@ -7,7 +7,8 @@
     <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.css' %}">
-    <link rel="stylesheet" href="{% static 'plugins/jquery-multi-select/css/multi-select.css' %}">
+    <!--<link rel="stylesheet" href="{% static 'plugins/jquery-multi-select/css/multi-select.css' %}">-->
+    <link rel="stylesheet" href="{% static 'gpublish/jquery-multi-select/css/multi-select.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/font-awesome/css/font-awesome.min.css' %}">
     <style>
         input.search-input{
@@ -152,7 +153,7 @@
 <script src="{% static 'plugins/jquery-validation/dist/localization/messages_zh.js' %}"></script>
 <script src="{% static 'plugins/fancybox-3.3.5/dist/jquery.fancybox.min.js' %}"></script>
 <script src="{% static 'plugins/jquery-multi-select/js/jquery.multi-select.js' %}"></script>
-<script src="{% static 'plugins/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
+<script src="{% static 'gpublish/jquery-multi-select/js/jquery.quicksearch.js' %}"></script>
 <script>
     $(document).ready(function () {
         $("#id_project_name").multiSelect({
@@ -269,10 +270,10 @@
                     data: $(form).serialize(),
                     success: function(result){
                         swal({
-                            title: "新增资产成功",
+                            title: result['message'],
                             html:
-                            '<p>资产序列号: ' + result["sn"] + '</p>' +
-                            '<p>资产管理IP: ' + result["ip"] + '</p>',
+                            '<p>资产主机名: ' + result["hostname"] + '</p>' +
+                            '<p>资产IP: ' + result["ip"] + '</p>',
                             heightAuto: false,
                             type: "success",
                             confirmButtonText: "确认",

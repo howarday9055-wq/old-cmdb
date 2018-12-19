@@ -7,7 +7,7 @@
     <script src="{% static 'plugins/sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'plugins/sweetalert2/dist/sweetalert2.min.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/layui/css/layui.css' %}">
-    <link rel="stylesheet" href="{% static 'plugins/jquery-multi-select/css/multi-select.css' %}">
+    <link rel="stylesheet" href="{% static 'gpublish/jquery-multi-select/css/multi-select.css' %}">
     <link rel="stylesheet" href="{% static 'plugins/font-awesome/css/font-awesome.min.css' %}">
     <style>
         input.search-input{
@@ -308,10 +308,10 @@
                     data: $(form).serialize(),
                     success: function(result){
                         swal({
-                            title: "更新资产成功",
+                            title: result['message'],
                             html:
-                            '<p>资产序列号: ' + result["sn"] + '</p>' +
-                            '<p>资产管理IP: ' + result["ip"] + '</p>',
+                            '<p>资产主机名: ' + result["hostname"] + '</p>' +
+                            '<p>资产IP: ' + result["ip"] + '</p>',
                             heightAuto: false,
                             type: "success",
                             confirmButtonText: "确认",

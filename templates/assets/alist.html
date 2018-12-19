@@ -79,7 +79,7 @@
                             <!--</td>-->
                             <td class="text-center">{{ asset.os_type }}</td>
                             <td class="text-center">{{ asset.idc|default:"-" }}</td>
-                            <td class="text-center">{{ asset.public_ip|default_if_none:"-"}}</td>
+                            <td class="text-center">{{ asset.public_ip|default:"-"}}</td>
                             <td class="text-center private-ip">{{ asset.private_ip1 }}</td>
                             <td class="text-center">{{ asset.cpu }} 核</td>
                             <td class="text-center">{{ asset.memory }}G</td>
@@ -232,7 +232,7 @@
         // 删除
         $("button.del_asset").on('click', function () {
             var tr_obj = $("tbody tr.selected");
-            var pri_ip = table.row(tr_obj).data()["6"];
+            var pri_ip = table.row(tr_obj).data()["5"];
             event.preventDefault();
             // 这一步是多余的，mark下此插件的继承
             const swalWithBootstrapButtons = swal.mixin({

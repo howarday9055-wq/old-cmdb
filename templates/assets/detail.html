@@ -98,10 +98,10 @@
                 <tbody>
                     <tr>
                         <td>{{ asset.idc|default:"-" }}</td>
-                        <td>{{ asset.public_ip }}</td>
-                        <td>{{ asset.private_ip1 }}</td>
-                        <td>{{ asset.private_ip2 }}</td>
-                        <td>{{ asset.private_ip3 }}</td>
+                        <td>{{ asset.public_ip|default:"-" }}</td>
+                        <td>{{ asset.private_ip1|default:"-" }}</td>
+                        <td>{{ asset.private_ip2|default:"-" }}</td>
+                        <td>{{ asset.private_ip3|default:"-" }}</td>
                     </tr>
                 </tbody>
             </table>

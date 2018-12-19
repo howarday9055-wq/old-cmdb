@@ -69,20 +69,26 @@ def add_asset(request):
         logger.info("提交数据有：")
         logger.info(request.POST)
 
-        asset_type = request.POST.get("asset_type", "")
-        hostname = request.POST.get("hostname", "")
-        sn = request.POST.get("sn", "")
-        status = request.POST.get("status", "")
-        os_type = request.POST.get("os_type", "")
-        idc = request.POST.get("idc", "")
-        public_ip = request.POST.get("public_ip", "")
-        private_ip1 = request.POST.get("private_ip1", "")
-        private_ip2 = request.POST.get("private_ip2", "")
-        private_ip3 = request.POST.get("private_ip3", "")
-        cpu = request.POST.get("cpu", "")
-        memory = request.POST.get("memory", "")
-        disk = request.POST.get("disk", "")
+        asset_type = request.POST.get("asset_type").strip()
+        hostname = request.POST.get("hostname").strip()
+        sn = request.POST.get("sn").strip()
+        status = request.POST.get("status")
+        os_type = request.POST.get("os_type").strip()
+        idc = request.POST.get("idc")
+        public_ip = request.POST.get("public_ip").strip()
+        private_ip1 = request.POST.get("private_ip1").strip()
+        private_ip2 = request.POST.get("private_ip2").strip()
+        private_ip3 = request.POST.get("private_ip3").strip()
+        cpu = request.POST.get("cpu").strip()
+        memory = request.POST.get("memory").strip()
+        disk = request.POST.get("disk").strip()
         project_list = request.POST.getlist("project_name")
+
+        msg_dict = {
+            "message": "",
+            "hostname": hostname,
+            "ip": private_ip1
+        }
 
         # 数据修整
         try:
@@ -96,44 +102,37 @@ def add_asset(request):
             else:
                 os_release = os_type
         except Exception as e:
-            logger.error("主机名修改指定格式出错, 原因：%s" % e)
+            message = "系统版本%s不符合要求, 原因：%s" % (os_type, e)
+            msg_dict['message'] = message
+            return JsonResponse(msg_dict)
 
-        asset_set = models.Asset.objects.filter(private_ip1=private_ip1)
-        asset_set_1 = models.Asset.objects.filter(sn=sn)
-        if asset_set or asset_set_1:
-            message = "要新增的资产(序列号: %s\t或者管理IP: %s)已经存在" % (sn, private_ip1)
-            logger.warning(message)
-            return JsonResponse({"message": message, "sn": sn, "ip": private_ip1})
+        obj, created = models.Asset.objects.get_or_create(
+            hostname=hostname,
+            defaults={
+                "asset_type": asset_type,
+                "sn": sn,
+                "status": int(status),
+                "os_type": os_release,
+                "public_ip": public_ip,
+                "private_ip1": private_ip1,
+                "private_ip2": private_ip2,
+                "private_ip3": private_ip3,
+                "cpu": int(cpu),
+                "memory": int(memory),
+                "disk": int(disk),
+                "idc": models.IDC.objects.get(name=idc)
+            }
+        )
+
+        if not created:
+            msg_dict['message'] = "资产已经存在"
+            return JsonResponse(msg_dict)
         else:
-            try:
-                asset_create = models.Asset(
-                    asset_type=asset_type,
-                    hostname=hostname,
-                    sn=sn,
-                    status=int(status),
-                    os_type=os_release,
-                    public_ip=public_ip,
-                    private_ip1=private_ip1,
-                    private_ip2=private_ip2,
-                    private_ip3=private_ip3,
-                    cpu=int(cpu),
-                    memory=int(memory),
-                    disk=int(disk)
-                )
-                idc_ins = models.IDC.objects.get(name=idc)
-                asset_create.idc = idc_ins
-                asset_create.save()
-                for pro in project_list:
-                    pro_ins = models.Project.objects.get(name=pro)
-                    asset_create.project_name.add(pro_ins)
-
-                message = "新增资产(序列号: %s\t管理IP: %s)成功" % (sn, private_ip1)
-                logger.info(message)
-                return JsonResponse({"message": message, "sn": sn, "ip": private_ip1})
-            except Exception as e:
-                message = "新增资产(序列号: %s\t管理IP: %s)失败，原因：%s" % (sn, private_ip1, e)
-                logger.error(message)
-                return JsonResponse({"message": message, "sn": sn, "ip": private_ip1}, status=500)
+            for project in project_list:
+                pro_ins = models.Project.objects.get(name=project)
+                obj.project_name.add(pro_ins)
+            msg_dict['message'] = "资产新增成功"
+            return JsonResponse(msg_dict)
 
 
 @login_required
@@ -150,22 +149,28 @@ def edit_asset(request, pri_ip):
         project_set = models.Project.objects.all()
         return render(request, "assets/edit_asset.html", locals())
     if request.method == "POST":
-        asset_type = request.POST.get("asset_type", "")
-        hostname = request.POST.get("hostname", "")
-        sn = request.POST.get("sn", "")
-        status = request.POST.get("status", "")
-        os_type = request.POST.get("os_type", "")
-        idc = request.POST.get("idc", "")
-        public_ip = request.POST.get("public_ip", "")
-        private_ip1 = request.POST.get("private_ip1", "")
-        private_ip2 = request.POST.get("private_ip2", "")
-        private_ip3 = request.POST.get("private_ip3", "")
-        cpu = request.POST.get("cpu", "")
-        memory = request.POST.get("memory", "")
-        disk = request.POST.get("disk", "")
+        print(request.POST)
+        asset_type = request.POST.get("asset_type").strip()
+        hostname = request.POST.get("hostname").strip()
+        sn = request.POST.get("sn").strip()
+        status = request.POST.get("status")
+        os_type = request.POST.get("os_type").strip()
+        idc = request.POST.get("idc")
+        public_ip = request.POST.get("public_ip").strip()
+        private_ip1 = request.POST.get("private_ip1").strip()
+        private_ip2 = request.POST.get("private_ip2").strip()
+        private_ip3 = request.POST.get("private_ip3").strip()
+        cpu = request.POST.get("cpu").strip()
+        memory = request.POST.get("memory").strip()
+        disk = request.POST.get("disk").strip()
         project_list = request.POST.getlist("project_name")
 
-        print(idc)
+        msg_dict = {
+            "message": "",
+            "hostname": hostname,
+            "ip": private_ip1
+        }
+
         # 数据修整
         try:
             if "centos" in os_type.lower():
@@ -178,7 +183,9 @@ def edit_asset(request, pri_ip):
             else:
                 os_release = os_type
         except Exception as e:
-            logger.error("主机名修改指定格式出错, 原因：%s" % e)
+            message = "系统版本%s不符合要求, 原因：%s" % (os_type, e)
+            msg_dict['message'] = message
+            return JsonResponse(msg_dict)
 
         asset_edit = models.Asset.objects.filter(private_ip1=pri_ip)
         idc_ins = models.IDC.objects.get(name=idc)
@@ -206,21 +213,30 @@ def edit_asset(request, pri_ip):
         for pro in project_list:
             pro_ins = models.Project.objects.get(name=pro)
             asset_edit[0].project_name.add(pro_ins)
-        message = "更新资产(序列号: %s\t管理IP: %s)成功" % (sn, private_ip1)
-        logger.info(message)
-        return JsonResponse({"message": message, "sn": sn, "ip": private_ip1})
+
+        msg_dict['message'] = "资产更新成功"
+        return JsonResponse(msg_dict)
 
 
 @login_required
 def delete_asset(request, pri_ip):
     if request.method == "GET":
-        print(pri_ip)
         asset_del = models.Asset.objects.filter(private_ip1=pri_ip)
-        sn = asset_del[0].sn
-        asset_del.delete()
-        message = "资产(%s-%s)删除成功" % (sn, pri_ip)
-        logger.info(message)
-        return JsonResponse({"message": message, "sn": sn, "ip": pri_ip})
+        hostname = asset_del[0].hostname
+        msg_dict = {
+            "message": "",
+            "hostname": hostname,
+            "ip": pri_ip
+        }
+
+        try:
+            asset_del.delete()
+            message = "资产删除成功"
+            msg_dict['message'] = message
+            return JsonResponse(msg_dict)
+        except Exception as e:
+            msg_dict['message'] = str(e)
+            return JsonResponse(msg_dict)
 
 
 def autoadd(request):
@@ -228,7 +244,7 @@ def autoadd(request):
         data = eval(request.body.decode())
 
         logger.info("增加资产，POST数据：\n%s" % data)
-        hostname = data.get('hostname', None)
+        hostname = data.get('hostname')
 
         if hostname:
             public_ip = data.get('public_ip')
@@ -240,42 +256,61 @@ def autoadd(request):
             private_ip = data.get('private_ip')
             if len(private_ip) == 1:
                 idc1, private_ip1 = private_ip[0]
-                idc2, private_ip2 = ('其它机房', '0.0.0.0')
-                idc3, private_ip3 = ('其它机房', '0.0.0.0')
+                idc2, private_ip2 = ('其它机房', None)
+                idc3, private_ip3 = ('其它机房', None)
+                idc_name = idc1
             elif len(private_ip) == 2:
                 idc1, private_ip1 = private_ip[0]
                 idc2, private_ip2 = private_ip[1]
-                idc3, private_ip3 = ('其它机房', '0.0.0.0')
+                idc3, private_ip3 = ('其它机房', None)
+                if '机房' in idc1:
+                    idc_name = idc1
+                elif '机房' in idc2:
+                    idc_name = idc2
+                    private_ip1, private_ip2 = private_ip2, private_ip1
+                else:
+                    idc_name = '其它机房'
             elif len(private_ip) >= 3:
                 idc1, private_ip1 = private_ip[0]
                 idc2, private_ip2 = private_ip[1]
                 idc3, private_ip3 = private_ip[2]
+                if '机房' in idc1:
+                    idc_name = idc1
+                elif '机房' in idc2:
+                    idc_name = idc2
+                    private_ip1, private_ip2 = private_ip2, private_ip1
+                elif '机房' in idc3:
+                    idc_name = idc3
+                    private_ip1, private_ip3 = private_ip3, private_ip1
+                else:
+                    idc_name = '其它机房'
             else:
-                idc1, private_ip1 = ('其它机房', '0.0.0.0')
-                idc2, private_ip2 = ('其它机房', '0.0.0.0')
-                idc3, private_ip3 = ('其它机房', '0.0.0.0')
+                idc1, private_ip1 = ('其它机房', None)
+                idc2, private_ip2 = ('其它机房', None)
+                idc3, private_ip3 = ('其它机房', None)
+                idc_name = '其它机房'
             try:
-                idc = models.IDC.objects.get(name=idc1)
+                idc = models.IDC.objects.get(name=idc_name)
             except:
-                idc1 = '其它机房'
-                idc = models.IDC.objects.get(name=idc1)
+                idc_name = '其它机房'
+                idc = models.IDC.objects.get(name=idc_name)
             try:
                 # 更新或增加资产
                 obj, created = models.Asset.objects.update_or_create(
                     hostname=hostname,
                     defaults={
-                        'sn': data.get('sn', None),
-                        'asset_type': data.get('asset_type', None),
+                        'sn': data.get('sn'),
+                        'asset_type': data.get('asset_type'),
                         'status': 0,
-                        'os_type': data.get('os_type', None),
+                        'os_type': data.get('os_type'),
                         'public_ip': public_ip,
                         'private_ip1': private_ip1,
                         'private_ip2': private_ip2,
                         'private_ip3': private_ip3,
                         'idc': idc,
-                        'cpu': data.get('cpu', None),
-                        'memory': data.get('memory', None),
-                        'disk': data.get('disk', None)
+                        'cpu': data.get('cpu'),
+                        'memory': data.get('memory'),
+                        'disk': data.get('disk')
                     }
                 )
                 if created:
@@ -292,6 +327,7 @@ def assets_exception_report(request):
 
     import paramiko
     import socket
+    from multiprocessing import Pool
 
     def check_connectivity(ip, timeout=5):
         username = 'root'
@@ -301,16 +337,37 @@ def assets_exception_report(request):
         try:
             ssh.connect(ip, username=username, key_filename=auth_file, timeout=timeout)
         except socket.timeout as e:
-            return (1, str(e))
+            return {
+                "RC": 1,
+                "MSG": str(e),
+                "IP": ip
+            }
         else:
             ssh.close()
-            return (0, 'OK')
+            return {
+                "RC": 0,
+                "MSG": "OK",
+                "IP": ip
+            }
 
     no_connect_ip_list = []
-    all_queries = models.Asset.objects.all()
+    all_queries = models.Asset.objects.values_list('private_ip1')
+    all_hosts = []
     for item in all_queries:
-        if check_connectivity(item.private_ip1)[0] == 1:
-            no_connect_ip_list.append((item.private_ip1, item.idc.name))
+        all_hosts.append(item[0])
+
+    pool_apply_async_list = []
+    p = Pool(50)
+    for host in all_hosts:
+        apply_async_result = p.apply_async(check_connectivity, args=(host, ))
+        pool_apply_async_list.append(apply_async_result)
+    p.close()
+    p.join()
+
+    for item in pool_apply_async_list:
+        check_result = item.get()
+        if check_result['RC'] == 1:
+            no_connect_ip_list.append(check_result['IP'])
 
     subject = "资产主机与172.28.161.150/172.28.172.109不通"
     message = "\n".join(except_assets_ip)
@@ -319,6 +376,7 @@ def assets_exception_report(request):
     users_email = User.objects.filter(groups__name="运维").values_list('email')
     for email in users_email:
         recipient_list.append(email[0])
+    recipient_list = ['dengchao@ztgame.com', ]
     html_message = loader.render_to_string("email/assets_exception.html", locals())
 
     try:
