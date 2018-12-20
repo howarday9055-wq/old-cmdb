@@ -357,6 +357,7 @@ def assets_exception_report():
     all_hosts = []
     for item in all_queries:
         all_hosts.append(item[0])
+    all_hosts.remove('172.28.161.150')
 
     pool_apply_async_list = []
     p = Pool(50)
@@ -367,7 +368,6 @@ def assets_exception_report():
     p.join()
 
     for apply_result in pool_apply_async_list:
-        print(apply_result)
         check_result = apply_result.get()
         if check_result['RC'] == 1:
             idc_name = models.Asset.objects.get(private_ip1=check_result['IP']).idc.name
@@ -382,12 +382,15 @@ def assets_exception_report():
         recipient_list.append(email[0])
     # recipient_list = ['dengchao@ztgame.com', ]
     html_message = loader.render_to_string("email/assets_exception.html", locals())
-
-    try:
-        logger.info("发邮件通知%s" % ','.join(recipient_list))
-        logger.info(message)
-        sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
-        logger.info("发邮件通知运维负责人...成功")
-    except Exception as e:
-        logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
-
+    
+    if no_connect_ip_list:
+        logger.warning("下列资产主机与172.28.161.150/172.28.172.109不通")
+        logger.warning(no_connect_ip_list)
+        try:
+            logger.info("发邮件通知%s" % ','.join(recipient_list))
+            sendemail.delay(subject, message, from_email, recipient_list, html_message=html_message)
+            logger.info("发邮件通知运维负责人...成功")
+        except Exception as e:
+            logger.error("发邮件通知运维负责人...失败，原因：%s" % e)
+    else:
+        logger.info("CMDB资产...OK")
