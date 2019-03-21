@@ -28,7 +28,8 @@ class AssetAdmin(admin.ModelAdmin):
 
     # 展示多对多关系的内容"project_name.domain_name
     def show_project_domain_name(self, obj):
-        return [project.domain_name + ":" + str(project.port) for project in obj.project_name.all()]
+        # return [project.domain_name + ":" + str(project.port) for project in obj.project_name.all()]
+        return [project.domain_name for project in obj.project_name.all()]
     show_project_domain_name.short_description = "域名"
 
     # 展示多对多关系的内容"project_name.cn_name

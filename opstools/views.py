@@ -943,6 +943,14 @@ from opstools.models import ContactInfo
 from tools.sms_service import sms_default_config, send_sms
 
 
+def send_sms_view(request):
+    if request.method == "GET":
+        mobile = request.GET.get('mobile')
+        content = request.GET.get('content')
+        send_sms(mobile, content, **sms_default_config)
+        return HttpResponse('ok')
+
+
 def domain_ssl_expire_notice():
     query_all = DomainSslInfo.objects.all()
     # 找出域名过期剩余天数少于90天的

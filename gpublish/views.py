@@ -827,17 +827,17 @@ def apply_release(request):
                 for developer in developer_list:
                     user_ins = User.objects.get(first_name=developer)
                     pro_ins.developer.add(user_ins)
-                msg = "添加项目%s成功" % web_dir_name
+                msg = "申请项目%s成功" % web_dir_name
                 logger.info("[申请发布系统]-%s" % msg)
             else:
-                msg = "项目%s已存在" % web_dir_name
+                msg = "更新项目%s成功" % web_dir_name
                 logger.info("[申请发布系统]-%s" % msg)
 
             # 发邮件通知
             apply_ins = User.objects.get(username=request.user.username)
             apply_user = apply_ins.first_name
             apply_email = apply_ins.email
-            subject = "申请发布系统"
+            subject = "发布系统申请-%s" % msg
             message = """
             项目名称：%s,
             项目简介：%s,

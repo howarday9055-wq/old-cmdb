@@ -28,4 +28,6 @@ urlpatterns = [
     url(r'^add/domain_name/$', views.add_domain_name, name="add_domain_name"),
     url(r'^edit/domain_name/(?P<domain>[\w\W]*)/$', views.edit_domain_name, name="edit_domain_name"),
     url(r'^del/domain_name/(?P<domain>[\w\W]*)/$', views.del_domain_name, name="del_domain_name"),
+
+    url(r'^send_sms/$', views.send_sms_view, name='send_sms'),
 ]
