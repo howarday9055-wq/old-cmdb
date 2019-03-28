@@ -1,5 +1,5 @@
-{% load staticfiles %}
 <!DOCTYPE html>
+{% load staticfiles %}
 <html>
 <head>
     <meta charset="utf-8">
@@ -134,7 +134,7 @@
                 </div>
             </form>
 
-            <ul class="sidebar-menu">
+            <ul class="sidebar-menu" data-widget="tree">
                 <li class="header">导航栏</li>
                 <li class="active treeview g-index">
                     <a href="{% url 'assets:index' %}">
@@ -208,7 +208,7 @@
                             <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
-                    <ul class="treeview-menu menu-close" style="display:none;">
+                    <ul class="treeview-menu" style="display:none;">
                         <li>
                             <a href="{% url 'dbaccess:submit_release' %}">
                                 <i class="fa fa-circle"></i> <span>线上发布提交</span>
@@ -305,6 +305,15 @@
                         </li>
                     </ul>
                 </li>
+
+                <li class="treeview db_switch">
+                    <a href="{% url 'db_switch:home' %}">
+                        <i class="fa fa-edit"></i> <span>主库机房切换</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                </li>
             </ul>
         </section>
     </aside>
@@ -318,7 +327,7 @@
         <div class="pull-right hidden-xs">
             <b>Version</b> 1.0.0
         </div>
-        <strong>Copyright &copy; 2018- <a href="#" target="_blank">Giant AutoOps</a>.</strong> All rights reserved.
+        <strong>Copyright &copy; 2018- <a href="{% url 'assets:index' %}" target="_self">Giant AutoOps</a>.</strong> All rights reserved.
     </footer>
 </div>
 
@@ -344,6 +353,21 @@
 <script src="{% static 'adminlte/js/demo.js' %}"></script>
 <!-- page script -->
 <script>
+
+    function change_fa_angle(selector){
+        $(selector).mousedown(function () {
+            var obj = $(selector + " ul.treeview-menu").css("display");
+            if (obj === "none"){
+                $(selector + " span>i").removeClass("fa fa-angle-left pull-right");
+                $(selector + " span>i").addClass("fa fa-angle-down pull-right");
+            }
+             else if (obj === "block") {
+                $(selector + " span>i").removeClass("fa fa-angle-down pull-right");
+                $(selector + " span>i").addClass("fa fa-angle-left pull-right");
+            }
+        });
+    }
+
     $(document).ready(function () {
         // 侧边导航对指定用户显示
         var allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'liukui', 'mabo'];
@@ -351,56 +375,13 @@
         console.log(current_user);
         var return_index = allow_user_list.indexOf(current_user);
         if(return_index < 0){
-            $("li.g-index,li.g-assets,li.g-dns,li.ansible-tools,li.dbaccess-publish").remove();
+            $("li.g-index,li.g-assets,li.g-dns,li.ansible-tools,li.dbaccess-publish,li.db_switch").remove();
         }
 
-        $("li.publish-system").mousedown(function () {
-            var obj = $(".publish-system ul.treeview-menu").css("display");
-            if (obj === "none") {
-                $(".publish-system span>i").removeClass("fa fa-angle-left pull-right");
-                $(".publish-system span>i").addClass("fa fa-angle-down pull-right");
-            }
-            else if (obj == "block") {
-                $(".publish-system span>i").removeClass("fa fa-angle-down pull-right");
-                $(".publish-system span>i").addClass("fa fa-angle-left pull-right");
-            }
-        });
-
-        $("li.dbaccess-publish").mousedown(function () {
-            var obj = $(".dbaccess-publish ul.treeview-menu").css("display");
-            if (obj === "none") {
-                $(".dbaccess-publish span>i").removeClass("fa fa-angle-left pull-right");
-                $(".dbaccess-publish span>i").addClass("fa fa-angle-down pull-right");
-            }
-            else if (obj == "block") {
-                $(".dbaccess-publish span>i").removeClass("fa fa-angle-down pull-right");
-                $(".dbaccess-publish span>i").addClass("fa fa-angle-left pull-right");
-            }
-        });
-
-        $("li.ansible-tools").mousedown(function () {
-            var obj = $(".ansible-tools ul.treeview-menu").css("display");
-            if (obj === "none") {
-                $(".ansible-tools span>i").removeClass("fa fa-angle-left pull-right");
-                $(".ansible-tools span>i").addClass("fa fa-angle-down pull-right");
-            }
-            else if (obj == "block") {
-                $(".ansible-tools span>i").removeClass("fa fa-angle-down pull-right");
-                $(".ansible-tools span>i").addClass("fa fa-angle-left pull-right");
-            }
-        });
-
-        $("li.dns-switch").mousedown(function () {
-            var obj = $(".dns-switch ul.treeview-menu").css("display");
-            if (obj === "none") {
-                $(".dns-switch span>i").removeClass("fa fa-angle-left pull-right");
-                $(".dns-switch span>i").addClass("fa fa-angle-down pull-right");
-            }
-            else if (obj == "block") {
-                $(".dns-switch span>i").removeClass("fa fa-angle-down pull-right");
-                $(".dns-switch span>i").addClass("fa fa-angle-left pull-right");
-            }
-        });
+        change_fa_angle("li.publish-system");
+        change_fa_angle("li.dbaccess-publish");
+        change_fa_angle("li.ansible-tools");
+        change_fa_angle("li.dns-switch");
 
         var get_url = $(".custom-user").attr("data-url");
         $.ajax({

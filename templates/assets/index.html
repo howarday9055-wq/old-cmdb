@@ -16,7 +16,7 @@
             <span>1</span>
         </div>
         <div class="col-sm-4 list-item">
-            <h3><a target="_blank" href="http://118.194.48.65:3000">Grafana</a></h3>
+            <h3><a target="_blank" href="http://grafana.mztgame.com:3000">Grafana</a></h3>
             <p>Data visualization & Monitoring with support for Graphite, InfluxDB, Prometheus, Elasticsearch and many more databases.</p>
             <span>2</span>
         </div>
@@ -50,7 +50,7 @@
             <span>7</span>
         </div>
         <div class="col-sm-4 list-item">
-            <h3 class="dropdown-toggle" data-toggle="dropdown"><a href="###">NetScaler</a></h3>
+            <h3 class="dropdown-toggle" data-toggle="dropdown"><a href="###">NetScaler管理</a></h3>
             <div class="dropdown-menu drop-list" role="menu">
                 <ul>
                     <li><a target="_blank" href="https://10.20.49.9">YP-10.20.49.9</a></li>
@@ -71,8 +71,8 @@
     </div> <!-- ./row -->
     <div class="row">
         <div class="col-sm-4 list-item">
-            <h3><a target="_blank" href="http://172.28.161.150/static/online_public_ip/online_subnet_ip.txt">子网列表</a></h3>
-            <p>各项目各机房的服务机器IP列表</p>
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/online_subnet_json.txt">域名解析列表</a></h3>
+            <p>各服务域名解析列表</p>
             <span>10</span>
         </div>
         <div class="col-sm-4 list-item">
@@ -81,20 +81,20 @@
             <span>11</span>
         </div>
         <div class="col-sm-4 list-item">
-            <h3><a target="_blank" href="http://tb.ztgame.com/organization/58eb19e8ef6696ac1aa07376/projects">Teambition</a></h3>
-            <p>管理项目，跟踪任务进度，存储项目文件，团队协作更高效。</p>
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/online_netscaler_info.txt">负载均衡</a></h3>
+            <p>负载均衡挂载节点详情</p>
             <span>12</span>
         </div>
-    </div>
+    </div> <!-- ./row -->
     <div class="row">
         <div class="col-sm-4 list-item">
-            <h3><a target="_blank" href="{% url 'gpublish:submit_release' %}">发布提交</a></h3>
-            <p>Giant AutoOps 发布提交（包括线上灰度发布和线上全量发布）</p>
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/rolereg_info.txt">RoleRegServer</a></h3>
+            <p>RoleReg对应游戏</p>
             <span>13</span>
         </div>
         <div class="col-sm-4 list-item">
-            <h3><a target="_blank" href="{% url 'gpublish:project_list' %}">项目发布信息</a></h3>
-            <p>Giant AutoOps 项目信息以及发布记录</p>
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/rolechange_info.txt">RoleChangeServer</a></h3>
+            <p>RoleChange对应游戏</p>
             <span>14</span>
         </div>
         <div class="col-sm-4 list-item">
@@ -102,6 +102,23 @@
             <p>域名证书到期时间、剩余天数相关信息展示</p>
             <span>15</span>
         </div>
+    </div> <!-- ./row -->
+    <div class="row">
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/172.28.161.21_now.txt">手游使用IP</a></h3>
+            <p>手游172.28.161.0/24网段使用详情</p>
+            <span>16</span>
+        </div>
+        <div class="col-sm-4 list-item">
+            <h3><a target="_blank" href="http://cmdb.mobileztgame.com/static/online_public_ip/mysql_json.txt">MySQL主从关系</a></h3>
+            <p>手游MySQL主从关系</p>
+            <span>17</span>
+        </div>
+        <!--<div class="col-sm-4 list-item">-->
+            <!--<h3><a target="_blank" href="{% url 'opstools:domain_ssl_info' %}">域名证书</a></h3>-->
+            <!--<p>域名证书到期时间、剩余天数相关信息展示</p>-->
+            <!--<span>18</span>-->
+        <!--</div>-->
     </div> <!-- ./row -->
 </div> <!-- ./container -->
 

@@ -1,10 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}数据库主库机房切换{% endblock %}
 
-</body>
-</html>
+{% block content %}
+<section class="content-header">
+    <h1>
+        数据库主库机房切换
+        <small>MySQL</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i> 主页</a></li>
+        <li class="active">数据库主库机房切换</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="callout callout-info">
+        <h4>警告！</h4>
+        操作完毕请务必上机器再次检查数据库主从复制是否正常
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-xs-12">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">手游账号数据库</h3>
+                    <div class="box-tools">
+                        <input type="text" class="from-control input-sm" value="当前主库机房：杨浦" readonly>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#switch_yp" disabled>
+                        切换到杨浦
+                    </button>
+                    <button type="button" class="btn btn-info pull-right" data-toggle="modal" data-target="#switch_jd">
+                        切换到嘉定
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Unify数据库</h3>
+                    <div class="box-tools">
+                        <input type="text" class="from-control input-sm" value="当前主库机房：南汇" readonly>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#switch_nh" disabled>
+                        切换到南汇
+                    </button>
+                    <button type="button" class="btn btn-info pull-right" data-toggle="modal" data-target="#switch_jd">
+                        切换到嘉定
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'vue/vue.js' %}"></script>
+{% endblock %}
