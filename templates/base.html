@@ -144,7 +144,7 @@
                         </span>
                     </a>
                 </li>
-                
+
                 <!--
                 <li class="treeview">
                     <a href="{% url 'assets:dashboard' %}">
@@ -176,12 +176,13 @@
 
                 <li class="treeview publish-system">
                     <a href="#">
-                        <i class="fa fa-product-hunt"></i> <span class="publish-system-span">发布系统</span>
+                        <i class="fa fa-product-hunt"></i>
+                        <span class="publish-system-span">发布系统</span>
                         <span class="pull-right-container">
-                            <i class="fa fa-angle-down pull-right"></i>
+                            <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
-                    <ul class="treeview-menu menu-close" style="display:none;">
+                    <ul class="treeview-menu" style="display:none;">
                         <li>
                             <a href="{% url 'gpublish:apply_release' %}">
                                 <i class="fa fa-circle"></i> <span>首次使用申请</span>
@@ -204,7 +205,7 @@
                     <a href="#">
                         <i class="fa fa-product-hunt"></i> <span class="publish-system-span">DBAccess发布</span>
                         <span class="pull-right-container">
-                            <i class="fa fa-angle-down pull-right"></i>
+                            <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
                     <ul class="treeview-menu menu-close" style="display:none;">
@@ -230,7 +231,7 @@
                     <a href="#">
                         <i class="fa fa-adn"></i> <span> Ansible 可视化</span>
                         <span class="pull-right-container">
-                            <i class="fa fa-angle-down pull-right"></i>
+                            <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
                     <ul class="treeview-menu menu-close" style="display:none;">
@@ -272,7 +273,7 @@
                     <a href="#" target="_blank">
                         <i class="fa fa-diamond" aria-hidden="true"></i> <span>DNS切换</span>
                         <span class="pull-right-container">
-                            <i class="fa fa-angle-down pull-right"></i>
+                            <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
                      <ul class="treeview-menu menu-close" style="display:none;">
@@ -344,48 +345,60 @@
 <!-- page script -->
 <script>
     $(document).ready(function () {
-        var allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'zhangxinwang', 'liukui', 'mabo',
-            'lixuesong'];
+        // 侧边导航对指定用户显示
+        var allow_user_list = ['admin', 'dengchao', 'wangjialong', 'shiwenjun', 'liukui', 'mabo'];
         var current_user = $("p.g-user").attr("data-user");
         console.log(current_user);
         var return_index = allow_user_list.indexOf(current_user);
         if(return_index < 0){
-            $("li.g-index,li.g-assets,li.g-dns,li.ansible-tools").remove();
+            $("li.g-index,li.g-assets,li.g-dns,li.ansible-tools,li.dbaccess-publish").remove();
         }
 
         $("li.publish-system").mousedown(function () {
             var obj = $(".publish-system ul.treeview-menu").css("display");
             if (obj === "none") {
+                $(".publish-system span>i").removeClass("fa fa-angle-left pull-right");
+                $(".publish-system span>i").addClass("fa fa-angle-down pull-right");
+            }
+            else if (obj == "block") {
                 $(".publish-system span>i").removeClass("fa fa-angle-down pull-right");
                 $(".publish-system span>i").addClass("fa fa-angle-left pull-right");
             }
+        });
+
+        $("li.dbaccess-publish").mousedown(function () {
+            var obj = $(".dbaccess-publish ul.treeview-menu").css("display");
+            if (obj === "none") {
+                $(".dbaccess-publish span>i").removeClass("fa fa-angle-left pull-right");
+                $(".dbaccess-publish span>i").addClass("fa fa-angle-down pull-right");
+            }
             else if (obj == "block") {
-                $(".publish-system span>i").removeClass("fa fa-angle-left pull-right");
-                $(".publish-system span>i").addClass("fa fa-angle-down pull-right");
+                $(".dbaccess-publish span>i").removeClass("fa fa-angle-down pull-right");
+                $(".dbaccess-publish span>i").addClass("fa fa-angle-left pull-right");
             }
         });
 
         $("li.ansible-tools").mousedown(function () {
             var obj = $(".ansible-tools ul.treeview-menu").css("display");
             if (obj === "none") {
-                $(".ansible-tools span>i").removeClass("fa fa-angle-down pull-right");
-                $(".ansible-tools span>i").addClass("fa fa-angle-left pull-right");
-            }
-            else if (obj == "block") {
                 $(".ansible-tools span>i").removeClass("fa fa-angle-left pull-right");
                 $(".ansible-tools span>i").addClass("fa fa-angle-down pull-right");
+            }
+            else if (obj == "block") {
+                $(".ansible-tools span>i").removeClass("fa fa-angle-down pull-right");
+                $(".ansible-tools span>i").addClass("fa fa-angle-left pull-right");
             }
         });
 
         $("li.dns-switch").mousedown(function () {
             var obj = $(".dns-switch ul.treeview-menu").css("display");
             if (obj === "none") {
-                $(".dns-switch span>i").removeClass("fa fa-angle-down pull-right");
-                $(".dns-switch span>i").addClass("fa fa-angle-left pull-right");
-            }
-            else if (obj == "block") {
                 $(".dns-switch span>i").removeClass("fa fa-angle-left pull-right");
                 $(".dns-switch span>i").addClass("fa fa-angle-down pull-right");
+            }
+            else if (obj == "block") {
+                $(".dns-switch span>i").removeClass("fa fa-angle-down pull-right");
+                $(".dns-switch span>i").addClass("fa fa-angle-left pull-right");
             }
         });
 
