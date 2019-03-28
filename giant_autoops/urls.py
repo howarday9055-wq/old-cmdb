@@ -28,6 +28,7 @@ urlpatterns = [
     url(r'^new_assets/', include('new_assets.urls', namespace="new_assets")),
     url(r'^dbaccess/', include('dbaccess.urls', namespace='dbaccess')),
     url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
+    url(r'^db_switch/', include('db_switch.urls', namespace="db_switch")),
     url(r'^login/', views.login),
     url(r'^logout/', views.logout),
     url(r'^$', views.index),
