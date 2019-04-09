@@ -44,7 +44,7 @@
             <div class="box box-info">
                 <div class="box-header with-border">
                     <h3 class="box-title">Unify数据库</h3>
-                    <div class="box-tools">
+                    <div class="box-tools                                                                                                                                                                                                                                                                                                      ">
                         <input type="text" class="from-control input-sm" value="当前主库机房：南汇" readonly>
                     </div>
                 </div>
@@ -63,5 +63,7 @@
 {% endblock %}
 
 {% block script %}
-<script src="{% static 'vue/vue.js' %}"></script>
+<script src="{% static 'vue/dist/vue.js' %}"></script>
+<script src="{% static 'axios/dist/axios.js' %}"></script>
+<script src="{% static 'vue/app/db_switch.js' %}"></script>
 {% endblock %}
