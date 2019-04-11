@@ -15,16 +15,18 @@ def index(request):
 
 
 def login(request):
+    if request.method == "GET":
+        return render(request, 'user_manage/login.html', locals())
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
         user = authenticate(username=username, password=password)
         if user is not None:
             auth_login(request, user)
-            return HttpResponseRedirect(reverse('gpublish:project_list'))
+            redirect_url = reverse('assets:index')
+            return HttpResponseRedirect(request.POST.get('next', redirect_url))
         else:
             return render(request, "user_manage/login.html", {"message": "用户名或密码不正确"})
-    return render(request, "user_manage/login.html")
 
 
 def logout(request):

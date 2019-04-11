@@ -28,15 +28,15 @@ let app = new Vue({
                this.errored = true
            })
            .finally(() => this.loading = false);
-       this.$nextTick(function() {
-           jQuery('input[type="checkbox"].flat-red').iCheck({
-               checkboxClass: 'icheckbox_flat-green',
-               radioClass: 'iradio_flat-green',
-               increaseArea: '20%' // optional
-           });
+       // this.$nextTick(function() {
+       jQuery('input[type="checkbox"].flat-red').iCheck({
+           checkboxClass: 'icheckbox_flat-green',
+           radioClass: 'iradio_flat-green',
+           increaseArea: '20%' // optional
        });
+       // });
        jQuery('input[type="checkbox"].flat-red').on('ifChecked', function(e){
-           console.log('Checked');
+           // console.log('Checked');
            let data = app.$data.checkedElements;
            data.push($(this).val());
            if(data.length > 1){
@@ -65,13 +65,16 @@ let app = new Vue({
            }
        });
        jQuery('input[type="checkbox"].flat-red').on('ifUnchecked', function(e){
-           console.log('Unchecked');
+           // console.log('Unchecked');
            let data = app.$data.checkedElements;
            data.splice(data.indexOf($(this).val()),1)
        });
    },
    methods: {
-       switch_idc: function(idc) {
+       switch_idc: function(idc, name) {
+           // var switch_url = e.target.getAttribute('data-url');
+           var switch_url = this.$refs.data_url.getAttribute('data-url');
+           console.log(switch_url);
            layui.use('layer', function() {
                var layer = layui.layer;
                layer.confirm(`确定切换到 ${idc}？`, {
@@ -79,7 +82,7 @@ let app = new Vue({
                    title: '',
                    btn: ['确定', '取消']
                }, function() {
-                   layer.msg('Clicked OK, idc1')
+                   layer.msg(`Clicked OK, ${name}`)
                }, function(index) {
                    layer.close(index)
                })

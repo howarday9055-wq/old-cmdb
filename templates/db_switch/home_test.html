@@ -63,11 +63,15 @@
                 </div>
                 <div class="box-body">
 
-                    <button type="button" class="btn btn-info" disabled>
+                    <button type="button" class="btn btn-info" title="该机房已经是主库机房" disabled>
                         ${ current_data.current_idc }
                     </button>
 
-                    <button type="button" class="btn btn-info pull-right" @click="switch_idc(current_data.switch_idc)">
+                    <button type="button" class="btn btn-info pull-right"
+                            @click="switch_idc(current_data.switch_idc, current_data.name)"
+                            data-url="{% url 'db_switch:switch_master_slave' %}"
+                            ref="data_url"
+                    >
                         ${ current_data.switch_idc }
                     </button>
                 </div>

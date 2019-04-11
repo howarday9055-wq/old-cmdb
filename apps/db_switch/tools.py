@@ -158,3 +158,25 @@ class ExecMysql(object):
                                                       replica_config['master_log_file'], replica_config['master_log_pos'])
         self.exe_sql(sql_set_replication)
         self.start_slave()
+
+
+def verify_replica_done(master_host, slave_host, **admin_config):
+    admin_config['host'] = master_host
+    master_em = ExecMysql(**admin_config)
+    admin_config['host'] = slave_host
+    slave_em = ExecMysql(**admin_config)
+    master_info = master_em.show_master_status()
+    master_em.close()
+    slave_info = slave_em.show_slave_status()
+    slave_em.close()
+
+
+    if master_info['master_log_file'] != slave_info['master_log_file'] or \
+        slave_info['master_host'] != master_host:
+        return {'return_code': 2, 'msg': '%s=>%s不是主从关系' % (master_host, slave_host)}
+
+    elif master_info['master_log_pos'] != slave_info['read_master_log_pos'] != slave_info['exec_master_log_pos']:
+        return {'return_code': 1, 'msg': '%s=>%s同步进行中' % (master_host, slave_host)}
+
+    else:
+        return {'return_code': 0, 'msg': '%s=>%s同步完成' % (master_host, slave_host)}
