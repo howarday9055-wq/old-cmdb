@@ -24,7 +24,12 @@ def login(request):
         if user is not None:
             auth_login(request, user)
             redirect_url = reverse('assets:index')
-            return HttpResponseRedirect(request.POST.get('next', redirect_url))
+            next_url = request.POST.get('next').strip()
+            # return HttpResponseRedirect(request.POST.get('next', redirect_url))
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return HttpResponseRedirect(redirect_url)
         else:
             return render(request, "user_manage/login.html", {"message": "用户名或密码不正确"})
 

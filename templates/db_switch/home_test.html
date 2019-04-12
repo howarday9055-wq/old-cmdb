@@ -6,6 +6,7 @@
 {% block css %}
 <link rel="stylesheet" href="{% static 'layui/dist/css/layui.css' %}">
 <link rel="stylesheet" href="{% static 'plugins/iCheck/all.css' %}">
+<link rel="stylesheet" href="https://cdn.rawgit.com/ConnorAtherton/loaders.css/master/loaders.min.css">
 {% endblock %}
 
 {% block content %}
@@ -63,7 +64,7 @@
                 </div>
                 <div class="box-body">
 
-                    <button type="button" class="btn btn-info" title="该机房已经是主库机房" disabled>
+                    <button type="button" class="btn btn-info layui-btn-disabled" title="该机房已经是主库机房" disabled>
                         ${ current_data.current_idc }
                     </button>
 
@@ -75,6 +76,15 @@
                         ${ current_data.switch_idc }
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+    <!--返回信息-->
+    <div id="return_data" style="display: none;">
+        <div class="box" :class="{'box-info': box_info, 'box-danger': box_danger}">
+            <div class="box box-body">
+                <pre>${ processed_data.success }</pre>
+                <pre>${ processed_data.error }</pre>
             </div>
         </div>
     </div>

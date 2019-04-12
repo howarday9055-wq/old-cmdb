@@ -11,6 +11,7 @@ from aliyunsdkalidns.request.v20150109 import DescribeSubDomainRecordsRequest
 import json
 import sys
 import os
+import redis
 
 
 # domain_name = "mobileztgame.com"
@@ -33,6 +34,11 @@ def _dump_file(data, fn):
 
 
 def describe_domain_info(domain_name):
+    """
+    域名信息
+    :param domain_name:
+    :return:
+    """
     request = DescribeDomainInfoRequest.DescribeDomainInfoRequest()
     request.set_DomainName(domain_name)
     client = _client()
@@ -45,6 +51,12 @@ def describe_domain_info(domain_name):
 
 
 def describe_domain_records(domain_name, type="A"):
+    """
+    域名的所有A记录
+    :param domain_name:
+    :param type:
+    :return:
+    """
     request = DescribeDomainRecordsRequest.DescribeDomainRecordsRequest()
     request.set_DomainName(domain_name)
     request.set_PageSize(500)
@@ -60,6 +72,13 @@ def describe_domain_records(domain_name, type="A"):
 
 
 def describe_sub_domain_records(sub_domain, domain_name="mobileztgame.com", type="A"):
+    """
+    子域名的所有A记录
+    :param sub_domain:
+    :param domain_name:
+    :param type:
+    :return:
+    """
     request = DescribeSubDomainRecordsRequest.DescribeSubDomainRecordsRequest()
     request.set_SubDomain(sub_domain + "." + domain_name)
     request.set_Type(type)
@@ -73,6 +92,11 @@ def describe_sub_domain_records(sub_domain, domain_name="mobileztgame.com", type
 
 
 def describe_domain_record_info(record_id):
+    """
+    通过record_id获取一条特定记录
+    :param record_id:
+    :return:
+    """
     request = DescribeDomainRecordInfoRequest.DescribeDomainRecordInfoRequest()
     request.set_RecordId(record_id)
     client = _client()
@@ -85,6 +109,16 @@ def describe_domain_record_info(record_id):
 
 
 def update_domain_recored(record_id, rr, type, value, ttl=600, line="default"):
+    """
+    修改域名记录
+    :param record_id:
+    :param rr:
+    :param type:
+    :param value:
+    :param ttl:
+    :param line:
+    :return:
+    """
     request = UpdateDomainRecordRequest.UpdateDomainRecordRequest()
     request.set_RecordId(record_id)
     request.set_RR(rr)
@@ -102,6 +136,12 @@ def update_domain_recored(record_id, rr, type, value, ttl=600, line="default"):
 
 
 def set_domain_record_status(record_id, status):
+    """
+    启用/暂停一条特定的记录
+    :param record_id:
+    :param status:
+    :return:
+    """
     request = SetDomainRecordStatusRequest.SetDomainRecordStatusRequest()
     request.set_RecordId(record_id)
     request.set_Status(status.capitalize())
@@ -112,3 +152,38 @@ def set_domain_record_status(record_id, status):
     fn = sys._getframe().f_code.co_name + ".json"
     _dump_file(result_dict, fn)
     return result_dict
+
+
+class Redis_Cli(object):
+    def __init__(self, host="127.0.0.1", port=6588, db=0):
+        self.host = host
+        self.port = port
+        self.db = db
+        self.conn = redis.StrictRedis(host=self.host, port=self.port, db=self.db)
+
+    def dump_json(self, name, data_dict):
+        if not isinstance(data_dict, dict):
+            raise TypeError("'%s' must be 'dict' type" % data_dict)
+        data_json = json.dumps(data_dict)
+        self.conn.set(name, data_json)
+
+    def load_json(self, name):
+        data_raw = self.conn.get(name)
+        # return json.loads(data_raw.decode())
+        return data_raw.decode()
+
+
+if __name__ == '__main__':
+    """
+    1、describe_sub_domain_records 获取子域名所有A记录
+    2、set_domain_record_status 对特定记录做启停
+    """
+
+    domain = "mobileztgame.com"
+    sub_domain = "passport.sdk"
+    record_id = "17445836538799104"
+    res = describe_sub_domain_records(sub_domain)
+    print(json.dumps(res, indent=4))
+    # rc = Redis_Cli()
+    # netscaler_info = rc.load_json("netscaler_info")
+    # print(eval(netscaler_info)[0])

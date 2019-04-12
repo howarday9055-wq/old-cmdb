@@ -5,6 +5,7 @@ let app = new Vue({
    el: '#my_app',
    data() {
        return {
+           return_data: null,
            app_data: null,
            loading: true,
            errored: false,
@@ -15,11 +16,17 @@ let app = new Vue({
                current_idc: null,
                switch_idc: null,
            },
+           processed_data: {
+               success: null,
+               error: null,
+           },
+           box_info: false,
+           box_danger: false,
        }
    },
    mounted() {
        axios
-           .get('http://222.73.155.135:8000/db_switch/api/switchdb/?format=json')
+           .get('/db_switch/api/switchdb/?format=json')
            .then(response => {
                this.app_data = response.data;
            })
@@ -80,9 +87,48 @@ let app = new Vue({
                layer.confirm(`确定切换到 ${idc}？`, {
                    icon: 3,
                    title: '',
+                   offset: '100px',
                    btn: ['确定', '取消']
-               }, function() {
-                   layer.msg(`Clicked OK, ${name}`)
+               }, function(index) {
+                   // layer.msg(`Clicked OK, ${name}`);
+                   layer.close(index);
+                   // 显示加载动图
+                   var load_index = layer.load(1);
+                   axios
+                       .post(switch_url, {
+                           name: name,
+                       })
+                       .then(response => {
+                           app.$data.return_data = response.data;
+                           let return_data = app.$data.return_data;
+                           if(return_data['rc'] === 0){
+                               app.$data.box_info = true
+                           }
+                           else{
+                               app.$data.box_danger = true
+                           }
+                           if(return_data.hasOwnProperty('success')){
+                               app.$data.processed_data.success = return_data['success']
+                           }
+                           if(return_data.hasOwnProperty('error')){
+                               app.$data.processed_data.error = return_data['error']
+                           }
+                           // console.log(response);
+                           layer.open({
+                               type: 1,
+                               title: false,
+                               offset: '50px',
+                               area: ['500px', '800px'],
+                               content: $('#return_data')
+                           })
+                       })
+                       .catch(error => {
+                           console.log(error)
+                       })
+                       .finally(() => {
+                           // console.log('done');
+                           layer.close(load_index);
+                       })
                }, function(index) {
                    layer.close(index)
                })
