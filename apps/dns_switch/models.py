@@ -28,6 +28,18 @@ class IPInfo(models.Model):
         verbose_name_plural = verbose_name
 
 
+class DomainInfo(models.Model):
+    domain = models.CharField(max_length=100, verbose_name="域名")
+    description = models.CharField(max_length=200, verbose_name="域名所属业务")
+
+    def __str__(self):
+        return self.domain
+
+    class Meta:
+        verbose_name = "域名信息"
+        verbose_name_plural = verbose_name
+
+
 class RecordInfo(models.Model):
 
     platform_choice = (
@@ -39,15 +51,16 @@ class RecordInfo(models.Model):
         (1, 'disable')
     )
 
-    ip = models.ForeignKey(IPInfo, verbose_name="IP信息")
+    ip_data = models.ForeignKey(IPInfo, verbose_name="IP信息")
     sub_domain = models.CharField(max_length=100, verbose_name="子域名")
     domain = models.CharField(max_length=100, verbose_name="域名")
+    domain_data = models.ForeignKey(DomainInfo, verbose_name="域名信息")
     record_id = models.CharField(max_length=30, verbose_name="记录ID")
     record_status = models.SmallIntegerField(choices=record_status_choice, verbose_name="记录状态", default=0)
     platform = models.SmallIntegerField(choices=platform_choice, verbose_name="运营商", default=1)
 
     def __str__(self):
-        return "{} {}".format(self.ip, self.record_id)
+        return "{} {}".format(self.ip_data, self.record_id)
 
     class Meta:
         verbose_name = "域名记录"

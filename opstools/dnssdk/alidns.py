@@ -183,7 +183,7 @@ if __name__ == '__main__':
     sub_domain = "passport.sdk"
     record_id = "17445836538799104"
     res = describe_sub_domain_records(sub_domain)
-    print(json.dumps(res, indent=4))
+    print(res['DomainRecords']['Record'])
     # rc = Redis_Cli()
     # netscaler_info = rc.load_json("netscaler_info")
     # print(eval(netscaler_info)[0])
