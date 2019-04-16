@@ -12,7 +12,8 @@ django.setup()
 from dns_switch.models import RecordInfo, IPInfo, DomainInfo
 from opstools.dnssdk.alidns import describe_sub_domain_records
 
-sub_domain_list = ["stat.sdk", "passport.sdk", "passport-api.sdk", "channel.sdk", "plugin.sdk", "stat.sdk"]
+# sub_domain_list = ["stat.sdk", "passport.sdk", "passport-api.sdk", "channel.sdk", "plugin.sdk"]
+sub_domain_list = ['plugin.sdk', ]
 for sub_domain in sub_domain_list:
     res = describe_sub_domain_records(sub_domain)
 

@@ -26,9 +26,13 @@ class SwitchDB(models.Model):
 
     idc1_hosts = models.CharField(max_length=300, verbose_name="机房-1-机器")
     idc2_hosts = models.CharField(max_length=300, verbose_name="机房-2-机器")
+    idc3_hosts = models.CharField(max_length=300, verbose_name="机房-3-机器", blank=True)
     idc1 = models.ForeignKey(IDC, verbose_name="机房-1", related_name="idc1", null=True, on_delete=models.SET_NULL)
     idc2 = models.ForeignKey(IDC, verbose_name="机房-2", related_name="idc2", null=True, on_delete=models.SET_NULL)
+    idc3 = models.ForeignKey(IDC, verbose_name="机房-3", related_name="idc3", null=True, blank=True, on_delete=models.SET_NULL)
     current_idc = models.ForeignKey(IDC, verbose_name="当前主库机房", related_name="current_idc", null=True, on_delete=models.SET_NULL)
+    minor_idc = models.ForeignKey(IDC, verbose_name="第一从库机房", related_name="minor_idc", null=True, on_delete=models.SET_NULL)
+    slave_idc = models.ForeignKey(IDC, verbose_name="第二从库机房", related_name="slave_idc", null=True, blank=True, on_delete=models.SET_NULL)
     business_hosts = models.ManyToManyField(Asset, verbose_name="业务机器", blank=True)
     passport = models.ForeignKey(Passport, verbose_name="账号信息", null=True, on_delete=models.SET_NULL)
 

@@ -9,8 +9,10 @@ class SwitchDBAdmin(admin.ModelAdmin):
         'description',
         'idc1_hosts',
         'idc2_hosts',
+        'idc3_hosts',
         'idc1',
         'idc2',
+        'idc3',
         'current_idc'
     )
     list_filter = (
@@ -18,8 +20,10 @@ class SwitchDBAdmin(admin.ModelAdmin):
         'description',
         'idc1_hosts',
         'idc2_hosts',
+        'idc3_hosts',
         'idc1',
         'idc2',
+        'idc3',
         'current_idc'
     )
     search_fields = (
@@ -27,8 +31,10 @@ class SwitchDBAdmin(admin.ModelAdmin):
         'description',
         'idc1_hosts',
         'idc2_hosts',
+        'idc3_hosts',
         'idc1__name',
         'idc2__name',
+        'idc3__name',
         'current_idc__name'
     )
     filter_horizontal = ('business_hosts', )
