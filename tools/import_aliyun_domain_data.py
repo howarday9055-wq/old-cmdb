@@ -13,8 +13,10 @@ from dns_switch.models import RecordInfo, IPInfo, DomainInfo
 from opstools.dnssdk.alidns import describe_sub_domain_records
 
 # sub_domain_list = ["stat.sdk", "passport.sdk", "passport-api.sdk", "channel.sdk", "plugin.sdk"]
-sub_domain_list = ['plugin.sdk', ]
+sub_domain_list = ['frank.cn.test', ]
 for sub_domain in sub_domain_list:
+    RecordInfo.objects.filter(sub_domain=sub_domain).delete()
+    # 从万网获取该子域名所有A记录
     res = describe_sub_domain_records(sub_domain)
 
     for item in res['DomainRecords']['Record']:

@@ -306,6 +306,27 @@
                     </ul>
                 </li>
 
+                <li class="treeview dns_switch">
+                    <a href="{% url 'dns_switch:home' %}">
+                        <i class="fa fa-edit"></i> <span>DNS切换</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu menu-close" style="display:none;">
+                        <li>
+                            <a href="{% url 'dns_switch:aliyun' %}">
+                                <i class="fa fa-circle"></i> <span>阿里云平台</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dns_switch:dnspod' %}">
+                                <i class="fa fa-circle"></i> <span>DNSPod平台</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
                 <li class="treeview db_switch">
                     <a href="{% url 'db_switch:home' %}">
                         <i class="fa fa-edit"></i> <span>主库机房切换</span>

@@ -55,7 +55,7 @@ class RecordInfo(models.Model):
     sub_domain = models.CharField(max_length=100, verbose_name="子域名")
     domain = models.CharField(max_length=100, verbose_name="域名")
     domain_data = models.ForeignKey(DomainInfo, verbose_name="域名信息")
-    record_id = models.CharField(max_length=30, verbose_name="记录ID")
+    record_id = models.CharField(max_length=30, verbose_name="记录ID", blank=True)
     record_status = models.SmallIntegerField(choices=record_status_choice, verbose_name="记录状态", default=0)
     platform = models.SmallIntegerField(choices=platform_choice, verbose_name="运营商", default=1)
 

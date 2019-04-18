@@ -51,6 +51,7 @@ let app = new Vue({
                    var layer = layui.layer;
                    layer.alert("只能选择一项！", {icon: 2, title: "警告"}, function(index){
                        jQuery('input[type="checkbox"]').iCheck('uncheck');
+                       data = [];
                        layer.close(index);
                    })
                })

@@ -180,10 +180,12 @@ if __name__ == '__main__':
     """
 
     domain = "mobileztgame.com"
-    sub_domain = "passport.sdk"
+    sub_domain = "frank.cn.test"
     record_id = "17445836538799104"
     res = describe_sub_domain_records(sub_domain)
     print(res['DomainRecords']['Record'])
+    for item in res['DomainRecords']['Record']:
+        set_domain_record_status(item['RecordId'], 'enable')
     # rc = Redis_Cli()
     # netscaler_info = rc.load_json("netscaler_info")
     # print(eval(netscaler_info)[0])

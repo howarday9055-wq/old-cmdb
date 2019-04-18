@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}DNS切换{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/dist/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/iCheck/all.css' %}">
+<link rel="stylesheet" href="https://cdn.rawgit.com/ConnorAtherton/loaders.css/master/loaders.min.css">
+{% endblock %}
+
+{% block content %}
+<section class="content-header">
+    <h1>
+        DNS切换
+        <small>DNSPod/AliYun</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i> 主页</a></li>
+        <li class="active">DNS切换</li>
+    </ol>
+</section>
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/iCheck/icheck.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'vue/dist/vue.js' %}"></script>
+<script src="{% static 'axios/dist/axios.js' %}"></script>
+<script src="{% static 'vue/app/dns_switch.js' %}"></script>
+{% endblock %}

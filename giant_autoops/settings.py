@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'dbaccess.apps.DbaccessConfig',
     'db_switch',
     'dns_switch',
+    'django_filters',
 ]
 
 REST_FRAMEWORK = {
