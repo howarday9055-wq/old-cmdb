@@ -6,13 +6,11 @@ let app = new Vue({
     data(){
         return {
             aliyun_app_data: null,
-            processed_data: {
-                domain: null,
-                idcs: [],
-                lines: [],
-            },
+            this_domain: null,
+            idc_states_raw: null,
+            line_states_raw: null,
             checkedElements: [],
-            state: true,
+            toggle: []
         }
     },
     mounted(){
@@ -39,23 +37,14 @@ let app = new Vue({
             else {
                 // 获取某个域名的所有A记录
                 axios
-                    .get(`/dns_switch/api/record_info/?format=json&search=${domain}`)
+                    .get(`/dns_switch/record_info/?domain=${domain}`)
                     .then(response => {
-                        app.$data.aliyun_app_data = response.data.results;
+                        // console.log(response.data);
+                        app.$data.aliyun_app_data = response.data;
                         let aliyun_app_data = app.$data.aliyun_app_data;
-                        let processed_data = app.$data.processed_data;
-                        processed_data.domain = domain;
-                        for(var i=0; i<aliyun_app_data.length; i++){
-                            let idc = aliyun_app_data[i].ip_data.idc.name;
-                            let line = aliyun_app_data[i].ip_data.line;
-                            let state = aliyun_app_data[i].record_status;
-                            if(processed_data.idcs.indexOf(idc) === -1){
-                                processed_data.idcs.push(idc)
-                            }
-                            if(processed_data.lines.indexOf(line) === -1){
-                                processed_data.lines.push(line)
-                            }
-                        }
+                        app.$data.idc_states_raw = aliyun_app_data.idc_states;
+                        app.$data.line_states_raw = aliyun_app_data.line_states;
+                        app.$data.this_domain = domain;
                     })
                     .catch(error => {
                         console.log(error)
@@ -75,31 +64,40 @@ let app = new Vue({
         })
     },
     methods: {
-        change_state_idc(idc) {
+        change_state_idc(idc, e) {
+            let checked = e.target.checked;
             console.log(idc);
+            console.log(checked)
         },
-        change_state_line(line) {
-            alert(line);
+        change_state_line(line, e) {
+            let checked = e.target.checked;
+            alert(`${line}-${checked}`);
         }
     },
     computed: {
         idc_states(){
-            let ret = [];
-            for(var i=0; i<this.aliyun_app_data.length; i++) {
-                key = this.aliyun_app_data[i].ip_data.idc.name;
-                value = this.aliyun_app_data[i].record_status;
-                ret.push({name: key, state: value})
+            let ret_dict = {};
+            for(var k in this.idc_states_raw){
+                if(this.idc_states_raw[k] === 'enable'){
+                    ret_dict[k] = true
+                }
+                else{
+                    ret_dict[k] = false
+                }
             }
-            return ret
+            return ret_dict
         },
         line_states(){
-            let ret = [];
-            for(var i=0; i<this.aliyun_app_data.length; i++) {
-                key = this.aliyun_app_data[i].ip_data.line;
-                value = this.aliyun_app_data[i].record_status;
-                ret.push({name: key, state: value})
+            let ret_dict = {};
+            for(var k in this.line_states_raw){
+                if(this.line_states_raw[k] === 'enable'){
+                    ret_dict[k] = true
+                }
+                else{
+                    ret_dict[k] = false
+                }
             }
-            return ret
+            return ret_dict
         }
     }
 });

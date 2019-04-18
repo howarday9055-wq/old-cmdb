@@ -50,13 +50,13 @@
             <div class="box" v-if="checkedElements.length">
                 <div class="box-header">
                     <h3 class="box-title">
-                        ${ processed_data.domain }-机房
+                        ${ this_domain }-机房
                     </h3>
                 </div>
                 <div class="box-body no-padding">
                     <table class="table table-condensed">
                         <tbody>
-                        <tr v-for="(idc, index) in processed_data.idcs">
+                        <tr v-for="(value, idc) in idc_states">
                             <td style="width: 80%">
                                 <span class="badge bg-light-blue">${ idc }</span>
                             </td>
@@ -65,9 +65,8 @@
                                     <input
                                             class="switch switch-anim"
                                             type="checkbox"
-                                            :index="index"
-                                            @change="change_state_idc(idc)"
-                                            :checked="state"
+                                            @change="change_state_idc(idc, $event)"
+                                            :checked="value"
                                     >
                                 </form>
                             </td>
@@ -80,13 +79,13 @@
             <div class="box" v-if="checkedElements.length">
                 <div class="box-header">
                     <h3 class="box-title">
-                        ${ processed_data.domain }-线路
+                        ${ this_domain }-线路
                     </h3>
                 </div>
                 <div class="box-body no-padding">
                     <table class="table table-condensed">
                         <tbody>
-                        <tr v-for="(line, index) in processed_data.lines">
+                        <tr v-for="(value, line) in line_states">
                             <td style="width: 80%">
                                 <span class="badge bg-light-blue">${ line }</span>
                             </td>
@@ -95,8 +94,8 @@
                                     <input
                                             class="switch switch-anim"
                                             type="checkbox"
-                                            :index="index"
-                                            @change="change_state_line(line)"
+                                            @change="change_state_line(line, $event)"
+                                            :checked="value"
                                     >
                                 </form>
                             </td>

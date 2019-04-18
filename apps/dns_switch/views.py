@@ -89,7 +89,7 @@ class RetrieveRecordInfoView(LoginRequiredMixin, View):
             domain_query_all = models.RecordInfo.objects.filter(domain_data__domain=domain)
             for item in domain_query_all:
                 idc_states_raw[item.ip_data.idc.name].append(item.get_record_status_display())
-                line_states_raw[item.ip_data.line].append(item.get_record_status_display())
+                line_states_raw[item.ip_data.get_line_display()].append(item.get_record_status_display())
         for key, value in idc_states_raw.items():
             if 'enable' in value:
                 idc_states[key] = 'enable'
