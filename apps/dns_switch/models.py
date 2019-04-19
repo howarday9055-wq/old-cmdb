@@ -29,8 +29,14 @@ class IPInfo(models.Model):
 
 
 class DomainInfo(models.Model):
-    domain = models.CharField(max_length=100, verbose_name="域名")
+    platform_choices = (
+        (0, 'DNSPod'),
+        (1, 'AliYun')
+    )
+
+    domain = models.CharField(max_length=100, verbose_name="域名", unique=True)
     description = models.CharField(max_length=200, verbose_name="域名所属业务")
+    platform = models.SmallIntegerField(choices=platform_choices, verbose_name="运营平台", default=1)
 
     def __str__(self):
         return self.domain
@@ -42,10 +48,6 @@ class DomainInfo(models.Model):
 
 class RecordInfo(models.Model):
 
-    platform_choice = (
-        (0, 'DNSPod'),
-        (1, 'AliYun')
-    )
     record_status_choice = (
         (0, 'enable'),
         (1, 'disable')
@@ -57,7 +59,6 @@ class RecordInfo(models.Model):
     domain_data = models.ForeignKey(DomainInfo, verbose_name="域名信息")
     record_id = models.CharField(max_length=30, verbose_name="记录ID", blank=True)
     record_status = models.SmallIntegerField(choices=record_status_choice, verbose_name="记录状态", default=0)
-    platform = models.SmallIntegerField(choices=platform_choice, verbose_name="运营商", default=1)
 
     def __str__(self):
         return "{} {}".format(self.ip_data, self.record_id)
@@ -74,13 +75,13 @@ class SwitchLog(models.Model):
         (1, 'disable')
     )
 
-    record = models.ForeignKey(RecordInfo, verbose_name="操作记录")
+    record = models.CharField(max_length=500, verbose_name="操作记录", blank=True)
     user = models.CharField(max_length=20, verbose_name="操作人")
     status = models.SmallIntegerField(choices=status_choices, verbose_name="状态")
     add_time = models.DateTimeField(verbose_name="添加时间", default=datetime.datetime.now)
 
     def __str__(self):
-        return self.record
+        return self.user
 
     class Meta:
         verbose_name = "切换日志"

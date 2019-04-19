@@ -227,6 +227,14 @@ LOGGING = {
             'filename': os.path.join(BASE_DIR, 'logs', 'ansible_tools', 'ansible_tools.log'),
             'maxBytes': 5 * 1024 * 1024,
             'backupCount': 5
+        },
+        'dns_switch': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'formatter': 'standard',
+            'filename': os.path.join(BASE_DIR, 'logs', 'dns_switch', 'dns_switch.log'),
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 5
         }
     },
     'loggers': {
@@ -267,6 +275,11 @@ LOGGING = {
         },
         'ansible_tools': {
             'handlers': ['ansible_tools', ],
+            'level': 'DEBUG',
+            'propagate': True
+        },
+        'dns_switch': {
+            'handlers': ['dns_switch', ],
             'level': 'DEBUG',
             'propagate': True
         }

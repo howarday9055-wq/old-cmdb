@@ -22,9 +22,9 @@ class IPInfoAdmin(admin.ModelAdmin):
 
 
 class DomainInfoAdmin(admin.ModelAdmin):
-    list_display = ('domain', 'description')
-    list_filter = ('domain', 'description')
-    search_fields = ('domain', 'description')
+    list_display = ('domain', 'description', 'platform')
+    list_filter = ('domain', 'description', 'platform')
+    search_fields = ('domain', 'description', 'platform')
 
 
 class RecordInfoAdmin(admin.ModelAdmin):
@@ -34,7 +34,6 @@ class RecordInfoAdmin(admin.ModelAdmin):
         'domain_data',
         'record_id',
         'record_status',
-        'platform'
     )
     list_filter = (
         'ip_data',
@@ -54,19 +53,17 @@ class RecordInfoAdmin(admin.ModelAdmin):
 
 class SwitchLogAdmin(admin.ModelAdmin):
     list_display = (
-        'record',
         'user',
+        'record',
         'status',
         'add_time'
     )
     list_filter = (
-        'record',
         'user',
         'status',
         'add_time'
     )
     search_fields = (
-        'record__sub_domain',
         'user',
         'add_time'
     )

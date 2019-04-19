@@ -10,7 +10,6 @@ let app = new Vue({
             idc_states_raw: null,
             line_states_raw: null,
             checkedElements: [],
-            toggle: []
         }
     },
     mounted(){
@@ -66,12 +65,77 @@ let app = new Vue({
     methods: {
         change_state_idc(idc, e) {
             let checked = e.target.checked;
-            console.log(idc);
-            console.log(checked)
+            layui.use('layer', function() {
+                var layer = layui.layer;
+                var load_index = layer.load(1);
+                axios
+                    .post('/dns_switch/aliyun/', {
+                        domain: app.$data.this_domain,
+                        idc: idc,
+                        idc_state: checked,
+                    })
+                    .then(response => {
+                        result = response.data;
+                        var rc = result.rc;
+                        if(rc === 0){
+                            layer.alert(result.result.msg, {
+                                icon: 1,
+                                area: '100px',
+                                closeBtn: 0
+                            })
+                        }
+                        else{
+                            layer.alert(result.result.msg, {
+                                icon: 2,
+                                area: '100px',
+                                closeBtn: 0
+                            })
+                        }
+                    })
+                    .catch(error => {
+                        layer.alert(error, {icon: 2, area: '100px'})
+                    })
+                    .finally(() => {
+                        layer.close(load_index);
+                    })
+            })
         },
         change_state_line(line, e) {
             let checked = e.target.checked;
-            alert(`${line}-${checked}`);
+            layui.use('layer', function() {
+                var layer = layui.layer;
+                var load_index = layer.load(1);
+                axios
+                    .post('/dns_switch/aliyun/', {
+                        domain: app.$data.this_domain,
+                        line: line,
+                        line_state: checked,
+                    })
+                    .then(response => {
+                        result = response.data;
+                        var rc = result.rc;
+                        if(rc === 0){
+                            layer.alert(result.result.msg, {
+                                icon: 1,
+                                area: '100px',
+                                closeBtn: 0
+                            })
+                        }
+                        else{
+                            layer.alert(result.result.msg, {
+                                icon: 2,
+                                area: '100px',
+                                closeBtn: 0
+                            })
+                        }
+                    })
+                    .catch(error => {
+                        layer.alert(error, {icon: 2, area: '100px'})
+                    })
+                    .finally(() => {
+                        layer.close(load_index);
+                    })
+            })
         }
     },
     computed: {

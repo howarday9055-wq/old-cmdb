@@ -155,3 +155,20 @@ class RecordStatus(_RecordBase):
 
 class RecordInfo(_RecordBase):
     pass
+
+
+if __name__ == "__main__":
+    """
+    1、RecordList
+    2、RecordInfo
+    3、RecordStatus
+    """
+    domain = 'ztinfoga.com'
+    sub_domain = 'frank.cn.test'
+    rl = RecordList(domain=domain, sub_domain=sub_domain, length=500, record_type='A')
+    # res = rl()
+    ri = RecordInfo(domain=domain, record_id="419363280")
+    # res = ri()
+    rs = RecordStatus(domain=domain, record_id="419363280", status='disable')
+    res = rs()
+    print(json.dumps(res))
