@@ -13,7 +13,7 @@ urlpatterns = [
     url(r'^home/$', views.HomeView.as_view(), name="home"),
     url(r'^aliyun/$', views.AliYunView.as_view(), name='aliyun'),
     url(r'^dnspod/$', views.DNSPodView.as_view(), name='dnspod'),
-    url(r'^record_info/$', views.RetrieveRecordInfoView.as_view(), name='record_info'),
+    url(r'^(?P<platform>[-\w\W]*)/record_info/$', views.RetrieveRecordInfoView.as_view(), name='record_info'),
 
     #api
     url(r'^api/', include(router.urls)),

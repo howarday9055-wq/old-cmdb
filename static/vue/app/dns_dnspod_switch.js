@@ -36,7 +36,7 @@ let app = new Vue({
             else {
                 // 获取某个域名的所有A记录
                 axios
-                    .get(`/dns_switch/record_info/?domain=${domain}`)
+                    .get(`/dns_switch/dnspod/record_info/?domain=${domain}`)
                     .then(response => {
                         // console.log(response.data);
                         app.$data.dnspod_app_data = response.data;
