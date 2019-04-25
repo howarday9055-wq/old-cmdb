@@ -13,7 +13,8 @@ class IPInfo(models.Model):
         (3, '帝联'),
         (4, '移动'),
         (5, '联通'),
-        (6, '电信')
+        (6, '电信'),
+        (7, '巨人')
     )
 
     ip = models.GenericIPAddressField(verbose_name="公网IP", unique=True)

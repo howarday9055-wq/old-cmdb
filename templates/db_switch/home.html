@@ -3,6 +3,17 @@
 {% load staticfiles %}
 {% block title %}数据库主库机房切换{% endblock %}
 
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/dist/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/iCheck/all.css' %}">
+<link rel="stylesheet" href="{% static 'vue/app/dns_switch.css' %}">
+<style>
+    .error{
+        color: #ff0000;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <section class="content-header">
     <h1>
@@ -15,54 +26,80 @@
     </ol>
 </section>
 
-<section class="content">
+<section class="content" id="db_switch_app">
     <div class="callout callout-info">
         <h4>警告！</h4>
         操作完毕请务必上机器再次检查数据库主从复制是否正常
     </div>
 
     <div class="row">
-        <div class="col-md-6 col-xs-12">
-            <div class="box box-info">
+        <div class="col-md-12">
+            <div class="box box-success">
                 <div class="box-header with-border">
-                    <h3 class="box-title">手游账号数据库</h3>
-                    <div class="box-tools">
-                        <input type="text" class="from-control input-sm" value="当前主库机房：杨浦" readonly>
+                    <div class="box-title">
+                        请选择要切换的业务数据库
                     </div>
                 </div>
                 <div class="box-body">
-                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#switch_yp" disabled>
-                        切换到杨浦
-                    </button>
-                    <button type="button" class="btn btn-info pull-right" data-toggle="modal" data-target="#switch_jd">
-                        切换到嘉定
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <div class="box box-info">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Unify数据库</h3>
-                    <div class="box-tools                                                                                                                                                                                                                                                                                                      ">
-                        <input type="text" class="from-control input-sm" value="当前主库机房：南汇" readonly>
+                    <div class="row">
+                        {% for item in query_all %}
+                        <div class="col-md-3 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" class="flat-red" value="{{ item.business }}" >
+                                    {{ item.business }} | {{ item.description }}
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
                     </div>
+                </div> <!-- /.box-body -->
+            </div> <!-- /.box -->
+        </div>
+
+        <div class="col-md-12" v-if="checkedElements.length">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        ${ this_business } &nbsp;<small>当前主库机房: &nbsp; ${ current_idc }</small>
+                    </h3>
                 </div>
                 <div class="box-body">
-                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#switch_nh" disabled>
-                        切换到南汇
-                    </button>
-                    <button type="button" class="btn btn-info pull-right" data-toggle="modal" data-target="#switch_jd">
-                        切换到嘉定
-                    </button>
+                    <table class="table table-condensed">
+                        <tbody>
+                        <tr v-for="(value, idc) in db_idc_state">
+                            <td style="width: 80%">
+                                <span class="badge bg-light-blue">${ idc }</span>
+                            </td>
+                            <td>
+                                <form action="">
+                                    <input
+                                            class="switch switch-anim"
+                                            type="checkbox"
+                                            :checked="value"
+                                            :disabled="value"
+                                            @change="switch_db_idc(idc, $event)"
+                                    >
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
+    </div> <!-- /.row -->
+
+    <div class="hidden">
+        ${ app_data }
     </div>
+
 </section>
 {% endblock %}
 
 {% block script %}
+<script src="{% static 'plugins/iCheck/icheck.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
 <script src="{% static 'vue/dist/vue.js' %}"></script>
 <script src="{% static 'axios/dist/axios.js' %}"></script>
 <script src="{% static 'vue/app/db_switch.js' %}"></script>

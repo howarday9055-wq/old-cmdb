@@ -97,6 +97,7 @@
 /*new add*/
 .ms-container .search-input {
     margin: 0 0 5px 5px;
+    width: 60%;
 }
 
 .ms-container .ms-selection {

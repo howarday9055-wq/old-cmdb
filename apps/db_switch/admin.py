@@ -1,50 +1,37 @@
 from django.contrib import admin
 
-from db_switch.models import SwitchDB, Passport
+from .models import BusinessInfo, OperationLog
 # Register your models here.
 
-class SwitchDBAdmin(admin.ModelAdmin):
+
+class BusinessInfoAdmin(admin.ModelAdmin):
     list_display = (
-        'name',
+        'business',
         'description',
-        'idc1_hosts',
-        'idc2_hosts',
-        'idc3_hosts',
-        'idc1',
-        'idc2',
-        'idc3',
-        'current_idc'
+        'current_idc',
+        'show_all_idc',
+        'script_type',
+        'script_name'
     )
+    filter_horizontal = ('all_idc', )
     list_filter = (
-        'name',
+        'business',
         'description',
-        'idc1_hosts',
-        'idc2_hosts',
-        'idc3_hosts',
-        'idc1',
-        'idc2',
-        'idc3',
-        'current_idc'
+        'current_idc',
     )
-    search_fields = (
-        'name',
-        'description',
-        'idc1_hosts',
-        'idc2_hosts',
-        'idc3_hosts',
-        'idc1__name',
-        'idc2__name',
-        'idc3__name',
-        'current_idc__name'
-    )
-    filter_horizontal = ('business_hosts', )
+
+    search_fields = ('business', 'description')
+
+    def show_all_idc(self, obj):
+        return [ item.name for item in obj.all_idc.all()]
+    show_all_idc.short_description = "所有机房"
 
 
-class PassportAdmin(admin.ModelAdmin):
-    list_display = ('pid', 'port', 'user', 'password', 'name', 'description')
-    list_filter = ('pid', 'port', 'user', 'password', 'name', 'description')
-    search_fields = ('pid', 'port', 'user', 'password', 'name', 'description')
+class OperationLogAdmin(admin.ModelAdmin):
+    list_display = ('operator', 'business', 'switch_to_idc', 'status')
+    search_fields = ('operator', 'business', 'switch_to_idc', 'status')
+    list_filter = ('operator', 'business', 'switch_to_idc', 'status')
 
 
-admin.site.register(SwitchDB, SwitchDBAdmin)
-admin.site.register(Passport, PassportAdmin)
+admin.site.register(BusinessInfo, BusinessInfoAdmin)
+admin.site.register(OperationLog, OperationLogAdmin)

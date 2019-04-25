@@ -152,6 +152,10 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
+# 上传静态文件访问配置
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 # 日志配置
 LOGGING = {
     'version': 1,
@@ -339,3 +343,6 @@ CRONJOBS = [
     # 每天03:30执行
     ('30 10 * * *', 'assets.views.assets_exception_report'),
 ]
+
+# db_switch.views
+BASE_SCRIPT_PATH = "/data/giant/db_switch_scripts/"

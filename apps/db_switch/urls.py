@@ -5,11 +5,10 @@ from rest_framework.routers import DefaultRouter
 from . import views
 
 router = DefaultRouter()
-router.register(r'switchdb', views.DataListViewSet, base_name='switchdb')
+router.register(r'business_info', views.BusinessInfoViewset, base_name='business_info')
 
 urlpatterns = [
     url(r'^home/$', views.HomeView.as_view(), name="home"),
-    url(r'^test_vue/$', views.TestView.as_view(), name="test"),
     url(r'^switch_master_slave/$', views.SwitchMasterSlaveView.as_view(), name="switch_master_slave"),
 
     # api

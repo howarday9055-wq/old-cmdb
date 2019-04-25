@@ -1,26 +1,18 @@
 from rest_framework import serializers
 
-from .models import SwitchDB, Passport
-from assets.models import IDC, Asset
+from .models import BusinessInfo
+from assets.models import IDC
+
 
 class IDCSerializer(serializers.ModelSerializer):
     class Meta:
         model = IDC
-        fields = '__all__'
+        fields = ('name', )
 
 
-class AssetSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Asset
-        fields = ('private_ip1', 'hostname')
-
-
-class SwitchDBSerializer(serializers.ModelSerializer):
-    idc1 = IDCSerializer()
-    idc2 = IDCSerializer()
+class BusinessInfoSerializer(serializers.ModelSerializer):
     current_idc = IDCSerializer()
-    business_hosts = AssetSerializer(many=True)
-
+    all_idc = IDCSerializer(many=True)
     class Meta:
-        model = SwitchDB
+        model = BusinessInfo
         fields = '__all__'

@@ -1,44 +1,41 @@
 from django.db import models
-from assets.models import IDC, Asset
+
+from assets.models import IDC
 # Create your models here.
 
+class BusinessInfo(models.Model):
+    script_type_choices = (
+        ('python2', 'Python2'),
+        ('python3', 'Python3'),
+        ('sh', 'Shell'),
+        ('java', 'Java')
+    )
 
-class Passport(models.Model):
-    pid = models.IntegerField(verbose_name="账号ID", unique=True)
-    port = models.IntegerField(verbose_name="端口")
-    user = models.CharField(max_length=20, verbose_name="用户")
-    password = models.CharField(max_length=100, verbose_name="密码")
-    name = models.CharField(max_length=20, verbose_name="所属")
-    description = models.TextField(verbose_name="描述")
+    business = models.CharField(max_length=20, verbose_name="数据库所属业务", unique=True)
+    description = models.TextField(verbose_name="描述", blank=True, null=True)
+    current_idc = models.ForeignKey(IDC, verbose_name="当前主库机房", null=True, on_delete=models.SET_NULL)
+    all_idc = models.ManyToManyField(IDC, verbose_name="所有机房", blank=True, related_name="ALLIDC")
+    exec_script = models.FileField(upload_to="script/%Y/%m", max_length=100, verbose_name="执行脚本", blank=True)
+    script_type = models.CharField(choices=script_type_choices, verbose_name="脚本类型", max_length=30, default='python3')
+    script_name = models.CharField(max_length=300, verbose_name="执行脚本名称", default='')
 
     def __str__(self):
-        return self.description
+        return self.business
 
     class Meta:
-        verbose_name = "账号信息"
+        verbose_name = "数据库业务信息"
         verbose_name_plural = verbose_name
 
 
-class SwitchDB(models.Model):
-
-    name = models.CharField(max_length=20, verbose_name="数据库所属业务")
-    description = models.TextField(verbose_name="描述", blank=True, null=True)
-
-    idc1_hosts = models.CharField(max_length=300, verbose_name="机房-1-机器")
-    idc2_hosts = models.CharField(max_length=300, verbose_name="机房-2-机器")
-    idc3_hosts = models.CharField(max_length=300, verbose_name="机房-3-机器", blank=True)
-    idc1 = models.ForeignKey(IDC, verbose_name="机房-1", related_name="idc1", null=True, on_delete=models.SET_NULL)
-    idc2 = models.ForeignKey(IDC, verbose_name="机房-2", related_name="idc2", null=True, on_delete=models.SET_NULL)
-    idc3 = models.ForeignKey(IDC, verbose_name="机房-3", related_name="idc3", null=True, blank=True, on_delete=models.SET_NULL)
-    current_idc = models.ForeignKey(IDC, verbose_name="当前主库机房", related_name="current_idc", null=True, on_delete=models.SET_NULL)
-    minor_idc = models.ForeignKey(IDC, verbose_name="第一从库机房", related_name="minor_idc", null=True, on_delete=models.SET_NULL)
-    slave_idc = models.ForeignKey(IDC, verbose_name="第二从库机房", related_name="slave_idc", null=True, blank=True, on_delete=models.SET_NULL)
-    business_hosts = models.ManyToManyField(Asset, verbose_name="业务机器", blank=True)
-    passport = models.ForeignKey(Passport, verbose_name="账号信息", null=True, on_delete=models.SET_NULL)
+class OperationLog(models.Model):
+    business = models.CharField(max_length=20, verbose_name="数据库所属业务")
+    switch_to_idc = models.CharField(max_length=30, verbose_name="切换至机房")
+    operator = models.CharField(max_length=20, verbose_name="操作者")
+    status = models.BooleanField(verbose_name="切换结果", default=True)
 
     def __str__(self):
-        return self.name
+        return "%s %s %s" % (self.operator, self.business, self.switch_to_idc)
 
     class Meta:
-        verbose_name = "主库机房切换"
+        verbose_name = "数据库切换操作日志"
         verbose_name_plural = verbose_name

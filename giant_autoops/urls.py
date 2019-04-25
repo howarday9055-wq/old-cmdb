@@ -15,8 +15,10 @@ Including another URLconf
 """
 from django.conf.urls import url
 from django.conf.urls import include
+from django.conf.urls.static import static
 from django.contrib import admin
 from user_manage import views
+from giant_autoops import settings
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -30,6 +32,7 @@ urlpatterns = [
     url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
     url(r'^db_switch/', include('db_switch.urls', namespace="db_switch")),
     url(r'^dns_switch/', include('dns_switch.urls', namespace='dns_switch')),
+    # url(r'^dns_switch', include('new_dns_switch.urls', namespace='dns_switch')),
     url(r'^login/', views.login),
     url(r'^logout/', views.logout),
     url(r'^$', views.index),
@@ -38,3 +41,5 @@ urlpatterns = [
     url(r'^password_change/done/$', auth_views.PasswordChangeDoneView.as_view(template_name="user_manage/password_change_done.html"), name="password_change_done"),
     url(r'^get_username/$', views.get_username, name="get_username"),
 ]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
