@@ -35,19 +35,25 @@ let app = new Vue({
             }
             else {
                 // 获取某个域名的所有A记录
-                axios
-                    .get(`/dns_switch/dnspod/record_info/?domain=${domain}`)
-                    .then(response => {
-                        // console.log(response.data);
-                        app.$data.dnspod_app_data = response.data;
-                        let dnspod_app_data = app.$data.dnspod_app_data;
-                        app.$data.idc_states_raw = dnspod_app_data.idc_states;
-                        app.$data.line_states_raw = dnspod_app_data.line_states;
-                        app.$data.this_domain = domain;
-                    })
-                    .catch(error => {
-                        console.log(error)
-                    })
+                layui.use('layer', function() {
+                    var load_index = layer.load(1, {shade: [0.3, '#000'], offset: ['300px', '1000px']});
+                    axios
+                        .get(`/dns_switch/dnspod/record_info/?domain=${domain}`)
+                        .then(response => {
+                            // console.log(response.data);
+                            app.$data.dnspod_app_data = response.data;
+                            let dnspod_app_data = app.$data.dnspod_app_data;
+                            app.$data.idc_states_raw = dnspod_app_data.idc_states;
+                            app.$data.line_states_raw = dnspod_app_data.line_states;
+                            app.$data.this_domain = domain;
+                        })
+                        .catch(error => {
+                            console.log(error)
+                        })
+                        .finally(() => {
+                            layer.close(load_index);
+                        })
+                });
             }
         });
         jQuery('input[type="checkbox"].flat-red').on('ifUnchecked', function(e){
