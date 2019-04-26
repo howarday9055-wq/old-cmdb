@@ -63,7 +63,7 @@ let app = new Vue({
             let checked = e.target.checked;
             layui.use('layer', function() {
                 var layer = layui.layer;
-                var load_index = layer.load(1, {shade: [0.3, '#000'], offset: '100px'});
+                var load_index = layer.load(1, {shade: [0.3, '#000'], offset: ['300px', '1000px']});
                 axios
                     .get(`/db_switch/switch_master_slave/?business=${app.$data.this_business}&idc=${idc}&checked=${checked}`)
                     .then(response => {
