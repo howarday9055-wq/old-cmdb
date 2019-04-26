@@ -102,7 +102,7 @@ WSGI_APPLICATION = 'giant_autoops.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'old_giant_autoops',
+        'NAME': 'giant_autoops',
         'USER': 'giant',
         'PASSWORD': 'changmE$',
         'HOST': '127.0.0.1',
