@@ -105,7 +105,7 @@ DATABASES = {
         'NAME': 'giant_autoops',
         'USER': 'giant',
         'PASSWORD': 'changmE$',
-        'HOST': '127.0.0.1',
+        'HOST': '172.28.161.150',
         'PORT': '3306',
     }
 }
