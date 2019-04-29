@@ -269,7 +269,7 @@
                     </ul>
                 </li>
 
-                <li class="treeview dns_switch g-dns">
+                <li class="treeview g-dns">
                     <a href="#" target="_blank">
                         <i class="fa fa-diamond" aria-hidden="true"></i> <span>DNS切换</span>
                         <span class="pull-right-container">
@@ -396,13 +396,14 @@
         console.log(current_user);
         var return_index = allow_user_list.indexOf(current_user);
         if(return_index < 0){
-            $("li.g-assets,li.dns_switch,li.ansible-tools,li.dbaccess-publish,li.db_switch").remove();
+            $("li.g-assets,li.dns_switch,li,g-dns,li.ansible-tools,li.dbaccess-publish,li.db_switch").remove();
         }
 
         change_fa_angle("li.publish-system");
         change_fa_angle("li.dbaccess-publish");
         change_fa_angle("li.ansible-tools");
         change_fa_angle("li.dns_switch");
+        change_fa_angle("li.g-dns");
 
         var get_url = $(".custom-user").attr("data-url");
         $.ajax({
