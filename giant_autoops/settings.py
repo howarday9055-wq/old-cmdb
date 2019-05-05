@@ -27,8 +27,8 @@ sys.path.insert(0, os.path.join(BASE_DIR, 'extra_apps'))
 SECRET_KEY = 'n+v9l$3j1w%h)ni!0@q@b#gd_orq=07#7_wa5urxx7d72==o0$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-# DEBUG = False
+# DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
@@ -102,7 +102,7 @@ WSGI_APPLICATION = 'giant_autoops.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'old_giant_autoops',
+        'NAME': 'giant_autoops',
         'USER': 'giant',
         'PASSWORD': 'changmE$',
         'HOST': '172.28.161.150',
