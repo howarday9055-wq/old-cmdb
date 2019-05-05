@@ -14,7 +14,6 @@ from ansible.executor.task_queue_manager import TaskQueueManager
 from ansible.plugins.callback import CallbackBase
 import ansible.constants as C
 
-
 class ResultCallback(CallbackBase):
     def __init__(self):
         self.__out_put = {}

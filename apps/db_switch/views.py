@@ -14,6 +14,7 @@ from .models import BusinessInfo, OperationLog
 from dns_switch.views import CustomPagination
 from giant_autoops.settings import BASE_SCRIPT_PATH
 from assets.models import IDC
+from gpublish.tools import allow_user_list
 # Create your views here.
 
 
@@ -29,6 +30,9 @@ class BusinessInfoViewset(LoginRequiredMixin, viewsets.ModelViewSet):
 
 class HomeView(LoginRequiredMixin, View):
     def get(self, request):
+        if request.user.username not in allow_user_list:
+            return render(request, "gpublish/403.html", {"username": request.user.username})
+
         query_all = BusinessInfo.objects.all()
         return render(request, 'db_switch/home.html', locals())
 
@@ -49,10 +53,11 @@ class SwitchMasterSlaveView(LoginRequiredMixin, View):
         bi = BusinessInfo.objects.get(business=business)
         script_name = bi.script_name
         script_type = bi.script_type
+        script_dir = bi.script_dir
         if script_type == "python3":
             script_type = "/usr/local/python3.6.4/bin/python3"
         try:
-            script_path = os.path.join(BASE_SCRIPT_PATH, business, script_name)
+            script_path = os.path.join(script_dir, script_name)
             cmd = "%s %s %s" % (script_type, script_path, idc_mapping[switch_to_idc])
             res = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
             stdoutdata, stderrdata = res.communicate()

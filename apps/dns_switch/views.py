@@ -15,6 +15,7 @@ from .utils import update_aliyun_sub_domain_records
 from .utils import update_dnspod_sub_domain_records
 from opstools.dnssdk.alidns import set_domain_record_status
 from opstools.dnssdk.dnspod import RecordStatus
+from gpublish.tools import allow_user_list
 # Create your views here.
 
 logger = logging.getLogger('dns_switch')
@@ -36,6 +37,9 @@ class HomeView(LoginRequiredMixin, View):
 
 class AliYunView(LoginRequiredMixin, View):
     def get(self, request):
+        if request.user.username not in allow_user_list:
+            return render(request, "gpublish/403.html", {"username": request.user.username})
+
         domains_list = []
         aliyun_domains = models.DomainInfo.objects.values_list('domain').filter(platform=1)
         for item in aliyun_domains:
@@ -151,6 +155,9 @@ class AliYunView(LoginRequiredMixin, View):
 
 class DNSPodView(LoginRequiredMixin, View):
     def get(self, request):
+        if request.user.username not in allow_user_list:
+            return render(request, "gpublish/403.html", {"username": request.user.username})
+
         domains_list = []
         dnspod_domains = models.DomainInfo.objects.values_list('domain').filter(platform=0)
         for item in dnspod_domains:

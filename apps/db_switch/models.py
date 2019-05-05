@@ -17,6 +17,7 @@ class BusinessInfo(models.Model):
     all_idc = models.ManyToManyField(IDC, verbose_name="所有机房", blank=True, related_name="ALLIDC")
     exec_script = models.FileField(upload_to="script/%Y/%m", max_length=100, verbose_name="执行脚本", blank=True)
     script_type = models.CharField(choices=script_type_choices, verbose_name="脚本类型", max_length=30, default='python3')
+    script_dir = models.CharField(max_length=500, verbose_name="脚本所在目录", default='')
     script_name = models.CharField(max_length=300, verbose_name="执行脚本名称", default='')
 
     def __str__(self):

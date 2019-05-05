@@ -26,7 +26,7 @@ class ResultCallback(CallbackBase):
     def v2_runner_on_failed(self, result, *args, **kwargs):
         self.host_failed[result._host.get_name()] = result
 
-    def v2_runner_on_unreachable(self, result):
+    def v2_runner_on_unreachable(self, result, *args, **kwargs):
         self.host_unreachable[result._host.get_name()] = result
 
     def get_result(self):
@@ -42,55 +42,53 @@ class ResultCallback(CallbackBase):
         return self.results_raw
 
 
+class PlaybookCallback(CallbackBase):
+    def __init__(self, *args, **kwargs):
+        super(PlaybookCallback, self).__init__(*args, **kwargs)
+        self.task_ok = {}
+        self.task_skipped = {}
+        self.task_failed = {}
+        self.task_status = {}
+        self.task_unreachable = {}
+
+    def v2_runner_on_ok(self, result, *args, **kwargs):
+        self.task_ok[result._host.get_name()] = result
+
+    def v2_runner_on_skipped(self, result, *args, **kwargs):
+        self.task_skipped[result._host.get_name()] = result
+
+    def v2_runner_on_failed(self, result, *args, **kwargs):
+        self.task_failed[result._host.get_name()] = result
+
+    def v2_runner_on_unreachable(self, result, *args, **kwargs):
+        self.task_unreachable[result._host.get_name()] = result
+
+    def v2_playbook_on_stats(self, stats, *args, **kwargs):
+        hosts = sorted(stats.processed.keys())
+        for h in hosts:
+            t = stats.summarize(h)
+            self.task_status[h] = {
+                'ok': t['ok'],
+                'changed': t['changed'],
+                'unreachable': t['unreachable'],
+                'skipped': t['skipped'],
+                'failed': t['failures']
+            }
+
+
+
 class AnsibleAPI(object):
     # 使用ansible api 执行ad-hoc、playbook
     def __init__(self, sources=[]):
-        self.Options = namedtuple(
-            "Options", [
-                "connection",
-                "module_path",
-                "forks",
-                "remote_user",
-                "private_key_file",
-                "ssh_common_args",
-                "ssh_extra_args",
-                "sftp_extra_args",
-                "scp_extra_args",
-                "become",
-                "become_method",
-                "become_user",
-                "verbosity",
-                "check",
-                "timeout",
-                "listhosts",
-                "listtasks",
-                "listtags",
-                "syntax",
-                "diff"
-            ]
-        )
-        self.options = self.Options(
-            connection="smart",
-            module_path=None,
-            forks=100,
-            remote_user=None,
-            private_key_file=None,
-            ssh_common_args=None,
-            ssh_extra_args=None,
-            sftp_extra_args=None,
-            scp_extra_args=None,
-            become=None,
-            become_method=None,
-            become_user=None,
-            verbosity=None,
-            check=False,
-            timeout=5,
-            listhosts=None,
-            listtasks=None,
-            listtags=None,
-            syntax=None,
-            diff=False
-        )
+        self.Options = namedtuple("Options", ["connection", "module_path", "forks", "remote_user", "private_key_file",
+                                              "ssh_common_args", "ssh_extra_args", "sftp_extra_args", "scp_extra_args",
+                                              "become", "become_method", "become_user", "verbosity", "check", "timeout",
+                                              "listhosts", "listtasks", "listtags","syntax", "diff"])
+
+        self.options = self.Options(connection="smart", module_path=None, forks=100, remote_user=None,
+                                    private_key_file=None, ssh_extra_args=None, sftp_extra_args=None, scp_extra_args=None,
+                                    become=None, become_method=None, become_user=None, verbosity=None, check=False,
+                                    timeout=5, listhosts=None, listtasks=None, listtags=None, syntax=None, diff=False)
         self.loader = DataLoader()
         self.inventory = InventoryManager(self.loader, sources=sources)
         self.variable = VariableManager(loader=self.loader, inventory=self.inventory)

@@ -11,6 +11,7 @@ class BusinessInfoAdmin(admin.ModelAdmin):
         'current_idc',
         'show_all_idc',
         'script_type',
+        'script_dir',
         'script_name'
     )
     filter_horizontal = ('all_idc', )
