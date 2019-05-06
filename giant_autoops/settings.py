@@ -102,11 +102,15 @@ WSGI_APPLICATION = 'giant_autoops.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
+        # 'NAME': 'old_giant_autoops',
         'NAME': 'giant_autoops',
         'USER': 'giant',
         'PASSWORD': 'changmE$',
         'HOST': '172.28.161.150',
         'PORT': '3306',
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
+        }
     }
 }
 
