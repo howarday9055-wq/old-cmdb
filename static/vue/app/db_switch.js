@@ -72,7 +72,7 @@ let app = new Vue({
                         let data_list = data.split('\n');
                         let processed_data = '';
                         data_list.forEach(e => {
-                            if(e.search("失败") != -1 || e.search("Error") != -1){
+                            if(e.search("失败") != -1 || e.search("Error") != -1 || e.search("异常") != -1){
                                 let element = `<p style='color: #ff0000;padding: 10px'>${e.trim()}</p>`;
                                 processed_data += element;
                             }

@@ -40,12 +40,12 @@ class HomeView(LoginRequiredMixin, View):
 class SwitchMasterSlaveView(LoginRequiredMixin, View):
     def get(self, request):
         idc_mapping = {
-            '嘉定机房': 'jd',
-            '杨浦机房': 'yp',
-            '国安机房': 'ga',
-            '真如机房': 'zr',
-            '松江机房': 'sj',
-            '北京机房': 'bj'
+            '嘉定机房': 'JD',
+            '杨浦机房': 'YP',
+            '国安机房': 'NH',
+            '真如机房': 'ZR',
+            '松江机房': 'SJ',
+            '北京机房': 'BJ'
         }
         business = request.GET.get('business')
         switch_to_idc = request.GET.get('idc')
