@@ -1,5 +1,6 @@
 import subprocess
 import os, json
+import logging
 
 from django.shortcuts import render
 from django.http import JsonResponse
@@ -15,6 +16,7 @@ from dns_switch.views import CustomPagination
 from assets.models import IDC
 from gpublish.tools import allow_user_list
 # Create your views here.
+logger = logging.getLogger('dns_switch')
 
 
 class BusinessInfoViewset(LoginRequiredMixin, viewsets.ModelViewSet):
@@ -68,11 +70,18 @@ class SwitchMasterSlaveView(LoginRequiredMixin, View):
         script_name = bi.script_name
         script_type = bi.script_type
         script_dir = bi.script_dir
+        # 记日志
+        logger.info('#################################### 主从复制切换 ####################################')
+        logger.info("获取数据：%s" % json.dumps(request.GET))
+
         if script_type == "python3":
             script_type = "/usr/local/python3.6.4/bin/python3"
         try:
             script_path = os.path.join(script_dir, script_name)
             cmd = "%s %s %s" % (script_type, script_path, idc_mapping[switch_to_idc])
+            # 记日志
+            logger.info("执行脚本：%s" % cmd)
+
             res = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
             stdoutdata, stderrdata = res.communicate()
             if res.wait() == 0:
@@ -82,7 +91,13 @@ class SwitchMasterSlaveView(LoginRequiredMixin, View):
                 BusinessInfo.objects.filter(business=business).update(current_idc=IDC.objects.get(name=switch_to_idc))
             else:
                 rc = 1
-                msg = stderrdata.decode()
+                if stdoutdata.decode():
+                    msg = stdoutdata.decode() + stderrdata.decode()
+                else:
+                    msg = stderrdata.decode()
+            # 记日志
+            logger.info("脚本输出信息：\n%s" % msg)
+
         except Exception as e:
             rc = 1
             msg = e
@@ -130,11 +145,18 @@ class SwitchTroubleRoomView(LoginRequiredMixin, View):
         mal_script_dir = bi.mal_script_dir
         all_idc = [item[0] for item in bi.all_idc.values_list('name')]
         switch_to_idc = list(set(all_idc).difference(set([switch_mal])))[0]
+        # 记日志
+        logger.info("################################### 主库机房故障切换 ###################################")
+        logger.info("获取数据：%s" % json.dumps(request.GET))
+
         if mal_script_type == "python3":
             mal_script_type = "/usr/local/python3.6.4/bin/python3"
         try:
             mal_script_path = os.path.join(mal_script_dir, mal_script_name)
             cmd = "%s %s %s" % (mal_script_type, mal_script_path, idc_mapping[switch_to_idc])
+            # 记日志
+            logger.info("执行脚本：%s" % cmd)
+
             res = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
             stdoutdata, stderrdata = res.communicate()
             if res.wait() == 0:
@@ -144,7 +166,13 @@ class SwitchTroubleRoomView(LoginRequiredMixin, View):
                 BusinessInfo.objects.filter(business=business).update(current_idc=IDC.objects.get(name=switch_to_idc))
             else:
                 rc = 1
-                msg = stderrdata.decode()
+                if stdoutdata.decode():
+                    msg = stdoutdata.decode() + stderrdata.decode()
+                else:
+                    msg = stderrdata.decode()
+            # 记日志
+            logger.info("脚本输出信息：\n%s" % msg)
+
         except Exception as e:
             rc = 1
             msg = e
