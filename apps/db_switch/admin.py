@@ -12,7 +12,10 @@ class BusinessInfoAdmin(admin.ModelAdmin):
         'show_all_idc',
         'script_type',
         'script_dir',
-        'script_name'
+        'script_name',
+        'mal_script_type',
+        'mal_script_dir',
+        'mal_script_name',
     )
     filter_horizontal = ('all_idc', )
     list_filter = (

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load staticfiles %}
+{% block title %}故障主库机房切换{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'layui/dist/css/layui.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/iCheck/all.css' %}">
+<link rel="stylesheet" href="{% static 'vue/app/dns_switch.css' %}">
+<style>
+    .error{
+        color: #ff0000;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="content-header">
+    <h1>
+        故障主库机房切换
+        <small>MySQL</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i> 主页</a></li>
+        <li class="active">故障主库机房切换</li>
+    </ol>
+</section>
+
+<section class="content" id="mal_switch_app">
+    <div class="callout callout-warning">
+        <h4>警告！</h4>
+        故障机房恢复后，请重新做主从复制，并在 [数据库切换] -> [业务主库机房更新] 中更新主库所在机房！！！
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-header with-border">
+                    <div class="box-title">
+                        请选择要切换的业务数据库
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        {% for item in query_all %}
+                        <div class="col-md-3 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" class="flat-red" value="{{ item.business }}" >
+                                    {{ item.business }} | {{ item.description }}
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div> <!-- /.box-body -->
+            </div> <!-- /.box -->
+        </div>
+
+        <div class="col-md-12" v-if="checkedElements.length">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        ${ this_business } &nbsp;<small>当前主库机房: &nbsp; ${ current_idc }</small>
+                    </h3>
+                </div>
+                <div class="box-body">
+                    <table class="table table-condensed">
+                        <tbody>
+                        <tr>
+                            <td style="width: 80%">
+                                <span class="badge bg-light-blue">${ current_idc }</span>
+                            </td>
+                            <td>
+                                <form action="">
+                                    <input
+                                            class="switch switch-anim"
+                                            type="checkbox"
+                                            checked
+                                            @change="switch_mal_idc(current_idc, $event)"
+                                    >
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div> <!-- /.row -->
+
+    <div class="hidden">
+        ${ app_data }
+    </div>
+
+</section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'plugins/iCheck/icheck.js' %}"></script>
+<script src="{% static 'layui/layui.js' %}"></script>
+<script src="{% static 'vue/dist/vue.js' %}"></script>
+<script src="{% static 'axios/dist/axios.js' %}"></script>
+<script src="{% static 'vue/app/mal_switch.js' %}"></script>
+{% endblock %}

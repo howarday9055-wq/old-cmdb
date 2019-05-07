@@ -327,13 +327,30 @@
                     </ul>
                 </li>
 
-                <li class="treeview db_switch">
-                    <a href="{% url 'db_switch:home' %}">
-                        <i class="fa fa-edit"></i> <span>主库机房切换</span>
+                <li class="treeview db_switch db_switch_system">
+                    <a href="#">
+                        <i class="fa fa-edit"></i> <span>数据库切换</span>
                         <span class="pull-right-container">
                             <i class="fa fa-angle-left pull-right"></i>
                         </span>
                     </a>
+                    <ul class="treeview-menu menu-close" style="display:none;">
+                        <li>
+                            <a href="{% url 'db_switch:update_midc' %}">
+                                <i class="fa fa-circle"></i> <span>业务主库机房更新</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'db_switch:ms_home' %}">
+                                <i class="fa fa-circle"></i> <span>主库从库机房切换</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'db_switch:mal_home' %}">
+                                <i class="fa fa-circle"></i> <span>故障主库机房切换</span>
+                            </a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
         </section>
@@ -404,6 +421,7 @@
         change_fa_angle("li.ansible-tools");
         change_fa_angle("li.dns_switch");
         change_fa_angle("li.g-dns");
+        change_fa_angle("li.db_switch_system");
 
         var get_url = $(".custom-user").attr("data-url");
         $.ajax({

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {% extends 'base.html' %}
 {% load staticfiles %}
-{% block title %}数据库主库机房切换{% endblock %}
+{% block title %}主库从库机房切换{% endblock %}
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'layui/dist/css/layui.css' %}">
@@ -17,12 +17,12 @@
 {% block content %}
 <section class="content-header">
     <h1>
-        数据库主库机房切换
+        主库从库机房切换
         <small>MySQL</small>
     </h1>
     <ol class="breadcrumb">
         <li><a href="{% url 'assets:index' %}"><i class="fa fa-dashboard"></i> 主页</a></li>
-        <li class="active">数据库主库机房切换</li>
+        <li class="active">主库从库机房切换</li>
     </ol>
 </section>
 
