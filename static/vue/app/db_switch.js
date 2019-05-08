@@ -95,7 +95,7 @@ let app = new Vue({
                             layer.open({
                                 type: 1,
                                 title: false,
-                                area: ['', '800px'],
+                                area: ['', '550px'],
                                 content: processed_data
                             })
                         }
