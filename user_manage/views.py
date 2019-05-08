@@ -23,7 +23,7 @@ def login(request):
         user = authenticate(username=username, password=password)
         if user is not None:
             auth_login(request, user)
-            redirect_url = reverse('assets:index')
+            redirect_url = reverse('gpublish:submit_release')
             next_url = request.POST.get('next').strip()
             # return HttpResponseRedirect(request.POST.get('next', redirect_url))
             if next_url:
