@@ -81,12 +81,22 @@ let app = new Vue({
                                 processed_data += `<p style="padding: 10px;">${e.trim()}</p>`
                             }
                         });
-                        layer.open({
-                            type: 1,
-                            title: false,
-                            area: ['820px', '820px'],
-                            content: processed_data
-                        })
+                        if(document.body.offsetWidth > 500){
+                            layer.open({
+                                type: 1,
+                                title: false,
+                                area: ['820px', '820px'],
+                                content: processed_data
+                            })
+                        }
+                        else{
+                            layer.open({
+                                type: 1,
+                                title: false,
+                                area: ['', '800px'],
+                                content: processed_data
+                            })
+                        }
                     })
                     .catch(error => {
                         console.log(error);
