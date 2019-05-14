@@ -14,7 +14,7 @@
 * framework7
 * ...
 ### 首页
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ansible_visualization.png)
+![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/home.png)
 
 ### 资产库
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/assets_list.png)
