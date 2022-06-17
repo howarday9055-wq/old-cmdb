@@ -43,3 +43,5 @@
 ## 数据库主从切换（故障机房切换）
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/db_switch.png)
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ms_switch.png)
+
+## *** END！谢谢在这里见到你 ***
