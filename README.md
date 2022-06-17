@@ -44,4 +44,4 @@
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/db_switch.png)
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ms_switch.png)
 
-## *************************************   END！Thanks！ *************************************
+## *********************************   END！Thanks！ *********************************
