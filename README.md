@@ -1,4 +1,9 @@
-# giant_cmdb
+# old-cmdb
+## 前言
+后端主要是Python以及Python web框架Django，API框架DRF，后台框架xadmin。
+前端用的比较混杂，当时没有前端基础，就是一顿瞎套。
+实现的功能主要有超链接集合、资产库、发布平台、数据库主从切换、DNS解析管理、命令可视化执行平台。
+
 > 后端技术（框架）
 * Django                    1.11.7
 * Python                    3.6.4
@@ -13,27 +18,27 @@
 * sweetalert
 * framework7
 * ...
-### 首页
+## 首页
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/home.png)
 
-### 资产库
+## 资产库
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/assets_list.png)
 
-### 新项目申请发布系统
+## 新项目申请发布系统
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/apply_gpublish.png)
 
-### 发布版本提交
+## 发布版本提交
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/submit_release_version.png)
 
-### 发布列表
+## 发布列表
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/release_list.png)
 
-### ansible可视化操作
+## ansible可视化操作
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ansible_visualization.png)
 
-### DNS按维度快速切换
+## DNS按维度快速切换
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/dns_switch.png)
 
-### 数据库主从切换（故障机房切换）
+## 数据库主从切换（故障机房切换）
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/db_switch.png)
 ![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ms_switch.png)
