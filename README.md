@@ -20,28 +20,28 @@
 * framework7
 * ...
 ## 首页
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/home.png)
+![image](images/home.png)
 
 ## 资产库
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/assets_list.png)
+![image](images/assets_list.png)
 
 ## 新项目申请发布系统
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/apply_gpublish.png)
+![image](images/apply_gpublish.png)
 
 ## 发布版本提交
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/submit_release_version.png)
+![image](images/submit_release_version.png)
 
 ## 发布列表
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/release_list.png)
+![image](images/release_list.png)
 
 ## ansible可视化操作
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ansible_visualization.png)
+![image](images/ansible_visualization.png)
 
 ## DNS按维度快速切换
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/dns_switch.png)
+![image](images/dns_switch.png)
 
 ## 数据库主从切换（故障机房切换）
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/db_switch.png)
-![image](https://github.com/FrankDC/giant_cmdb/blob/master/images/ms_switch.png)
+![image](images/db_switch.png)
+![image](images/ms_switch.png)
 
 ## *********************************   END！Thanks！ *********************************
